@@ -1,0 +1,31 @@
+{
+  "name": "rdr2-platinum-help",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "ng build",
+    "start": "ng serve --port 4287",
+    "build:pages": "ng build --base-href /rdr2-platinum-help/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@angular/common": "^20.3.36",
+    "@angular/compiler": "^20.3.36",
+    "@angular/core": "^20.3.36",
+    "@angular/platform-browser": "^20.3.36",
+    "@angular/service-worker": "^20.3.36",
+    "@fontsource/oswald": "^6.0.0",
+    "@fontsource/rye": "^6.0.0",
+    "rxjs": "^7.8.2",
+    "typescript": "5.9",
+    "zone.js": "^0.15.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.43",
+    "@angular/cli": "^20.3.43",
+    "@angular/compiler-cli": "^20.3.36",
+    "prettier": "^3.10.3"
+  }
+}

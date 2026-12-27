@@ -1,0 +1,177 @@
+<div (window:hashchange)="navigate()">
+  @if(page.startsWith("#/compendio")){<guide-compendium
+    [route]="page"
+    [lang]="lang"
+  />} @else if(page!=="#/missoes"){
+  <header class="mast">
+    <span><b>★ RDR2</b> PLATINUM HELP</span>
+    <div class="flags">
+      <button
+        aria-label="Português do Brasil"
+        [attr.aria-pressed]="lang==='pt'"
+        (click)="changeLanguage('pt')"
+      >
+        🇧🇷 PT</button
+      ><button
+        aria-label="English"
+        [attr.aria-pressed]="lang==='en'"
+        (click)="changeLanguage('en')"
+      >
+        🇺🇸 EN
+      </button>
+    </div>
+  </header>
+  <main class="home" [attr.lang]="lang==='pt'?'pt-BR':'en'">
+    @if(lang==='en'){
+    <small>Red Dead Redemption 2</small>
+    <h1>Platinum guide</h1>
+    <p>
+      Plan your path to the Red Dead Redemption 2 platinum trophy. Track story
+      gold medals and explore the animal compendium.
+    </p>
+    <a href="#/missoes"
+      ><h2>Mission list</h2>
+      Browse 104 missions, filter by difficulty and track your 70 gold medals.
+      Requirements are in Portuguese.</a
+    >
+    <a href="#/compendio"
+      ><h2>Compendium</h2>
+      Explore 178 animals in game order and track your progress for each one.</a
+    >
+    }@else{
+    <small>Red Dead Redemption 2</small>
+    <h1>Guia de platina</h1>
+    <p>
+      Organize sua jornada rumo à platina de Red Dead Redemption 2. Acompanhe as
+      medalhas de ouro da história e consulte os animais do compêndio.
+    </p>
+    <a href="#/missoes"
+      ><h2>Lista de missões</h2>
+      Confira os requisitos das 104 missões, filtre pela dificuldade do ouro e
+      marque seus ouros até chegar a 70.</a
+    >
+    <a href="#/compendio"
+      ><h2>Compêndio</h2>
+      Explore os 178 animais na ordem do jogo. As outras categorias chegam
+      depois.</a
+    >
+    }
+    <footer class="support">
+      <guide-backup [en]="lang==='en'" />
+      <details>
+        <summary>
+          {{lang==='pt'?'Contribuir com o projeto':'Contribute to the project'}}
+        </summary>
+        <p>
+          {{lang==='pt'?'Encontrou um erro ou tem uma dica? Inclua o nome da
+          missão ou do animal e explique o que mudaria.':'Found a mistake or
+          have a tip? Include the mission or animal name and explain what you
+          would change.'}}
+        </p>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://github.com/willianferreiradev/rdr2-platinum-help/issues/new"
+          >{{lang==='pt'?'Sugerir uma melhoria no GitHub':'Suggest an
+          improvement on GitHub'}} ↗</a
+        >
+      </details>
+      @if(pixKey){
+      <details>
+        <summary>
+          ☕ {{lang==='pt'?'Me paga um café?':'Buy me a coffee'}}
+        </summary>
+        <p>
+          {{lang==='pt'?'Apoie o guia via Pix com o valor que quiser.':'Support
+          the guide with any amount via Pix.'}}
+        </p>
+        <code>{{pixKey}}</code>
+        <button (click)="copyPix()">
+          {{copied?(lang==='pt'?'Copiada!':'Copied!'):(lang==='pt'?'Copiar chave
+          Pix':'Copy Pix key')}}
+        </button>
+      </details>
+      }
+    </footer>
+  </main>
+  } @else {
+  <header>
+    <b>★ &nbsp; RDR2</b> PLATINUM HELP
+    <a style="float: right; font: inherit; letter-spacing: 1px" href="#/"
+      >‹ INÍCIO</a
+    >
+  </header>
+  <main>
+    <section>
+      <small>★ TROFÉU · HISTÓRIA</small>
+      <h1>Corrida do Ouro</h1>
+      <strong>{{gold.size}} <span>/ 70 medalhas</span></strong>
+      <p class="gold-note">
+        Para conquistar o troféu <b>Corrida do Ouro</b>, ganhe ouro em 70
+        missões da história. Cumpra todos os requisitos de cada missão na mesma
+        tentativa.
+      </p>
+      <progress
+        aria-label="Medalhas de ouro"
+        max="70"
+        [value]="gold.size"
+      ></progress>
+      {{gold.size>=70?'Meta alcançada!':'Faltam '+(70-gold.size)+' para a
+      meta'}} · {{error || 'Salvo neste navegador'}}
+    </section>
+    <nav>
+      <input
+        type="search"
+        aria-label="Buscar missão"
+        placeholder="Buscar em português ou inglês…"
+        (input)="q=$any($event.target).value"
+      />
+      <select aria-label="Capítulo" (change)="ch=$any($event.target).value">
+        <option value="">Todos os capítulos</option>
+        @for(n of [1,2,3,4,5,6,7,8];track n){
+        <option [value]="n">{{n>6?'Epílogo '+(n-6):'Capítulo '+n}}</option>
+        }
+      </select>
+      <select
+        aria-label="Dificuldade do ouro"
+        (change)="level=$any($event.target).value"
+      >
+        <option value="">Dificuldade do ouro</option>
+        <option>Muito fácil</option>
+        <option>Fácil</option>
+        <option>Difícil</option>
+        <option>Muito difícil</option>
+      </select>
+      <select aria-label="Progresso" (change)="state=$any($event.target).value">
+        <option value="">Todas</option>
+        <option>Pendente</option>
+        <option>Ouro</option>
+      </select>
+      <select aria-label="Ordem" (change)="sort=$any($event.target).value">
+        <option value="">Por capítulo</option>
+        <option>Ouros mais fáceis</option>
+      </select>
+    </nav>
+    <details>
+      <summary>
+        {{visible.length}} de 104 missões · Como estimamos a dificuldade do
+        ouro?
+      </summary>
+      A marcação estima o esforço para cumprir a lista inteira em uma tentativa.
+      Consideramos a quantidade de requisitos, limites de tempo, precisão, tiros
+      na cabeça e restrições de dano e cura. Mesmo um único objetivo pode ter um
+      prazo apertado. Traduções livres em português. Consulte
+      <a href="https://gta-top.com/pt-br/guides/rdr2-gold-medals">GTA Top</a> e
+      <a
+        href="https://www.powerpyx.com/red-dead-redemption-2-gold-medals-guide/"
+        >PowerPyx</a
+      >.
+    </details>
+    @for(m of visible;track m.id){
+    <guide-mission [m]="m" [done]="gold.has(m.id)" (mark)="toggle(m.id)" />
+    }@empty{
+    <p>Nenhuma missão encontrada. Tente remover um filtro.</p>
+    }
+  </main>
+  }
+</div>

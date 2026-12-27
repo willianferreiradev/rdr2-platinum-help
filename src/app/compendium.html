@@ -1,0 +1,151 @@
+<div class="screen" [attr.lang]="english?'en':'pt-BR'">
+  <div class="wrap">
+    <div class="title">
+      <h1>
+        {{animals?(english?'Animals':'Animais'):(english?'Compendium':'Compêndio')}}
+      </h1>
+      @if(detail){<a href="#/compendio/animais"
+        >‹ {{english?'All animals':'Todos os animais'}}</a
+      >}@else if(animals){
+      <div class="pager">
+        <button
+          [attr.aria-label]="english?'Previous page':'Página anterior'"
+          (click)="turn(-1)"
+        >
+          ‹
+        </button>
+        {{page+1}} {{english?'of':'de'}} 12
+        <button
+          [attr.aria-label]="english?'Next page':'Próxima página'"
+          (click)="turn(1)"
+        >
+          ›
+        </button>
+      </div>
+      }@else{<a href="#/">‹ {{english?'Home':'Início'}}</a>}
+    </div>
+    @if(animals){
+    <aside class="trophies">
+      <div>
+        <strong>★ {{english?'Zoologist':'Zoólogo'}}</strong> {{english?'Study
+        the required species.':'Analise as espécies exigidas.'}}
+      </div>
+      <div>
+        <strong>★ {{english?'Skin Deep':'Arrancando o Couro'}}</strong>
+        {{english?'Skin the required species.':'Esfole as espécies exigidas.'}}
+      </div>
+      <p>
+        <span class="guarma">⚑ Guarma</span> {{english?'The 8 marked animals are
+        optional for both trophies. Tracking is never required for either
+        trophy.':'Os 8 animais com esta marca são opcionais para os dois
+        troféus. Rastrear não é obrigatório para nenhum deles.'}}
+      </p>
+    </aside>
+    @if(warning){
+    <p role="alert">
+      {{english?'Could not save changes':'Não foi possível salvar as
+      alterações'}}
+    </p>
+    } @if(detail){
+    <div class="record">
+      <div>
+        <div
+          class="picture"
+          [class.legend]="page===11"
+          [style.background-image]="portrait(index).url"
+          [style.background-position]="portrait(index).pos"
+        ></div>
+        <h2>
+          {{current[lang]}}<span class="secondary"
+            >{{current[english?'pt':'en']}}</span
+          >
+        </h2>
+      </div>
+      <div>
+        <small
+          >{{english?'Field notes':'Notas de campo'}} · {{current.id}} /
+          178</small
+        >
+        @if(guarma.has(current.id)){<span class="guarma">⚑ Guarma</span>}
+        <p>{{current.note[lang]}}</p>
+        <h3>{{english?'Compendium':'Compêndio'}} · {{percent(current)}}%</h3>
+        <animal-checks
+          [animal]="current"
+          [marks]="marks"
+          [english]="english"
+          (changed)="toggle($event)"
+        />
+      </div>
+    </div>
+    <div class="foot">
+      <a [href]="'#/compendio/animais/'+(current.id===1?178:current.id-1)"
+        >‹ {{english?'Previous':'Anterior'}}</a
+      >
+      <a [href]="'#/compendio/animais/'+(current.id%178+1)"
+        >{{english?'Next':'Próximo'}} ›</a
+      >
+    </div>
+    }@else{
+    <button class="view" [attr.aria-pressed]="expanded" (click)="switchView()">
+      {{expanded?(english?'Compact view':'Visualização
+      compacta'):(english?'Enhanced view':'Visualização melhorada')}}
+    </button>
+    <div class="gallery" [class.expanded]="expanded" (keydown)="move($event)">
+      @for(name of samples;track name;let i=$index){
+      <div
+        class="tile"
+        [class.active]="index===i"
+        (mouseenter)="index=i"
+        (focusin)="index=i"
+      >
+        <button
+          [attr.aria-label]="name[lang]+(guarma.has(name.id)?' · Guarma':'')"
+          [attr.aria-pressed]="index===i"
+          (click)="open(name.id)"
+        >
+          @if(guarma.has(name.id)){<span class="guarma">⚑ Guarma</span>}
+          <span
+            class="picture"
+            [class.legend]="page===11"
+            [style.background-image]="portrait(i).url"
+            [style.background-position]="portrait(i).pos"
+          ></span>
+          <span class="caption"
+            >{{name[lang]}}<span [attr.lang]="english?'pt-BR':'en'"
+              >{{name[english?'pt':'en']}}</span
+            ></span
+          >
+          <span class="bar" [style.width.%]="percent(name)"></span>
+        </button>
+        @if(expanded){
+
+        <animal-checks
+          [animal]="name"
+          [english]="english"
+          [marks]="marks"
+          (changed)="toggle($event)"
+        />}
+      </div>
+      }
+    </div>
+    <div class="foot">
+      {{page===11?(english?'Adapted artwork · ':'Ilustrações adaptadas ·
+      '):""}}{{page*15+index+1}} {{english?'of':'de'}} 178
+      <a href="#/compendio">‹ {{english?'Compendium':'Compêndio'}}</a>
+    </div>
+    }} @else {
+    <div class="categories">
+      <a class="entry" href="#/compendio/animais"
+        ><span class="picture"></span>{{english?'Animals':'Animais'}} ›</a
+      >
+      @for(item of upcoming;track item){
+      <div class="entry">
+        {{english?categoriesEn[$index]:item}}<small
+          >{{english?'Coming soon':'Em breve'}}</small
+        >
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,2496 @@
+[
+  {
+    "pt": "Jacaré-americano",
+    "en": "American Alligator",
+    "note": {
+      "pt": "Nas águas rasas de Bayou Nwa, procure os olhos e o focinho quase imóveis acima da superfície.",
+      "en": "In the shallows of Bayou Nwa, look for eyes and a motionless snout just above the water."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 1
+  },
+  {
+    "pt": "Jacaré-americano pequeno",
+    "en": "American Alligator (small)",
+    "note": {
+      "pt": "Nas águas rasas de Bayou Nwa, procure os olhos e o focinho quase imóveis acima da superfície.",
+      "en": "In the shallows of Bayou Nwa, look for eyes and a motionless snout just above the water."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 2
+  },
+  {
+    "pt": "Tatu-galinha",
+    "en": "Nine-Banded Armadillo",
+    "note": {
+      "pt": "Vasculhe a vegetação baixa de Cholla Springs. A carapaça distingue o tatu entre as pedras.",
+      "en": "Search the low scrub in Cholla Springs for the rounded shell among the rocks."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 3
+  },
+  {
+    "pt": "Texugo-americano",
+    "en": "American Badger",
+    "note": {
+      "pt": "Em Bolger Glade, observe o chão entre as moitas. É fácil perder de vista o corpo baixo do texugo.",
+      "en": "Scan the ground between bushes at Bolger Glade. The badger’s low profile is easy to miss."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 4
+  },
+  {
+    "pt": "Morcego-marrom",
+    "en": "Little Brown Bat",
+    "note": {
+      "pt": "Na caverna de Elysian Pool, olhe para o teto e acompanhe os grupos que saem pela entrada.",
+      "en": "Look up inside the Elysian Pool cave and watch for groups flying through the entrance."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 5
+  },
+  {
+    "pt": "Urso-negro-americano",
+    "en": "American Black Bear",
+    "note": {
+      "pt": "Procure nas clareiras de Big Valley e use binóculos para identificar a espécie antes de se aproximar.",
+      "en": "Scan Big Valley clearings with binoculars to identify the bear before approaching."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 6
+  },
+  {
+    "pt": "Urso-pardo",
+    "en": "Grizzly Bear",
+    "note": {
+      "pt": "Procure nas clareiras de Big Valley e use binóculos para identificar a espécie antes de se aproximar.",
+      "en": "Scan Big Valley clearings with binoculars to identify the bear before approaching."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 7
+  },
+  {
+    "pt": "Castor-americano",
+    "en": "North American Beaver",
+    "note": {
+      "pt": "Observe a margem de Owanjila. O castor costuma nadar perto da terra firme.",
+      "en": "Watch the shore at Owanjila for beavers swimming close to land."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 8
+  },
+  {
+    "pt": "Gaio-azul",
+    "en": "Blue Jay",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 9
+  },
+  {
+    "pt": "Javali",
+    "en": "Wild Boar",
+    "note": {
+      "pt": "Procure pequenos grupos na borda do pântano de Bluewater Marsh.",
+      "en": "Look for small groups along the edge of Bluewater Marsh."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 10
+  },
+  {
+    "pt": "Cervo-de-cauda-branca",
+    "en": "Whitetail Buck",
+    "note": {
+      "pt": "Nos Heartlands, observe os grupos à distância. A aproximação rápida costuma dispersá-los.",
+      "en": "Watch groups from a distance in the Heartlands. A quick approach can scatter them."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 11
+  },
+  {
+    "pt": "Corça-de-cauda-branca",
+    "en": "Whitetail Deer",
+    "note": {
+      "pt": "Nos Heartlands, observe os grupos à distância. A aproximação rápida costuma dispersá-los.",
+      "en": "Watch groups from a distance in the Heartlands. A quick approach can scatter them."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 12
+  },
+  {
+    "pt": "Bisão-americano",
+    "en": "American Bison",
+    "note": {
+      "pt": "Procure grandes manadas nas planícies a leste de Valentine.",
+      "en": "Look for large herds on the plains east of Valentine."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 13
+  },
+  {
+    "pt": "Touro Angus",
+    "en": "Angus Bull",
+    "note": {
+      "pt": "Observe os currais de fazendas em New Hanover. Use os binóculos para distinguir as raças sem entrar no cercado.",
+      "en": "Check ranch pens in New Hanover. Identify the breed with binoculars from outside the fence."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 14
+  },
+  {
+    "pt": "Touro Devon",
+    "en": "Devon Bull",
+    "note": {
+      "pt": "Observe os currais de fazendas em New Hanover. Use os binóculos para distinguir as raças sem entrar no cercado.",
+      "en": "Check ranch pens in New Hanover. Identify the breed with binoculars from outside the fence."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 15
+  },
+  {
+    "pt": "Touro Hereford",
+    "en": "Hereford Bull",
+    "note": {
+      "pt": "Observe os currais de fazendas em New Hanover. Use os binóculos para distinguir as raças sem entrar no cercado.",
+      "en": "Check ranch pens in New Hanover. Identify the breed with binoculars from outside the fence."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 16
+  },
+  {
+    "pt": "Rã-touro-americana",
+    "en": "American Bullfrog",
+    "note": {
+      "pt": "Examine a faixa de lama junto à água em Bayou Nwa. Procure movimento entre os juncos.",
+      "en": "Scan the muddy waterline in Bayou Nwa for movement among the reeds."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 17
+  },
+  {
+    "pt": "Cardeal-do-norte",
+    "en": "Northern Cardinal",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 18
+  },
+  {
+    "pt": "Gato-doméstico-americano",
+    "en": "American Domestic Cat",
+    "note": {
+      "pt": "Procure perto de casas e celeiros nos povoados. Basta analisar o gato para completar a ficha.",
+      "en": "Look around houses and barns in settlements. Studying the cat completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 19
+  },
+  {
+    "pt": "Tagarela-dos-cedros",
+    "en": "Cedar Waxwing",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 20
+  },
+  {
+    "pt": "Galinha Dominique",
+    "en": "Dominique Chicken",
+    "note": {
+      "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
+      "en": "Check farm chicken coops. Confirm each bird’s name before moving on."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 21
+  },
+  {
+    "pt": "Galo Dominique",
+    "en": "Dominique Rooster",
+    "note": {
+      "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
+      "en": "Check farm chicken coops. Confirm each bird’s name before moving on."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 22
+  },
+  {
+    "pt": "Galinha Java",
+    "en": "Java Chicken",
+    "note": {
+      "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
+      "en": "Check farm chicken coops. Confirm each bird’s name before moving on."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 23
+  },
+  {
+    "pt": "Galo Java",
+    "en": "Java Rooster",
+    "note": {
+      "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
+      "en": "Check farm chicken coops. Confirm each bird’s name before moving on."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 24
+  },
+  {
+    "pt": "Galinha Leghorn",
+    "en": "Leghorn Chicken",
+    "note": {
+      "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
+      "en": "Check farm chicken coops. Confirm each bird’s name before moving on."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 25
+  },
+  {
+    "pt": "Galo Leghorn",
+    "en": "Leghorn Rooster",
+    "note": {
+      "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
+      "en": "Check farm chicken coops. Confirm each bird’s name before moving on."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 26
+  },
+  {
+    "pt": "Galinha-grande-das-pradarias",
+    "en": "Greater Prairie Chicken",
+    "note": {
+      "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
+      "en": "Move slowly through New Hanover fields. The bird may flush suddenly when you approach."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 27
+  },
+  {
+    "pt": "Esquilo-listrado-do-oeste",
+    "en": "Western Chipmunk",
+    "note": {
+      "pt": "Em Cumberland Forest, observe o chão perto dos troncos. Movimentos rápidos entre as folhas denunciam o esquilo.",
+      "en": "Watch the forest floor around tree trunks in Cumberland Forest for quick movements in the leaves."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 28
+  },
+  {
+    "pt": "Condor-da-califórnia",
+    "en": "Californian Condor",
+    "note": {
+      "pt": "Nas falésias de New Austin, procure aves grandes planando nas correntes de ar.",
+      "en": "Search the cliffs of New Austin for large birds riding the air currents."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 29
+  },
+  {
+    "pt": "Puma",
+    "en": "Cougar",
+    "note": {
+      "pt": "Na estrada ao norte de Owanjila, vigie a mata junto ao caminho. O puma pode atacar de surpresa.",
+      "en": "Watch the tree line along the road north of Owanjila. Cougars can ambush you."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 30
+  },
+  {
+    "pt": "Biguá-de-crista-dupla",
+    "en": "Double-crested Cormorant",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 31
+  },
+  {
+    "pt": "Biguá",
+    "en": "Neotropic Cormorant",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 32
+  },
+  {
+    "pt": "Vaca Cracker da Flórida",
+    "en": "Florida Cracker Cow",
+    "note": {
+      "pt": "Observe os currais de fazendas em New Hanover. Use os binóculos para distinguir as raças sem entrar no cercado.",
+      "en": "Check ranch pens in New Hanover. Identify the breed with binoculars from outside the fence."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 33
+  },
+  {
+    "pt": "Coiote-do-vale-da-califórnia",
+    "en": "California Valley Coyote",
+    "note": {
+      "pt": "Nos Heartlands, fique de olho em pares cruzando as estradas abertas.",
+      "en": "Watch for pairs crossing open roads in the Heartlands."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 34
+  },
+  {
+    "pt": "Caranguejo-terrestre-cubano",
+    "en": "Cuban Land Crab",
+    "note": {
+      "pt": "Explore a ilha grande a oeste de Clemens Point. Percorra a praia devagar e observe o chão.",
+      "en": "Explore the large island west of Clemens Point. Walk the beach slowly and watch the ground."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 35
+  },
+  {
+    "pt": "Lagostim-vermelho-do-pântano",
+    "en": "Red Swamp Crayfish",
+    "note": {
+      "pt": "Examine a faixa de lama junto à água em Bayou Nwa. Procure movimento entre os juncos.",
+      "en": "Scan the muddy waterline in Bayou Nwa for movement among the reeds."
+    },
+    "actions": [
+      "study",
+      "collect"
+    ],
+    "id": 36
+  },
+  {
+    "pt": "Grou-americano",
+    "en": "Whooping Crane",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 37
+  },
+  {
+    "pt": "Grou-canadense",
+    "en": "Sandhill Crane",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 38
+  },
+  {
+    "pt": "Corvo-americano",
+    "en": "American Crow",
+    "note": {
+      "pt": "Observe as carcaças em campo aberto. Espere a ave pousar para analisá-la com mais facilidade.",
+      "en": "Watch carcasses in open country. Wait for the bird to land for an easier study."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 39
+  },
+  {
+    "pt": "Foxhound-americano",
+    "en": "American Fox Hound",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 40
+  },
+  {
+    "pt": "Pastor-australiano",
+    "en": "Australian Shepherd",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 41
+  },
+  {
+    "pt": "Cão-de-santo-humberto",
+    "en": "Bloodhound",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 42
+  },
+  {
+    "pt": "Coonhound azul",
+    "en": "Bluetick Coonhound",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 43
+  },
+  {
+    "pt": "Border collie",
+    "en": "Border Collie",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 44
+  },
+  {
+    "pt": "Cão-leopardo-de-catahoula",
+    "en": "Catahoula Cur",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 45
+  },
+  {
+    "pt": "Retriever da baía de Chesapeake",
+    "en": "Chesapeake Bay Retriever",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 46
+  },
+  {
+    "pt": "Husky siberiano",
+    "en": "Siberian Husky",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 47
+  },
+  {
+    "pt": "Labrador retriever",
+    "en": "Labrador Retriever",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 48
+  },
+  {
+    "pt": "Poodle",
+    "en": "Poodle",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 49
+  },
+  {
+    "pt": "Vira-lata",
+    "en": "Mutt",
+    "note": {
+      "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
+      "en": "Look around houses and ranches. Studying the dog completes its entry."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 50
+  },
+  {
+    "pt": "Rufus",
+    "en": "Rufus",
+    "note": {
+      "pt": "Rufus é o cão da família Marston. Procure por ele em Beecher’s Hope durante o epílogo.",
+      "en": "Rufus is the Marston family dog. Look for him at Beecher’s Hope during the epilogue."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 51
+  },
+  {
+    "pt": "Burro-comum",
+    "en": "Standard Donkey",
+    "note": {
+      "pt": "Observe os animais de carga nas fazendas. Confira as orelhas e o porte para diferenciar burros de mulas.",
+      "en": "Check pack animals on farms. Compare ear length and build to distinguish donkeys from mules."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 52
+  },
+  {
+    "pt": "Pato-real",
+    "en": "Mallard Duck",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 53
+  },
+  {
+    "pt": "Pato-de-pequim",
+    "en": "Pekin Duck",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 54
+  },
+  {
+    "pt": "Águia-careca",
+    "en": "Bald Eagle",
+    "note": {
+      "pt": "Observe os pontos altos e isolados, como rochedos e postes. Examine a silhueta antes que a ave levante voo.",
+      "en": "Scan isolated high perches such as rocks and posts. Check the silhouette before the bird takes flight."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 55
+  },
+  {
+    "pt": "Águia-real",
+    "en": "Golden Eagle",
+    "note": {
+      "pt": "Observe os pontos altos e isolados, como rochedos e postes. Examine a silhueta antes que a ave levante voo.",
+      "en": "Scan isolated high perches such as rocks and posts. Check the silhouette before the bird takes flight."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 56
+  },
+  {
+    "pt": "Garça-avermelhada",
+    "en": "Reddish Egret",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 57
+  },
+  {
+    "pt": "Garça-branca-pequena-europeia",
+    "en": "Little Egret",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 58
+  },
+  {
+    "pt": "Garça-branca-pequena",
+    "en": "Snowy Egret",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 59
+  },
+  {
+    "pt": "Uapiti das Montanhas Rochosas (macho)",
+    "en": "Rocky Mountain Bull Elk",
+    "note": {
+      "pt": "Nas florestas montanhosas de Ambarino, procure nas clareiras entre os pinheiros.",
+      "en": "In the mountain forests of Ambarino, scan the clearings between pine trees."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 60
+  },
+  {
+    "pt": "Uapiti das Montanhas Rochosas (fêmea)",
+    "en": "Rocky Mountain Cow Elk",
+    "note": {
+      "pt": "Nas florestas montanhosas de Ambarino, procure nas clareiras entre os pinheiros.",
+      "en": "In the mountain forests of Ambarino, scan the clearings between pine trees."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 61
+  },
+  {
+    "pt": "Raposa-vermelha-americana",
+    "en": "American Red Fox",
+    "note": {
+      "pt": "Nas bordas da mata, observe a cor da pelagem antes que a raposa volte a se esconder.",
+      "en": "Watch the forest edge and check the fox’s coat color before it slips back into cover."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 62
+  },
+  {
+    "pt": "Raposa-cinzenta-americana",
+    "en": "American Gray Fox",
+    "note": {
+      "pt": "Nas bordas da mata, observe a cor da pelagem antes que a raposa volte a se esconder.",
+      "en": "Watch the forest edge and check the fox’s coat color before it slips back into cover."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 63
+  },
+  {
+    "pt": "Raposa-prateada",
+    "en": "Silver Fox",
+    "note": {
+      "pt": "Nas bordas da mata, observe a cor da pelagem antes que a raposa volte a se esconder.",
+      "en": "Watch the forest edge and check the fox’s coat color before it slips back into cover."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 64
+  },
+  {
+    "pt": "Monstro-de-gila-listrado",
+    "en": "Banded Gila Monster",
+    "note": {
+      "pt": "Procure junto às rochas no deserto de New Austin. A pele se confunde com o solo seco.",
+      "en": "Search around rocks in the New Austin desert. The skin blends into dry ground."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 65
+  },
+  {
+    "pt": "Cabra-alpina",
+    "en": "Alpine Goat",
+    "note": {
+      "pt": "Procure nos cercados de Larned Sod. Você pode analisar a cabra do lado de fora.",
+      "en": "Check the pens at Larned Sod. You can study the goat from outside."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 66
+  },
+  {
+    "pt": "Ganso-do-canadá",
+    "en": "Canada Goose",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 67
+  },
+  {
+    "pt": "Gavião-ferrugíneo",
+    "en": "Ferruginous Hawk",
+    "note": {
+      "pt": "Observe os pontos altos e isolados, como rochedos e postes. Examine a silhueta antes que a ave levante voo.",
+      "en": "Scan isolated high perches such as rocks and posts. Check the silhouette before the bird takes flight."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 68
+  },
+  {
+    "pt": "Gavião-de-cauda-vermelha",
+    "en": "Red-tailed Hawk",
+    "note": {
+      "pt": "Observe os pontos altos e isolados, como rochedos e postes. Examine a silhueta antes que a ave levante voo.",
+      "en": "Scan isolated high perches such as rocks and posts. Check the silhouette before the bird takes flight."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 69
+  },
+  {
+    "pt": "Gavião-calçado",
+    "en": "Rough-legged Hawk",
+    "note": {
+      "pt": "Observe os pontos altos e isolados, como rochedos e postes. Examine a silhueta antes que a ave levante voo.",
+      "en": "Scan isolated high perches such as rocks and posts. Check the silhouette before the bird takes flight."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 70
+  },
+  {
+    "pt": "Garça-azul-grande",
+    "en": "Great Blue Heron",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 71
+  },
+  {
+    "pt": "Garça-tricolor",
+    "en": "Tricolored Heron",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 72
+  },
+  {
+    "pt": "Iguana-do-deserto",
+    "en": "Desert Iguana",
+    "note": {
+      "pt": "Procure junto às rochas no deserto de New Austin. A pele se confunde com o solo seco.",
+      "en": "Search around rocks in the New Austin desert. The skin blends into dry ground."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 73
+  },
+  {
+    "pt": "Iguana-verde",
+    "en": "Green Iguana",
+    "note": {
+      "pt": "Explore a ilha grande a oeste de Clemens Point. Percorra a praia devagar e observe o chão.",
+      "en": "Explore the large island west of Clemens Point. Walk the beach slowly and watch the ground."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 74
+  },
+  {
+    "pt": "Cateto",
+    "en": "Collared Peccary",
+    "note": {
+      "pt": "Em New Austin, procure pequenos grupos entre os arbustos do deserto.",
+      "en": "Look for small groups in the desert scrub of New Austin."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 75
+  },
+  {
+    "pt": "Mobelha-grande",
+    "en": "Common Loon",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 76
+  },
+  {
+    "pt": "Mobelha-do-pacífico",
+    "en": "Pacific Loon",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 77
+  },
+  {
+    "pt": "Mobelha-de-bico-amarelo",
+    "en": "Yellow-billed Loon",
+    "note": {
+      "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
+      "en": "Scan lake surfaces and shorelines with binoculars before the bird flies away."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 78
+  },
+  {
+    "pt": "Alce-do-oeste (macho)",
+    "en": "Western Bull Moose",
+    "note": {
+      "pt": "Observe a margem perto de Brandywine Drop de longe. O alce costuma aparecer sozinho.",
+      "en": "Scan the shore near Brandywine Drop from a distance. Moose often appear alone."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 79
+  },
+  {
+    "pt": "Alce-do-oeste (fêmea)",
+    "en": "Western Moose",
+    "note": {
+      "pt": "Observe a margem perto de Brandywine Drop de longe. O alce costuma aparecer sozinho.",
+      "en": "Scan the shore near Brandywine Drop from a distance. Moose often appear alone."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 80
+  },
+  {
+    "pt": "Mula",
+    "en": "Mule",
+    "note": {
+      "pt": "Observe os animais de carga nas fazendas. Confira as orelhas e o porte para diferenciar burros de mulas.",
+      "en": "Check pack animals on farms. Compare ear length and build to distinguish donkeys from mules."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 81
+  },
+  {
+    "pt": "Rato-almiscarado-americano",
+    "en": "American Muskrat",
+    "note": {
+      "pt": "Em Dewberry Creek, siga a margem procurando um pequeno roedor nadando perto da terra.",
+      "en": "Follow the bank of Dewberry Creek and watch for a small rodent swimming near shore."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 82
+  },
+  {
+    "pt": "Corrupião-de-baltimore",
+    "en": "Baltimore Oriole",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 83
+  },
+  {
+    "pt": "Corrupião-de-capuz",
+    "en": "Hooded Oriole",
+    "note": {
+      "pt": "Observe as árvores e os telhados próximos aos campos de Braithwaite Manor.",
+      "en": "Check trees and rooftops near the fields of Braithwaite Manor."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 84
+  },
+  {
+    "pt": "Corujão-da-califórnia",
+    "en": "Californian Horned Owl",
+    "note": {
+      "pt": "Ao anoitecer, examine galhos altos e postes. A silhueta das orelhas ajuda a identificar a coruja.",
+      "en": "At dusk, scan high branches and posts. Look for the owl’s distinctive ear tufts."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 85
+  },
+  {
+    "pt": "Corujão-do-litoral",
+    "en": "Coastal Horned Owl",
+    "note": {
+      "pt": "Ao anoitecer, examine galhos altos e postes. A silhueta das orelhas ajuda a identificar a coruja.",
+      "en": "At dusk, scan high branches and posts. Look for the owl’s distinctive ear tufts."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 86
+  },
+  {
+    "pt": "Corujão-americano",
+    "en": "Great Horned Owl",
+    "note": {
+      "pt": "Ao anoitecer, examine galhos altos e postes. A silhueta das orelhas ajuda a identificar a coruja.",
+      "en": "At dusk, scan high branches and posts. Look for the owl’s distinctive ear tufts."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 87
+  },
+  {
+    "pt": "Boi Angus",
+    "en": "Angus Ox",
+    "note": {
+      "pt": "Observe os currais de fazendas em New Hanover. Use os binóculos para distinguir as raças sem entrar no cercado.",
+      "en": "Check ranch pens in New Hanover. Identify the breed with binoculars from outside the fence."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 88
+  },
+  {
+    "pt": "Boi Devon",
+    "en": "Devon Ox",
+    "note": {
+      "pt": "Observe os currais de fazendas em New Hanover. Use os binóculos para distinguir as raças sem entrar no cercado.",
+      "en": "Check ranch pens in New Hanover. Identify the breed with binoculars from outside the fence."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 89
+  },
+  {
+    "pt": "Pantera",
+    "en": "Panther",
+    "note": {
+      "pt": "Na mata ao sul de Braithwaite Manor, perto de Old Harry Fen, observe a vegetação densa à distância.",
+      "en": "Near Old Harry Fen south of Braithwaite Manor, scan dense cover from a distance."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 90
+  },
+  {
+    "pt": "Pantera-da-flórida",
+    "en": "Florida Panther",
+    "note": {
+      "pt": "Na mata ao sul de Braithwaite Manor, perto de Old Harry Fen, observe a vegetação densa à distância.",
+      "en": "Near Old Harry Fen south of Braithwaite Manor, scan dense cover from a distance."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 91
+  },
+  {
+    "pt": "Periquito-da-carolina",
+    "en": "Carolina Parakeet",
+    "note": {
+      "pt": "Nos campos perto de Hagen Orchards, procure um bando verde na relva antes que levante voo.",
+      "en": "Near Hagen Orchards, look for a green flock in the grass before it takes flight."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 92
+  },
+  {
+    "pt": "Arara-canindé",
+    "en": "Blue and Yellow Macaw",
+    "note": {
+      "pt": "Em Guarma, observe as árvores junto ao rio e à cachoeira. A cor das penas ajuda a distinguir as araras.",
+      "en": "In Guarma, check trees by the river and waterfall. Use plumage color to tell the macaws apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 93
+  },
+  {
+    "pt": "Arara-verde-grande",
+    "en": "Great Green Macaw",
+    "note": {
+      "pt": "Em Guarma, observe as árvores junto ao rio e à cachoeira. A cor das penas ajuda a distinguir as araras.",
+      "en": "In Guarma, check trees by the river and waterfall. Use plumage color to tell the macaws apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 94
+  },
+  {
+    "pt": "Araracanga",
+    "en": "Scarlet Macaw",
+    "note": {
+      "pt": "Em Guarma, observe as árvores junto ao rio e à cachoeira. A cor das penas ajuda a distinguir as araras.",
+      "en": "In Guarma, check trees by the river and waterfall. Use plumage color to tell the macaws apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 95
+  },
+  {
+    "pt": "Pelicano-branco-americano",
+    "en": "American White Pelican",
+    "note": {
+      "pt": "Percorra a costa e examine os cais de Saint Denis. Procure aves descansando perto da água.",
+      "en": "Follow the coast and check the docks of Saint Denis for birds resting near the water."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 96
+  },
+  {
+    "pt": "Pelicano-pardo",
+    "en": "Brown Pelican",
+    "note": {
+      "pt": "Percorra a costa e examine os cais de Saint Denis. Procure aves descansando perto da água.",
+      "en": "Follow the coast and check the docks of Saint Denis for birds resting near the water."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 97
+  },
+  {
+    "pt": "Faisão-de-coleira",
+    "en": "Ring-necked Pheasant",
+    "note": {
+      "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
+      "en": "Move slowly through New Hanover fields. The bird may flush suddenly when you approach."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 98
+  },
+  {
+    "pt": "Faisão-chinês-de-coleira",
+    "en": "Chinese Ring-necked Pheasant",
+    "note": {
+      "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
+      "en": "Move slowly through New Hanover fields. The bird may flush suddenly when you approach."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 99
+  },
+  {
+    "pt": "Porco Berkshire",
+    "en": "Berkshire Pig",
+    "note": {
+      "pt": "Procure nos chiqueiros perto de Flatneck Station. Confira a raça com os binóculos.",
+      "en": "Look in pig pens near Flatneck Station. Confirm the breed with binoculars."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 100
+  },
+  {
+    "pt": "Porco Big China",
+    "en": "Big China Pig",
+    "note": {
+      "pt": "Procure nos chiqueiros perto de Flatneck Station. Confira a raça com os binóculos.",
+      "en": "Look in pig pens near Flatneck Station. Confirm the breed with binoculars."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 101
+  },
+  {
+    "pt": "Porco Old Spot",
+    "en": "Old Spot Pig",
+    "note": {
+      "pt": "Procure nos chiqueiros perto de Flatneck Station. Confira a raça com os binóculos.",
+      "en": "Look in pig pens near Flatneck Station. Confirm the breed with binoculars."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 102
+  },
+  {
+    "pt": "Pomba-de-cauda-barrada",
+    "en": "Band-tailed Pigeon",
+    "note": {
+      "pt": "Examine os arredores de Riggs Station, principalmente os pontos de pouso sobre as construções.",
+      "en": "Check around Riggs Station, especially perches on buildings."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 103
+  },
+  {
+    "pt": "Pombo-doméstico",
+    "en": "Rock Pigeon",
+    "note": {
+      "pt": "Examine os arredores de Riggs Station, principalmente os pontos de pouso sobre as construções.",
+      "en": "Check around Riggs Station, especially perches on buildings."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 104
+  },
+  {
+    "pt": "Gambá-da-virgínia",
+    "en": "Virginia Opossum",
+    "note": {
+      "pt": "À noite, procure perto de Ringneck Creek. O gambá pode se fingir de morto ao se sentir ameaçado.",
+      "en": "Search near Ringneck Creek at night. The opossum may play dead when threatened."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 105
+  },
+  {
+    "pt": "Antilocapra-americana (macho)",
+    "en": "American Pronghorn Buck",
+    "note": {
+      "pt": "Procure manadas velozes nos campos abertos dos Heartlands.",
+      "en": "Look for fast-moving herds on the open grasslands of the Heartlands."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 106
+  },
+  {
+    "pt": "Antilocapra-americana (fêmea)",
+    "en": "American Pronghorn Doe",
+    "note": {
+      "pt": "Procure manadas velozes nos campos abertos dos Heartlands.",
+      "en": "Look for fast-moving herds on the open grasslands of the Heartlands."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 107
+  },
+  {
+    "pt": "Antilocapra-de-sonora (macho)",
+    "en": "Sonoran Pronghorn Buck",
+    "note": {
+      "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
+      "en": "Scan the New Austin plains from a distance to identify the variant before startling the herd."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 108
+  },
+  {
+    "pt": "Antilocapra-de-sonora (fêmea)",
+    "en": "Sonoran Pronghorn Doe",
+    "note": {
+      "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
+      "en": "Scan the New Austin plains from a distance to identify the variant before startling the herd."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 109
+  },
+  {
+    "pt": "Antilocapra-da-baixa-califórnia (macho)",
+    "en": "Baja California Pronghorn Buck",
+    "note": {
+      "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
+      "en": "Scan the New Austin plains from a distance to identify the variant before startling the herd."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 110
+  },
+  {
+    "pt": "Antilocapra-da-baixa-califórnia (fêmea)",
+    "en": "Baja California Pronghorn Doe",
+    "note": {
+      "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
+      "en": "Scan the New Austin plains from a distance to identify the variant before startling the herd."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 111
+  },
+  {
+    "pt": "Codorna-da-califórnia",
+    "en": "California Quail",
+    "note": {
+      "pt": "Nos campos abertos, procure pequenas aves andando em grupo entre as moitas.",
+      "en": "In open fields, look for tiny birds moving in groups between bushes."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 112
+  },
+  {
+    "pt": "Carneiro-selvagem da Sierra Nevada",
+    "en": "Sierra Nevada Bighorn Ram",
+    "note": {
+      "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
+      "en": "Scan rocky mountain slopes for groups on ledges above the trail."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 113
+  },
+  {
+    "pt": "Ovelha-selvagem da Sierra Nevada",
+    "en": "Sierra Nevada Bighorn Sheep",
+    "note": {
+      "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
+      "en": "Scan rocky mountain slopes for groups on ledges above the trail."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 114
+  },
+  {
+    "pt": "Carneiro-selvagem do deserto",
+    "en": "Desert Bighorn Ram",
+    "note": {
+      "pt": "Observe as colinas áridas de New Austin. Procure ovelhas e carneiros entre as rochas.",
+      "en": "Scan the dry hills of New Austin for sheep and rams among the rocks."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 115
+  },
+  {
+    "pt": "Ovelha-selvagem do deserto",
+    "en": "Desert Bighorn Sheep",
+    "note": {
+      "pt": "Observe as colinas áridas de New Austin. Procure ovelhas e carneiros entre as rochas.",
+      "en": "Scan the dry hills of New Austin for sheep and rams among the rocks."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 116
+  },
+  {
+    "pt": "Carneiro-selvagem das Montanhas Rochosas",
+    "en": "Rocky Mountain Bighorn Ram",
+    "note": {
+      "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
+      "en": "Scan rocky mountain slopes for groups on ledges above the trail."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 117
+  },
+  {
+    "pt": "Ovelha-selvagem das Montanhas Rochosas",
+    "en": "Rocky Mountain Bighorn Sheep",
+    "note": {
+      "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
+      "en": "Scan rocky mountain slopes for groups on ledges above the trail."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 118
+  },
+  {
+    "pt": "Lebre-de-cauda-preta",
+    "en": "Black-tailed Jackrabbit",
+    "note": {
+      "pt": "Nas estradas dos Heartlands, observe a relva baixa nas laterais. A lebre costuma disparar ao se assustar.",
+      "en": "Watch the short grass along Heartlands roads. Hares sprint away when startled."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 119
+  },
+  {
+    "pt": "Guaxinim-norte-americano",
+    "en": "North American Raccoon",
+    "note": {
+      "pt": "Procure à noite na vegetação perto de Ringneck Creek. Avance devagar para observar o animal.",
+      "en": "Search the brush near Ringneck Creek at night. Move slowly to observe the animal."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 120
+  },
+  {
+    "pt": "Rato-preto",
+    "en": "Black Rat",
+    "note": {
+      "pt": "Examine os becos e as docas de Saint Denis. Observe os cantos escuros junto às paredes.",
+      "en": "Search alleys and docks in Saint Denis. Watch dark corners along the walls."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 121
+  },
+  {
+    "pt": "Ratazana",
+    "en": "Brown Rat",
+    "note": {
+      "pt": "Examine os becos e as docas de Saint Denis. Observe os cantos escuros junto às paredes.",
+      "en": "Search alleys and docks in Saint Denis. Watch dark corners along the walls."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 122
+  },
+  {
+    "pt": "Corvo-do-oeste",
+    "en": "Western Raven",
+    "note": {
+      "pt": "Observe as carcaças em campo aberto. Espere a ave pousar para analisá-la com mais facilidade.",
+      "en": "Watch carcasses in open country. Wait for the bird to land for an easier study."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 123
+  },
+  {
+    "pt": "Atobá-de-pés-vermelhos",
+    "en": "Red-footed Booby",
+    "note": {
+      "pt": "Em Guarma, acompanhe o curso do rio e procure a ave em voo acima da água.",
+      "en": "In Guarma, follow the river and watch for the bird flying over the water."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 124
+  },
+  {
+    "pt": "Tordo-americano",
+    "en": "American Robin",
+    "note": {
+      "pt": "Em Roanoke Ridge, procure aves pequenas pousadas junto às árvores e às margens dos rios.",
+      "en": "In Roanoke Ridge, look for small birds perched near trees and riverbanks."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 125
+  },
+  {
+    "pt": "Colhereiro-rosado",
+    "en": "Roseate Spoonbill",
+    "note": {
+      "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
+      "en": "Search the shallows of Bluewater Marsh. Check leg and plumage colors to tell wading birds apart."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 126
+  },
+  {
+    "pt": "Gaivota-prateada",
+    "en": "Herring Gull",
+    "note": {
+      "pt": "Percorra a costa e examine os cais de Saint Denis. Procure aves descansando perto da água.",
+      "en": "Follow the coast and check the docks of Saint Denis for birds resting near the water."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 127
+  },
+  {
+    "pt": "Gaivota-alegre",
+    "en": "Laughing Gull",
+    "note": {
+      "pt": "Percorra a costa e examine os cais de Saint Denis. Procure aves descansando perto da água.",
+      "en": "Follow the coast and check the docks of Saint Denis for birds resting near the water."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 128
+  },
+  {
+    "pt": "Gaivota-de-bico-anelado",
+    "en": "Ring-billed Gull",
+    "note": {
+      "pt": "Percorra a costa e examine os cais de Saint Denis. Procure aves descansando perto da água.",
+      "en": "Follow the coast and check the docks of Saint Denis for birds resting near the water."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 129
+  },
+  {
+    "pt": "Ovelha-merina",
+    "en": "Merino Sheep",
+    "note": {
+      "pt": "Procure nos currais de Emerald Ranch. Analise a ovelha de fora do cercado.",
+      "en": "Check the pens at Emerald Ranch. Study the sheep from outside the fence."
+    },
+    "actions": [
+      "study"
+    ],
+    "id": 130
+  },
+  {
+    "pt": "Cangambá-listrado",
+    "en": "Striped Skunk",
+    "note": {
+      "pt": "Procure à noite na vegetação perto de Ringneck Creek. Avance devagar para observar o animal.",
+      "en": "Search the brush near Ringneck Creek at night. Move slowly to observe the animal."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 131
+  },
+  {
+    "pt": "Jiboia-vermelha",
+    "en": "Red Boa Snake",
+    "note": {
+      "pt": "Em Guarma, examine o solo na vegetação abaixo do acampamento. Mantenha distância para analisar a cobra.",
+      "en": "In Guarma, scan the ground in the vegetation downhill from camp. Study the snake from a distance."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 132
+  },
+  {
+    "pt": "Jiboia-arco-íris",
+    "en": "Rainbow Boa Snake",
+    "note": {
+      "pt": "Em Guarma, examine o solo na vegetação abaixo do acampamento. Mantenha distância para analisar a cobra.",
+      "en": "In Guarma, scan the ground in the vegetation downhill from camp. Study the snake from a distance."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 133
+  },
+  {
+    "pt": "Jiboia Sunglow",
+    "en": "Sunglow Boa Snake",
+    "note": {
+      "pt": "Em Guarma, examine o solo na vegetação abaixo do acampamento. Mantenha distância para analisar a cobra.",
+      "en": "In Guarma, scan the ground in the vegetation downhill from camp. Study the snake from a distance."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 134
+  },
+  {
+    "pt": "Cascavel-diamante",
+    "en": "Diamondback Rattlesnake",
+    "note": {
+      "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
+      "en": "Watch the ground beside trails. If you hear a warning or your horse becomes restless, stop and scan the brush."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 135
+  },
+  {
+    "pt": "Jararaca-lança",
+    "en": "Fer-de-Lance Snake",
+    "note": {
+      "pt": "Em Guarma, examine o solo na vegetação abaixo do acampamento. Mantenha distância para analisar a cobra.",
+      "en": "In Guarma, scan the ground in the vegetation downhill from camp. Study the snake from a distance."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 136
+  },
+  {
+    "pt": "Cascavel-de-cauda-preta",
+    "en": "Black-tailed Rattlesnake",
+    "note": {
+      "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
+      "en": "Watch the ground beside trails. If you hear a warning or your horse becomes restless, stop and scan the brush."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 137
+  },
+  {
+    "pt": "Cascavel-da-madeira",
+    "en": "Timber Rattlesnake",
+    "note": {
+      "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
+      "en": "Watch the ground beside trails. If you hear a warning or your horse becomes restless, stop and scan the brush."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 138
+  },
+  {
+    "pt": "Cabeça-de-cobre-do-norte",
+    "en": "Northern Copperhead Snake",
+    "note": {
+      "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
+      "en": "Watch the ground beside trails. If you hear a warning or your horse becomes restless, stop and scan the brush."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 139
+  },
+  {
+    "pt": "Cabeça-de-cobre-do-sul",
+    "en": "Southern Copperhead Snake",
+    "note": {
+      "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
+      "en": "Watch the ground beside trails. If you hear a warning or your horse becomes restless, stop and scan the brush."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 140
+  },
+  {
+    "pt": "Cobra-d’água das planícies centrais",
+    "en": "Midland Water Snake",
+    "note": {
+      "pt": "Siga as margens de rios e lagos. Procure o movimento sinuoso da cobra na superfície.",
+      "en": "Follow riverbanks and lake edges. Look for a winding movement across the surface."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 141
+  },
+  {
+    "pt": "Boca-de-algodão",
+    "en": "Cottonmouth Snake",
+    "note": {
+      "pt": "Siga as margens de rios e lagos. Procure o movimento sinuoso da cobra na superfície.",
+      "en": "Follow riverbanks and lake edges. Look for a winding movement across the surface."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 142
+  },
+  {
+    "pt": "Cobra-d’água-do-norte",
+    "en": "Northern Water Snake",
+    "note": {
+      "pt": "Siga as margens de rios e lagos. Procure o movimento sinuoso da cobra na superfície.",
+      "en": "Follow riverbanks and lake edges. Look for a winding movement across the surface."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 143
+  },
+  {
+    "pt": "Sanhaçu-escarlate",
+    "en": "Scarlet Tanager Songbird",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 144
+  },
+  {
+    "pt": "Sanhaçu-do-oeste",
+    "en": "Western Tanager Songbird",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 145
+  },
+  {
+    "pt": "Pardal-montês",
+    "en": "Eurasian Tree Sparrow",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 146
+  },
+  {
+    "pt": "Pardal-arborícola-americano",
+    "en": "American Tree Sparrow",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 147
+  },
+  {
+    "pt": "Pardal-de-coroa-dourada",
+    "en": "Golden Crowned Sparrow",
+    "note": {
+      "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
+      "en": "Check fences and low branches in the Heartlands with binoculars. Study the bird while it is perched."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 148
+  },
+  {
+    "pt": "Esquilo-vermelho-americano",
+    "en": "American Red Squirrel",
+    "note": {
+      "pt": "Em Cumberland Forest, observe o chão perto dos troncos. Movimentos rápidos entre as folhas denunciam o esquilo.",
+      "en": "Watch the forest floor around tree trunks in Cumberland Forest for quick movements in the leaves."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 149
+  },
+  {
+    "pt": "Esquilo-cinzento-do-oeste",
+    "en": "Western Gray Squirrel",
+    "note": {
+      "pt": "Em Cumberland Forest, observe o chão perto dos troncos. Movimentos rápidos entre as folhas denunciam o esquilo.",
+      "en": "Watch the forest floor around tree trunks in Cumberland Forest for quick movements in the leaves."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 150
+  },
+  {
+    "pt": "Esquilo-preto",
+    "en": "Black Squirrel",
+    "note": {
+      "pt": "Em Cumberland Forest, observe o chão perto dos troncos. Movimentos rápidos entre as folhas denunciam o esquilo.",
+      "en": "Watch the forest floor around tree trunks in Cumberland Forest for quick movements in the leaves."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 151
+  },
+  {
+    "pt": "Sapo-do-oeste",
+    "en": "Western Toad",
+    "note": {
+      "pt": "Examine a faixa de lama junto à água em Bayou Nwa. Procure movimento entre os juncos.",
+      "en": "Scan the muddy waterline in Bayou Nwa for movement among the reeds."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 152
+  },
+  {
+    "pt": "Sapo-do-deserto-de-sonora",
+    "en": "Sonoran Desert Toad",
+    "note": {
+      "pt": "Em New Austin, procure trechos úmidos nas margens dos rios, entre o solo seco e a água.",
+      "en": "In New Austin, search damp patches along rivers where dry ground meets water."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 153
+  },
+  {
+    "pt": "Peru-selvagem-do-leste",
+    "en": "Eastern Wild Turkey",
+    "note": {
+      "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
+      "en": "Move slowly through New Hanover fields. The bird may flush suddenly when you approach."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 154
+  },
+  {
+    "pt": "Peru-selvagem-do-rio-grande",
+    "en": "Rio Grande Wild Turkey",
+    "note": {
+      "pt": "Em New Austin, procure pequenos bandos caminhando entre arbustos e clareiras.",
+      "en": "In New Austin, watch for small flocks walking between shrubs and clearings."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 155
+  },
+  {
+    "pt": "Tartaruga-aligátor",
+    "en": "Alligator Snapping Turtle",
+    "note": {
+      "pt": "Nas margens pantanosas de Lemoyne, procure o casco junto à lama e aos juncos.",
+      "en": "Along the swampy banks of Lemoyne, look for the shell among mud and reeds."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 156
+  },
+  {
+    "pt": "Urubu-de-cabeça-vermelha-do-leste",
+    "en": "Eastern Turkey Vulture",
+    "note": {
+      "pt": "Observe as carcaças em campo aberto. Espere a ave pousar para analisá-la com mais facilidade.",
+      "en": "Watch carcasses in open country. Wait for the bird to land for an easier study."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 157
+  },
+  {
+    "pt": "Urubu-de-cabeça-vermelha-do-oeste",
+    "en": "Western Turkey Vulture",
+    "note": {
+      "pt": "Observe as carcaças em campo aberto. Espere a ave pousar para analisá-la com mais facilidade.",
+      "en": "Watch carcasses in open country. Wait for the bird to land for an easier study."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "pluck"
+    ],
+    "id": 158
+  },
+  {
+    "pt": "Lobo-cinzento",
+    "en": "Gray Wolf",
+    "note": {
+      "pt": "Nas matas do norte, escute os uivos e observe a alcateia à distância antes de se aproximar.",
+      "en": "In the northern woods, listen for howls and observe the pack from a distance before approaching."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 159
+  },
+  {
+    "pt": "Lobo-da-floresta",
+    "en": "Timber Wolf",
+    "note": {
+      "pt": "Nas matas do norte, escute os uivos e observe a alcateia à distância antes de se aproximar.",
+      "en": "In the northern woods, listen for howls and observe the pack from a distance before approaching."
+    },
+    "actions": [
+      "track",
+      "study",
+      "kill",
+      "skin"
+    ],
+    "id": 160
+  },
+  {
+    "pt": "Pica-pau-de-barriga-vermelha",
+    "en": "Red-bellied Woodpecker",
+    "note": {
+      "pt": "Em Roanoke Ridge, procure aves pequenas pousadas junto às árvores e às margens dos rios.",
+      "en": "In Roanoke Ridge, look for small birds perched near trees and riverbanks."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 161
+  },
+  {
+    "pt": "Pica-pau-de-crista-vermelha",
+    "en": "Pileated Woodpecker",
+    "note": {
+      "pt": "Em Roanoke Ridge, procure aves pequenas pousadas junto às árvores e às margens dos rios.",
+      "en": "In Roanoke Ridge, look for small birds perched near trees and riverbanks."
+    },
+    "actions": [
+      "study",
+      "kill",
+      "collect"
+    ],
+    "id": 162
+  },
+  {
+    "pt": "Jacaré lendário",
+    "en": "Legendary Bull Gator",
+    "note": {
+      "pt": "Área de busca — Bayou Nwa, perto de Lakay. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Bayou Nwa around Lakay. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 163
+  },
+  {
+    "pt": "Urso Bharati lendário",
+    "en": "Legendary Bharati Grizzly Bear",
+    "note": {
+      "pt": "Área de busca — ao norte de O’Creagh’s Run. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — North of O'Creagh's Run. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 164
+  },
+  {
+    "pt": "Castor lendário",
+    "en": "Legendary Beaver",
+    "note": {
+      "pt": "Área de busca — rio Kamassa, ao sul de Elysian Pool. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Kamassa River south of Elysian Pool / west of Van Horn. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 165
+  },
+  {
+    "pt": "Bisão branco lendário",
+    "en": "Legendary White Bison",
+    "note": {
+      "pt": "Área de busca — lago Isabella. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Lake Isabella. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 166
+  },
+  {
+    "pt": "Bisão Tatanka lendário",
+    "en": "Legendary Tatanka Bison",
+    "note": {
+      "pt": "Área de busca — Hennigan’s Stead, ao sul de Stillwater Creek. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Hennigan's Stead south of Stillwater Creek. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 167
+  },
+  {
+    "pt": "Javali lendário",
+    "en": "Legendary Boar",
+    "note": {
+      "pt": "Área de busca — Bluewater Marsh, ao norte de Lagras. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Bluewater Marsh north of Lagras. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 168
+  },
+  {
+    "pt": "Cervo lendário",
+    "en": "Legendary Buck",
+    "note": {
+      "pt": "Área de busca — Big Valley, a noroeste de Strawberry. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Big Valley northwest of Strawberry. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 169
+  },
+  {
+    "pt": "Puma lendário",
+    "en": "Legendary Cougar",
+    "note": {
+      "pt": "Área de busca — Gaptooth Ridge, a oeste de Tumbleweed. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Gaptooth Ridge west of Tumbleweed. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 170
+  },
+  {
+    "pt": "Coiote lendário",
+    "en": "Legendary Coyote",
+    "note": {
+      "pt": "Área de busca — Scarlett Meadows, ao norte de Rhodes. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Scarlett Meadows north of Rhodes. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 171
+  },
+  {
+    "pt": "Raposa lendário",
+    "en": "Legendary Fox",
+    "note": {
+      "pt": "Área de busca — Mattock Pond, ao norte de Rhodes. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Mattock Pond north of Rhodes. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 172
+  },
+  {
+    "pt": "Uapiti lendário",
+    "en": "Legendary Elk",
+    "note": {
+      "pt": "Área de busca — a leste de Bacchus Station. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — East of Bacchus Station. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 173
+  },
+  {
+    "pt": "Alce lendário",
+    "en": "Legendary Moose",
+    "note": {
+      "pt": "Área de busca — Roanoke Ridge, ao norte de Brandywine Drop. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Roanoke Ridge north of Brandywine Drop. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 174
+  },
+  {
+    "pt": "Pantera Giaguaro lendário",
+    "en": "Legendary Giaguaro Panther",
+    "note": {
+      "pt": "Área de busca — Old Harry Fen, após concluir o desafio Mestre Caçador 9. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Old Harry Fen / southeast Lemoyne after Master Hunter 9. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 175
+  },
+  {
+    "pt": "Antílope lendário",
+    "en": "Legendary Pronghorn",
+    "note": {
+      "pt": "Área de busca — Rio Del Lobo Rock. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Rio Del Lobo Rock. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 176
+  },
+  {
+    "pt": "Carneiro-selvagem lendário",
+    "en": "Legendary Big Horn Ram",
+    "note": {
+      "pt": "Área de busca — Cattail Pond. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Cattail Pond. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 177
+  },
+  {
+    "pt": "Lobo lendário",
+    "en": "Legendary Wolf",
+    "note": {
+      "pt": "Área de busca — Cotorra Springs. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
+      "en": "Search area — Cotorra Springs. Use Eagle Eye to locate the first clue and follow the trail."
+    },
+    "actions": [
+      "track",
+      "kill",
+      "skin"
+    ],
+    "id": 178
+  }
+]
