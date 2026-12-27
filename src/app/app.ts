@@ -1,3 +1,4 @@
+import { recordView } from "./analytics";
 import { Backup } from "./backup";
 import { Compendium } from "./compendium";
 import { Component } from "@angular/core";
@@ -25,6 +26,7 @@ export class App {
   page = location.hash;
 
   navigate() {
+    recordView();
     this.page = location.hash;
     if (this.page === "#/missoes")
       this.q = this.ch = this.level = this.state = this.sort = "";
@@ -32,6 +34,7 @@ export class App {
     requestAnimationFrame(() => this.updatePage(true));
   }
   ngAfterViewInit() {
+    recordView();
     this.updatePage(false);
   }
   updatePage(focus: boolean) {
