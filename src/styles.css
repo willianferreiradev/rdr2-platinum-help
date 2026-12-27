@@ -6,7 +6,7 @@
   --paper: #f1e9d7;
   --red: #cf3026;
   --gold: #e7bc67;
-  --line: #605c52;
+  --line: #928877;
   --panel: #242321;
   --display: 600 22px Oswald, sans-serif;
 }
@@ -91,7 +91,7 @@ progress {
   margin-bottom: 12px;
   accent-color: var(--gold);
 }
-nav {
+.filters {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -390,4 +390,122 @@ guide-compendium .caption span {
 }
 .support code {
   overflow-wrap: anywhere;
+}
+.support a.coffee {
+  color: var(--gold);
+  font:
+    600 17px Oswald,
+    sans-serif;
+  text-decoration: none;
+  padding: 10px 0;
+}
+.pix input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: clamp(11px, 3vw, 16px) monospace;
+  margin: 6px 0;
+}
+.pix .coffee {
+  display: block;
+  width: fit-content;
+}
+.pix span {
+  color: var(--gold);
+}
+
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  transform: translateY(-160%);
+  background: var(--ink);
+}
+.skip:focus {
+  transform: none;
+}
+body :is(a, button, summary, input, select):focus-visible {
+  outline: 3px solid #ffe095;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #111;
+}
+h1:focus {
+  outline: none;
+}
+summary,
+.foot a,
+.title a {
+  min-height: 32px;
+}
+main.screen {
+  max-width: none;
+  margin: 0;
+}
+main {
+  overflow-wrap: anywhere;
+}
+button,
+summary,
+select {
+  min-height: 40px;
+}
+@media (forced-colors: active) {
+  body :focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .tile {
+    border-color: CanvasText;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.home .pix {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px;
+  margin-top: 20px;
+  background: #1c1a17;
+  border: 1px solid var(--line);
+  color: var(--paper);
+}
+.home .pix h2 {
+  color: var(--gold);
+}
+.home .pix h2:after {
+  content: none;
+}
+.pix img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.pix label {
+  display: block;
+  margin-top: 12px;
+}
+.pix button {
+  margin-left: 0;
+}
+@media (max-width: 760px) {
+  .home .pix {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+    gap: 12px;
+  }
+  .pix img {
+    justify-self: center;
+  }
+  .pix input {
+    font-size: clamp(10px, 2.9vw, 16px);
+    padding: 9px 4px;
+  }
 }

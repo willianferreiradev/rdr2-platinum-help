@@ -1,22 +1,24 @@
 <article [class.done]="done">
   <button
-    [attr.aria-label]="(done?'Remover ouro de ':'Marcar ouro em ')+m.pt"
+    [attr.aria-label]="
+      (done ? 'Ouro · Remover ouro de ' : 'Marcar ouro em ') + m.pt
+    "
     [attr.aria-pressed]="done"
     (click)="mark.emit()"
   >
-    {{done?'★ Ouro':'☆ Marcar'}}
+    {{ done ? "★ Ouro" : "☆ Marcar" }}
   </button>
   <small
-    >{{m.ch>6?'Epílogo '+(m.ch-6):'Cap. '+m.ch}} &nbsp; / &nbsp;
+    >{{ m.ch > 6 ? "Epílogo " + (m.ch - 6) : "Cap. " + m.ch }} &nbsp; / &nbsp;
     <span class="difficulty" [attr.data-level]="m.tier"
-      >Ouro · {{m.level}}</span
+      >Ouro · {{ m.level }}</span
     ></small
   >
-  <h2>{{m.pt}}</h2>
-  <em>{{m.en}}</em>
+  <h2>{{ m.pt }}</h2>
+  <em lang="en">{{ m.en }}</em>
   <ul>
-    @for(item of m.list;track $index){
-    <li>{{item}}</li>
+    @for (item of m.list; track $index) {
+      <li>{{ item }}</li>
     }
   </ul>
 </article>

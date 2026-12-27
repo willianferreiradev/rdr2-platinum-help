@@ -2,23 +2,26 @@ import { Backup } from "./backup";
 import { Compendium } from "./compendium";
 import { Component } from "@angular/core";
 import { MissionCard } from "./mission";
-import { rows, norm } from "./missions";
+import { rows, difficultyLabels, filterMissions } from "./missions";
 @Component({
   selector: "guide-app",
   imports: [MissionCard, Compendium, Backup],
   templateUrl: "./app.html",
 })
 export class App {
-  readonly pixKey: string = "";
-  copied = false;
-  async copyPix() {
+  readonly pixKey = "13226655-b0c3-4c48-a0ed-b458b031710d";
+  copyStatus: "idle" | "done" | "manual" = "idle";
+  async copyPix(field: HTMLInputElement) {
     try {
       await navigator.clipboard.writeText(this.pixKey);
-      this.copied = true;
+      this.copyStatus = "done";
     } catch {
-      this.copied = false;
+      field.focus();
+      field.select();
+      this.copyStatus = "manual";
     }
   }
+
   page = location.hash;
 
   navigate() {
@@ -26,7 +29,18 @@ export class App {
     if (this.page === "#/missoes")
       this.q = this.ch = this.level = this.state = this.sort = "";
     window.scrollTo(0, 0);
+    requestAnimationFrame(() => this.updatePage(true));
   }
+  ngAfterViewInit() {
+    this.updatePage(false);
+  }
+  updatePage(focus: boolean) {
+    const heading = document.querySelector<HTMLElement>("guide-app h1");
+    if (!heading) return;
+    document.title = heading.textContent?.trim() + " · RDR2 Platinum Help";
+    if (focus) heading.focus({ preventScroll: true });
+  }
+  readonly levels = difficultyLabels;
   q = "";
   ch = "";
   level = "";
@@ -35,17 +49,24 @@ export class App {
   error = "";
   gold = new Set<string>();
   lang: "pt" | "en" = "pt";
+  preferenceError = false;
   changeLanguage(value: string) {
+    this.preferenceError = false;
+    requestAnimationFrame(() => this.updatePage(false));
     this.lang = value === "en" ? "en" : "pt";
     try {
       localStorage.setItem("rdr-compendium-lang", this.lang);
-    } catch {}
+    } catch {
+      this.preferenceError = true;
+    }
   }
   constructor() {
     try {
       if (localStorage.getItem("rdr-compendium-lang") === "en")
         this.lang = "en";
-    } catch {}
+    } catch {
+      this.preferenceError = true;
+    }
     try {
       const ids: unknown = JSON.parse(
         localStorage.getItem("rdr-gold-v1") || "[]",
@@ -59,6 +80,7 @@ export class App {
     }
   }
   toggle(id: string) {
+    this.error = "";
     if (this.gold.has(id)) this.gold.delete(id);
     else this.gold.add(id);
     try {
@@ -68,15 +90,6 @@ export class App {
     }
   }
   get visible() {
-    let r = rows.filter(
-      (m) =>
-        (!this.ch || m.ch === Number(this.ch)) &&
-        (!this.level || m.level === this.level) &&
-        (!this.state || this.gold.has(m.id) === (this.state === "Ouro")) &&
-        norm(m.pt + " " + m.en).includes(norm(this.q.trim())),
-    );
-    return this.sort
-      ? r
-      : r.sort((a, b) => a.ch - b.ch || Number(a.id) - Number(b.id));
+    return filterMissions(this, this.gold);
   }
 }

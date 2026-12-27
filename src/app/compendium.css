@@ -113,7 +113,7 @@ h2 {
   font-size: clamp(16px, 2vw, 25px);
 }
 .entry small {
-  color: #888;
+  color: #bcb5aa;
   margin-top: 6px;
   font-size: 11px;
 }

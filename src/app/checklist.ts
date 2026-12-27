@@ -1,6 +1,10 @@
 import { Component, Input, Output, EventEmitter } from "@angular/core";
 import type animals from "./animals.json";
 @Component({
+  host: {
+    role: "group",
+    "[attr.aria-label]": "english ? animal.en : animal.pt",
+  },
   selector: "animal-checks",
   template: ` @for (action of animal.actions; track action) {
     <label

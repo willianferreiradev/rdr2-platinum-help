@@ -18,8 +18,7 @@ export function validate(input: unknown) {
     !Array.isArray(marks) ||
     !gold.every((x) => ids.has(x)) ||
     !marks.every((x) => actions.has(x)) ||
-    !["pt", "en"].includes(String(lang)) ||
-    typeof lang !== "string" ||
+    (lang !== "pt" && lang !== "en") ||
     typeof expanded !== "boolean"
   )
     throw Error();
@@ -50,13 +49,14 @@ export function validate(input: unknown) {
     </button>
     <input
       hidden
+      [attr.aria-label]="en ? 'Backup file' : 'Arquivo de backup'"
       #file
       type="file"
       accept=".json,application/json"
       (change)="read(file)"
     />
     @if (pending; as data) {
-      <p>
+      <p role="status">
         {{ data.gold.length }} {{ en ? "gold medals" : "ouros" }} ·
         {{ data.marks.length }}
         {{ en ? "animal checks" : "marcações de animais" }}.

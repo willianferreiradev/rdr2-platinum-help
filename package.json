@@ -5,7 +5,10 @@
   "scripts": {
     "build": "ng build",
     "start": "ng serve --port 4287",
-    "build:pages": "ng build --base-href /rdr2-platinum-help/"
+    "build:pages": "ng build --base-href /rdr2-platinum-help/",
+    "test": "ng test --watch=false",
+    "format:check": "prettier --check \"src/**/*.{ts,html,css}\" angular.json tsconfig.spec.json",
+    "ci": "npm run format:check && npm test && npm run build:pages"
   },
   "keywords": [],
   "author": "",
@@ -26,6 +29,9 @@
     "@angular/build": "^20.3.43",
     "@angular/cli": "^20.3.43",
     "@angular/compiler-cli": "^20.3.36",
-    "prettier": "^3.10.3"
+    "axe-core": "^4.14.1",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.10.3",
+    "vitest": "^3.2.7"
   }
 }
