@@ -1,87 +1,35 @@
-import { currentRoute } from "./routes";
-import { NgTemplateOutlet } from "@angular/common";
-import { recordView } from "./analytics";
-import { Backup } from "./backup";
-import { Compendium } from "./compendium";
-import { Component } from "@angular/core";
-import { MissionCard } from "./mission";
-import { rows, difficultyLabels, filterMissions } from "./missions";
+import { Component, ViewChild } from "@angular/core";
+import { BackButton } from "./shared/back-button";
+import { currentRoute } from "./core/routes";
+import { recordView } from "./core/analytics";
+import { Home } from "./home/home";
+import { Compendium } from "./compendium/compendium";
+import { MissionList } from "./missions/mission-list";
+
 @Component({
   selector: "guide-app",
-  imports: [NgTemplateOutlet, MissionCard, Compendium, Backup],
+  imports: [BackButton, Home, Compendium, MissionList],
   templateUrl: "./app.html",
 })
 export class App {
-  readonly pixKey = "13226655-b0c3-4c48-a0ed-b458b031710d";
-  copyStatus: "idle" | "done" | "manual" = "idle";
-  async copyPix(field: HTMLInputElement) {
-    try {
-      await navigator.clipboard.writeText(this.pixKey);
-      this.copyStatus = "done";
-    } catch {
-      field.focus();
-      field.select();
-      this.copyStatus = "manual";
-    }
-  }
-
+  @ViewChild(Home) private home?: Home;
   page = currentRoute();
 
-  hasPrevious = history.state?.guidePrevious === true;
-
   private markEntry(previous: boolean) {
-    this.hasPrevious = history.state?.guidePrevious ?? previous;
-    history.replaceState(
-      { ...history.state, guidePrevious: this.hasPrevious },
-      "",
-    );
-  }
-
-  goBack() {
-    if (this.hasPrevious) {
-      history.back();
-      return;
+    if (history.state?.guidePrevious === undefined) {
+      history.replaceState({ ...history.state, guidePrevious: previous }, "");
     }
-    const parent = this.page.slice(0, this.page.lastIndexOf("/"));
-    location.replace(parent.length > 1 ? parent : "#/");
   }
-
-  private invited = false;
-
-  private invite() {
-    const dialog = document.querySelector<HTMLDialogElement>("#coffee-invite");
-    if (this.invited || !dialog?.showModal) return;
-    try {
-      if (sessionStorage.getItem("coffee-invited")) return;
-      sessionStorage.setItem("coffee-invited", "1");
-    } catch {
-      /* Private browsing may disable storage. */
-    }
-    this.invited = true;
-    dialog.showModal();
-  }
-
-  showPix(dialog: HTMLDialogElement) {
-    dialog.close();
-    const title = document.getElementById("support-title");
-    title?.focus({ preventScroll: true });
-    title?.closest("section")?.scrollIntoView({ block: "center" });
-  }
-
   navigate() {
     const fromGuide =
       this.page === "#/missions" || this.page.startsWith("#/compendium");
     this.markEntry(true);
     this.page = currentRoute();
     recordView();
-    if (this.page === "#/missions") {
-      this.recommended = false;
-      this.q = this.ch = this.level = this.state = this.sort = "";
-    }
     window.scrollTo(0, 0);
     requestAnimationFrame(() => {
       this.updatePage(true);
-      if (fromGuide && (!this.page || this.page === "#/")) this.invite();
+      if (fromGuide && (!this.page || this.page === "#/")) this.home?.invite();
     });
   }
   ngAfterViewInit() {
@@ -99,15 +47,6 @@ export class App {
       : heading.textContent?.trim() + " · RDR2 Platinum Help";
     if (focus) heading.focus({ preventScroll: true });
   }
-  readonly levels = difficultyLabels;
-  q = "";
-  ch = "";
-  level = "";
-  state = "";
-  recommended = false;
-  sort = "";
-  error = "";
-  gold = new Set<string>();
   lang: "pt" | "en" = "pt";
   preferenceError = false;
   changeLanguage(value: string) {
@@ -127,29 +66,5 @@ export class App {
     } catch {
       this.preferenceError = true;
     }
-    try {
-      const ids: unknown = JSON.parse(
-        localStorage.getItem("rdr-gold-v1") || "[]",
-      );
-      if (Array.isArray(ids))
-        this.gold = new Set(
-          rows.filter((m) => ids.includes(m.id)).map((m) => m.id),
-        );
-    } catch {
-      this.error = "Não foi possível ler o progresso.";
-    }
-  }
-  toggle(id: string) {
-    this.error = "";
-    if (this.gold.has(id)) this.gold.delete(id);
-    else this.gold.add(id);
-    try {
-      localStorage.setItem("rdr-gold-v1", JSON.stringify([...this.gold]));
-    } catch {
-      this.error = "Não foi possível salvar neste navegador.";
-    }
-  }
-  get visible() {
-    return filterMissions(this, this.gold);
   }
 }

@@ -1,0 +1,74 @@
+.home {
+  max-width: 850px;
+  padding-top: 9vh;
+}
+.home p {
+  font-size: clamp(18px, 2vw, 22px);
+  margin: 4px 0 40px;
+  color: #d2c9b9;
+}
+.home a {
+  display: block;
+  background: linear-gradient(115deg, #312e29, #191817);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 32px);
+  margin: 18px 0;
+  text-decoration: none;
+  color: #ded6c6;
+  font-size: 18px;
+}
+.home a:hover,
+.home a:focus-visible {
+  outline: 3px solid var(--red);
+}
+.home h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+.home h2:after {
+  content: "›";
+  float: right;
+  color: var(--gold);
+}
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mast button {
+  flex: none;
+  background: #171613;
+  font: 600 15px system-ui;
+  color: var(--paper);
+  padding: 8px;
+  cursor: pointer;
+}
+@media (max-width: 460px) {
+  .mast {
+    letter-spacing: 0;
+    font-size: 13px;
+    padding: 10px 3%;
+  }
+  .mast b {
+    padding: 4px;
+    margin-right: 2px;
+  }
+  .mast button {
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+.flags {
+  display: flex;
+}
+.flags button {
+  float: none;
+  margin: 0;
+  border-color: #504c40;
+}
+.flags button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #33291c;
+}

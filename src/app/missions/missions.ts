@@ -4,7 +4,7 @@ import goldGuide from "./gold.json";
 // Medium = Moderada, Hard = Difícil, Avoid = Muito difícil.
 const guide: Record<string, { rank?: number; pt?: string; level: string }> =
   goldGuide;
-import data from "../../missions.json";
+import data from "../../../missions.json";
 export const norm = (s: string) =>
   s
     .toLowerCase()

@@ -1,0 +1,38 @@
+.gold-note {
+  clear: both;
+  margin: 4px 0 14px;
+  font: 17px/1.5 Georgia;
+  color: var(--paper);
+}
+.gold-note .trophy-name {
+  font: inherit;
+  font-weight: bold;
+  color: var(--gold);
+}
+.selection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--paper);
+  font: 16px Georgia;
+}
+.selection label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.selection input {
+  min-width: 0;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--gold);
+}
+.selection span {
+  font: 15px Georgia;
+  color: #ccc2af;
+}

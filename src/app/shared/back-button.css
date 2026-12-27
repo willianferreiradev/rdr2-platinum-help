@@ -1,0 +1,27 @@
+.back-bar {
+  display: flex;
+  margin-bottom: 8px;
+}
+.back-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  min-height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  font:
+    600 14px Oswald,
+    sans-serif;
+  letter-spacing: 1px;
+}
+.back-bar svg {
+  width: 16px;
+  height: 16px;
+}
+.back-bar button:hover {
+  color: var(--paper);
+  text-decoration: underline;
+}

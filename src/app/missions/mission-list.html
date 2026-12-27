@@ -1,0 +1,85 @@
+<header>
+  <b>★ &nbsp; RDR2</b> PLATINUM HELP
+  <a style="float: right; font: inherit; letter-spacing: 1px" href="#/"
+    >‹ INÍCIO</a
+  >
+</header>
+<main>
+  <section>
+    <div class="mission-kicker">
+      <ng-content /><small>★ TROFÉU · HISTÓRIA</small>
+    </div>
+    <h1 tabindex="-1">Corrida do Ouro</h1>
+    <strong role="status">{{ gold.size }} <span>/ 70 medalhas</span></strong>
+    <p class="gold-note">
+      Para conquistar o troféu
+      <span class="trophy-name">Corrida do Ouro</span>, ganhe ouro em 70 missões
+      da história. Cumpra todos os requisitos de cada missão na mesma tentativa.
+    </p>
+    <progress
+      aria-label="Medalhas de ouro"
+      max="70"
+      [value]="gold.size"
+    ></progress>
+    {{ gold.size >= 70 ? "Meta alcançada!" : "Faltam " + (70 - gold.size) + "
+    para a meta" }} ·
+    <span role="status">{{ error || "Salvo neste navegador" }}</span>
+  </section>
+  <div class="filters" role="search" aria-label="Filtrar missões">
+    <input
+      type="search"
+      aria-label="Buscar missão"
+      placeholder="Buscar em português ou inglês…"
+      #qField
+      (input)="q = qField.value"
+    />
+    <select aria-label="Capítulo" #chField (change)="ch = chField.value">
+      <option value="">Todos os capítulos</option>
+      @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) {
+      <option [value]="n">
+        {{ n > 6 ? "Epílogo " + (n - 6) : "Capítulo " + n }}
+      </option>
+      }
+    </select>
+    <select
+      aria-label="Dificuldade do ouro"
+      #levelField
+      (change)="level = levelField.value"
+    >
+      <option value="">Dificuldade do ouro</option>
+      @for (label of levels; track label) {
+      <option>{{ label }}</option>
+      }
+    </select>
+    <select
+      aria-label="Progresso"
+      #stateField
+      (change)="state = stateField.value"
+    >
+      <option value="">Todas</option>
+      <option>Pendente</option>
+      <option>Ouro</option>
+    </select>
+    <select aria-label="Ordem" #sortField (change)="sort = sortField.value">
+      <option value="">Por capítulo</option>
+      <option>Ouros mais fáceis</option>
+    </select>
+  </div>
+  @let results = visible;
+  <div class="selection">
+    <label
+      ><input
+        type="checkbox"
+        [checked]="recommended"
+        (change)="recommended = !recommended"
+      />Só as 70 recomendadas</label
+    ><span role="status"
+      >{{ results.length }} de {{ recommended ? 70 : 104 }} missões</span
+    >
+  </div>
+  @for (m of results; track m.id) {
+  <guide-mission [m]="m" [done]="gold.has(m.id)" (mark)="toggle(m.id)" />
+  } @empty {
+  <p>Nenhuma missão encontrada. Tente remover um filtro.</p>
+  }
+</main>

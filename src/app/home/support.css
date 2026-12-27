@@ -1,0 +1,120 @@
+.support {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 12px;
+}
+.support summary {
+  font:
+    600 17px Oswald,
+    sans-serif;
+  color: var(--gold);
+  padding: 10px 0;
+}
+.support p,
+.support a {
+  font: 16px/1.5 Georgia;
+  margin: 6px 0;
+  color: var(--paper);
+}
+.support a {
+  display: inline-block;
+  border: none;
+  background: none;
+  text-decoration: underline;
+  padding: 5px 0;
+}
+.support button {
+  float: none;
+  margin: 8px;
+}
+.support code {
+  overflow-wrap: anywhere;
+}
+.support a.coffee {
+  color: var(--gold);
+  font:
+    600 17px Oswald,
+    sans-serif;
+  text-decoration: none;
+  padding: 10px 0;
+}
+.pix input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: clamp(11px, 3vw, 16px) monospace;
+  margin: 6px 0;
+}
+.pix .coffee {
+  display: block;
+  width: fit-content;
+}
+.pix span {
+  color: var(--gold);
+}
+.pix {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px;
+  margin-top: 20px;
+  background: #1c1a17;
+  border: 1px solid var(--line);
+  color: var(--paper);
+}
+.pix h2 {
+  color: var(--gold);
+}
+.pix h2:after {
+  content: none;
+}
+.pix img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.pix label {
+  display: block;
+  margin-top: 12px;
+}
+.pix button {
+  margin-left: 0;
+}
+@media (max-width: 760px) {
+  .pix {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+    gap: 12px;
+  }
+  .pix img {
+    justify-self: center;
+  }
+  .pix input {
+    font-size: clamp(10px, 2.9vw, 16px);
+    padding: 9px 4px;
+  }
+}
+#coffee-invite {
+  width: min(92vw, 420px);
+  background: var(--panel);
+  color: var(--paper);
+  border: 1px solid var(--gold);
+  padding: 24px;
+  text-align: center;
+}
+#coffee-invite::backdrop {
+  background: #000b;
+}
+#coffee-invite h2 {
+  color: var(--gold);
+}
+#coffee-invite button {
+  float: none;
+  margin: 5px;
+  min-height: 44px;
+}
+#coffee-invite button:first-of-type {
+  background: var(--gold);
+  color: var(--ink);
+}

@@ -1,0 +1,63 @@
+<header class="mast">
+  <span><b>★ RDR2</b> PLATINUM HELP</span>
+  <div class="flags">
+    <button
+      aria-label="PT · Português do Brasil"
+      lang="pt-BR"
+      [attr.aria-pressed]="lang === 'pt'"
+      (click)="languageChanged.emit('pt')"
+    >
+      🇧🇷 PT</button
+    ><button
+      aria-label="EN · English"
+      lang="en"
+      [attr.aria-pressed]="lang === 'en'"
+      (click)="languageChanged.emit('en')"
+    >
+      🇺🇸 EN
+    </button>
+  </div>
+</header>
+@if (preferenceError) {
+<p role="alert">
+  {{ lang === "pt" ? "Idioma não salvo." : "Language not saved." }}
+</p>
+}
+<main class="home" [attr.lang]="lang === 'pt' ? 'pt-BR' : 'en'">
+  @if (lang === "en") {
+  <small>Red Dead Redemption 2</small>
+  <h1 tabindex="-1">Platinum guide</h1>
+  <p>
+    This guide focuses on trophies that need a checklist or counter. Trophies
+    you unlock automatically by playing through the story are left out.
+  </p>
+  <a href="#/missions"
+    ><h2>Mission list</h2>
+    Browse 104 missions, filter by difficulty and track your 70 gold medals.
+    Requirements are in Portuguese.</a
+  >
+  <a href="#/compendium"
+    ><h2>Compendium</h2>
+    Explore 178 animals in game order and track your progress for each one.</a
+  >
+  } @else {
+  <small>Red Dead Redemption 2</small>
+  <h1 tabindex="-1">Guia de platina</h1>
+  <p>
+    Este guia reúne troféus que pedem uma lista ou um contador para acompanhar
+    seu progresso. Os que você desbloqueia automaticamente ao avançar na
+    história ficam de fora.
+  </p>
+  <a href="#/missions"
+    ><h2>Lista de missões</h2>
+    Confira os requisitos das 104 missões, filtre pela dificuldade do ouro e
+    marque seus ouros até chegar a 70.</a
+  >
+  <a href="#/compendium"
+    ><h2>Compêndio</h2>
+    Explore os 178 animais na ordem do jogo. As outras categorias chegam
+    depois.</a
+  >
+  }
+  <guide-support [lang]="lang" />
+</main>
