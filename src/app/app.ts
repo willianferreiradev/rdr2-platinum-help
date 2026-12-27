@@ -37,7 +37,11 @@ export class App {
   updatePage(focus: boolean) {
     const heading = document.querySelector<HTMLElement>("guide-app h1");
     if (!heading) return;
-    document.title = heading.textContent?.trim() + " · RDR2 Platinum Help";
+    document.title = heading.closest(".home")
+      ? this.lang === "pt"
+        ? "RDR2 Platinum Help | Guia de platina de Red Dead Redemption 2"
+        : "RDR2 Platinum Help | Red Dead Redemption 2 Platinum Guide"
+      : heading.textContent?.trim() + " · RDR2 Platinum Help";
     if (focus) heading.focus({ preventScroll: true });
   }
   readonly levels = difficultyLabels;
