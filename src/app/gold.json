@@ -1,0 +1,454 @@
+{
+  "1": {
+    "rank": 1,
+    "pt": "Fora da Lei Vindos do Oeste",
+    "level": "Fácil"
+  },
+  "2": {
+    "rank": 2,
+    "pt": "Assombrado por uma Lembrança",
+    "level": "Fácil"
+  },
+  "3": {
+    "rank": 3,
+    "pt": "As Consequências da Gênese",
+    "level": "Muito fácil"
+  },
+  "4": {
+    "level": "Moderada"
+  },
+  "5": {
+    "level": "Moderada"
+  },
+  "6": {
+    "rank": 4,
+    "pt": "Rumo ao Leste",
+    "level": "Muito fácil"
+  },
+  "7": {
+    "rank": 5,
+    "pt": "Alta Sociedade, no Estilo de Valentine",
+    "level": "Muito fácil"
+  },
+  "8": {
+    "rank": 6,
+    "pt": "O Descanso Americano",
+    "level": "Muito fácil"
+  },
+  "9": {
+    "rank": 7,
+    "pt": "Procurado por um Ego Ferido",
+    "level": "Fácil"
+  },
+  "10": {
+    "rank": 8,
+    "pt": "Fazendo uma Visitinha",
+    "level": "Moderada"
+  },
+  "11": {
+    "rank": 9,
+    "pt": "Tempo de Calmaria",
+    "level": "Muito fácil"
+  },
+  "12": {
+    "rank": 10,
+    "pt": "Aquele que Nunca Pecou",
+    "level": "Fácil"
+  },
+  "13": {
+    "rank": 11,
+    "pt": "O Sustento da América",
+    "level": "Fácil"
+  },
+  "14": {
+    "rank": 12,
+    "pt": "Agiotagem e Outros Pecados - Parte III",
+    "level": "Muito fácil"
+  },
+  "15": {
+    "level": "Difícil"
+  },
+  "16": {
+    "rank": 13,
+    "pt": "Os Primeiros Serão os Últimos",
+    "level": "Fácil"
+  },
+  "17": {
+    "rank": 14,
+    "pt": "A Todo Vapor - Parte II",
+    "level": "Muito fácil"
+  },
+  "18": {
+    "rank": 15,
+    "pt": "Aprendendo a Pescar",
+    "level": "Fácil"
+  },
+  "19": {
+    "rank": 16,
+    "pt": "A Todo Vapor - Parte IV",
+    "level": "Moderada"
+  },
+  "20": {
+    "rank": 17,
+    "pt": "Amamos de Verdade uma Vez - Parte III",
+    "level": "Muito fácil"
+  },
+  "21": {
+    "rank": 18,
+    "pt": "O Bom e Honesto Óleo de Cobra",
+    "level": "Fácil"
+  },
+  "22": {
+    "level": "Moderada"
+  },
+  "23": {
+    "level": "Muito difícil"
+  },
+  "24": {
+    "rank": 19,
+    "pt": "Uma Estranha Gentileza",
+    "level": "Fácil"
+  },
+  "25": {
+    "rank": 20,
+    "pt": "Mais Questões sobre o Sufrágio Feminino",
+    "level": "Moderada"
+  },
+  "26": {
+    "rank": 21,
+    "pt": "O Novo Sul",
+    "level": "Moderada"
+  },
+  "27": {
+    "level": "Moderada"
+  },
+  "28": {
+    "level": "Moderada"
+  },
+  "29": {
+    "rank": 22,
+    "pt": "A Rota do Verdadeiro Amor - Parte II",
+    "level": "Muito fácil"
+  },
+  "30": {
+    "rank": 23,
+    "pt": "A Rota do Verdadeiro Amor - Parte III",
+    "level": "Muito fácil"
+  },
+  "31": {
+    "level": "Moderada"
+  },
+  "32": {
+    "rank": 25,
+    "pt": "Sodoma? Voltando para Gomorra",
+    "level": "Moderada"
+  },
+  "33": {
+    "rank": 24,
+    "pt": "Propaganda, a Nova Arte Americana - Parte II",
+    "level": "Fácil"
+  },
+  "34": {
+    "rank": 28,
+    "pt": "Mágicos nas Horas Vagas",
+    "level": "Fácil"
+  },
+  "35": {
+    "rank": 27,
+    "pt": "Bife a Cavalo",
+    "level": "Fácil"
+  },
+  "36": {
+    "rank": 30,
+    "pt": "Amigos em Todos os Lugares",
+    "level": "Muito fácil"
+  },
+  "37": {
+    "rank": 26,
+    "pt": "Os Simples Prazeres do Tabaco",
+    "level": "Fácil"
+  },
+  "38": {
+    "rank": 29,
+    "pt": "Bem-Aventurados os Pacificadores",
+    "level": "Fácil"
+  },
+  "39": {
+    "level": "Difícil"
+  },
+  "40": {
+    "level": "Moderada"
+  },
+  "41": {
+    "rank": 31,
+    "pt": "A Batalha de Shady Belle",
+    "level": "Fácil"
+  },
+  "42": {
+    "rank": 32,
+    "pt": "Os Prazeres da Civilização",
+    "level": "Fácil"
+  },
+  "43": {
+    "level": "Moderada"
+  },
+  "44": {
+    "rank": 36,
+    "pt": "Gaiatos na Gaiola",
+    "level": "Muito fácil"
+  },
+  "45": {
+    "rank": 37,
+    "pt": "Não, não e Três Vezes não",
+    "level": "Fácil"
+  },
+  "46": {
+    "rank": 38,
+    "pt": "Uma Noite Debochada",
+    "level": "Fácil"
+  },
+  "47": {
+    "level": "Moderada"
+  },
+  "48": {
+    "rank": 39,
+    "pt": "Prazeres Urbanos",
+    "level": "Moderada"
+  },
+  "49": {
+    "rank": 40,
+    "pt": "Pais Americanos - Parte II",
+    "level": "Fácil"
+  },
+  "50": {
+    "rank": 41,
+    "pt": "Um Passeio pelo Pântano",
+    "level": "Fácil"
+  },
+  "51": {
+    "level": "Moderada"
+  },
+  "52": {
+    "level": "Moderada"
+  },
+  "53": {
+    "rank": 33,
+    "pt": "Ajudando um Irmão",
+    "level": "Muito fácil"
+  },
+  "54": {
+    "rank": 34,
+    "pt": "Irmãos e Irmãs, sem Exceção",
+    "level": "Fácil"
+  },
+  "55": {
+    "rank": 35,
+    "pt": "Paternidade e Outros Sonhos - Parte II",
+    "level": "Muito fácil"
+  },
+  "56": {
+    "rank": 42,
+    "pt": "Bem-Vindo ao Novo Mundo",
+    "level": "Fácil"
+  },
+  "57": {
+    "level": "Moderada"
+  },
+  "58": {
+    "level": "Moderada"
+  },
+  "59": {
+    "level": "Moderada"
+  },
+  "60": {
+    "level": "Moderada"
+  },
+  "61": {
+    "rank": 43,
+    "pt": "Querido Tio Tacitus",
+    "level": "Muito fácil"
+  },
+  "62": {
+    "level": "Moderada"
+  },
+  "63": {
+    "rank": 44,
+    "pt": "Na Encruzilhada",
+    "level": "Muito fácil"
+  },
+  "64": {
+    "level": "Moderada"
+  },
+  "65": {
+    "rank": 45,
+    "pt": "Ícaro e Amigos",
+    "level": "Moderada"
+  },
+  "66": {
+    "level": "Difícil"
+  },
+  "67": {
+    "level": "Difícil"
+  },
+  "68": {
+    "rank": 49,
+    "pt": "A Fúria Desenfreada",
+    "level": "Muito fácil"
+  },
+  "69": {
+    "rank": 52,
+    "pt": "As Belezas de Van Horn",
+    "level": "Fácil"
+  },
+  "70": {
+    "level": "Difícil"
+  },
+  "71": {
+    "level": "Moderada"
+  },
+  "72": {
+    "rank": 53,
+    "pt": "Ponte para Lugar Nenhum",
+    "level": "Fácil"
+  },
+  "73": {
+    "rank": 50,
+    "pt": "Arqueologia para Iniciantes",
+    "level": "Muito fácil"
+  },
+  "74": {
+    "rank": 51,
+    "pt": "Honra Entre Ladrões",
+    "level": "Muito fácil"
+  },
+  "75": {
+    "level": "Difícil"
+  },
+  "76": {
+    "rank": 54,
+    "pt": "Sra. Sadie Adler, Viúva - Parte II",
+    "level": "Moderada"
+  },
+  "77": {
+    "level": "Difícil"
+  },
+  "78": {
+    "level": "Difícil"
+  },
+  "79": {
+    "level": "Moderada"
+  },
+  "80": {
+    "level": "Difícil"
+  },
+  "81": {
+    "rank": 46,
+    "pt": "Não Busque Absolvição - Parte I",
+    "level": "Muito fácil"
+  },
+  "82": {
+    "rank": 47,
+    "pt": "Não Busque Absolvição - Parte II",
+    "level": "Muito fácil"
+  },
+  "83": {
+    "rank": 48,
+    "pt": "A Rota do Verdadeiro Amor - Parte V",
+    "level": "Fácil"
+  },
+  "84": {
+    "rank": 55,
+    "pt": "A Vida Não Para",
+    "level": "Muito fácil"
+  },
+  "85": {
+    "rank": 56,
+    "pt": "Prazeres Simples",
+    "level": "Muito fácil"
+  },
+  "86": {
+    "rank": 57,
+    "pt": "Como Ser um Fazendeiro, para Iniciantes",
+    "level": "Muito fácil"
+  },
+  "87": {
+    "rank": 58,
+    "pt": "Como Ser Pai, para Iniciantes",
+    "level": "Fácil"
+  },
+  "88": {
+    "rank": 59,
+    "pt": "Velhos Hábitos",
+    "level": "Fácil"
+  },
+  "89": {
+    "rank": 60,
+    "pt": "Jim Milton Ataca, Novamente?",
+    "level": "Moderada"
+  },
+  "90": {
+    "rank": 61,
+    "pt": "Como Ser Pai, para Idiotas",
+    "level": "Muito fácil"
+  },
+  "91": {
+    "rank": 62,
+    "pt": "Maternidade",
+    "level": "Muito fácil"
+  },
+  "92": {
+    "rank": 64,
+    "pt": "Misturando-se com a Gentalha?",
+    "level": "Muito fácil"
+  },
+  "93": {
+    "rank": 63,
+    "pt": "Emprego Lucrativo",
+    "level": "Fácil"
+  },
+  "94": {
+    "rank": 65,
+    "pt": "Amizade no Soco",
+    "level": "Fácil"
+  },
+  "95": {
+    "rank": 66,
+    "pt": "Como Construir uma Casa, para Iniciantes",
+    "level": "Muito fácil"
+  },
+  "96": {
+    "level": "Difícil"
+  },
+  "97": {
+    "level": "Moderada"
+  },
+  "98": {
+    "rank": 67,
+    "pt": "Uma Nova Jerusalém",
+    "level": "Muito fácil"
+  },
+  "99": {
+    "level": "Moderada"
+  },
+  "100": {
+    "level": "Moderada"
+  },
+  "101": {
+    "rank": 69,
+    "pt": "Tentando de Novo",
+    "level": "Muito fácil"
+  },
+  "102": {
+    "rank": 68,
+    "pt": "Um Grande Filho de uma Quenga",
+    "level": "Fácil"
+  },
+  "103": {
+    "rank": 70,
+    "pt": "Imaginando um Novo Futuro",
+    "level": "Muito fácil"
+  },
+  "104": {
+    "level": "Moderada"
+  }
+}

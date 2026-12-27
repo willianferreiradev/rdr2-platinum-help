@@ -41,13 +41,22 @@ describe("Mission guide", () => {
   });
   it("does not mutate the difficulty order", () => {
     const sorted = filterMissions({ ...filters, sort: "easy" }, new Set());
-    expect(sorted.map((m) => m.score)).toEqual(
-      sorted.map((m) => m.score).sort((a, b) => a - b),
+    expect(sorted.map((m) => m.tier)).toEqual(
+      sorted.map((m) => m.tier).sort((a, b) => a - b),
     );
     expect([...new Set(sorted.map((m) => m.level))]).toEqual(difficultyLabels);
+  });
+  it("keeps the PDF order and ratings independent of objective counts", () => {
+    const list = filterMissions({ ...filters, recommended: true }, new Set());
+    expect(list.map((m) => m.rank)).toEqual(
+      Array.from({ length: 70 }, (_, i) => i + 1),
+    );
     expect(
-      sorted.filter((m) => m.tier === 1).every((m) => m.list.length === 1),
-    ).toBe(true);
+      [1, 2, 3].map((t) => list.filter((m) => m.tier === t).length),
+    ).toEqual([31, 30, 9]);
+    expect(list[0].level).toBe("Fácil");
+    expect(list[2].level).toBe("Muito fácil");
+    expect(list.some((m) => ["57", "70", "97"].includes(m.id))).toBe(false);
   });
   it("persists and removes medals", () => {
     const app = new App();

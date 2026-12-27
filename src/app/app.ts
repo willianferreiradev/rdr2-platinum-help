@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from "@angular/common";
 import { recordView } from "./analytics";
 import { Backup } from "./backup";
 import { Compendium } from "./compendium";
@@ -6,7 +7,7 @@ import { MissionCard } from "./mission";
 import { rows, difficultyLabels, filterMissions } from "./missions";
 @Component({
   selector: "guide-app",
-  imports: [MissionCard, Compendium, Backup],
+  imports: [NgTemplateOutlet, MissionCard, Compendium, Backup],
   templateUrl: "./app.html",
 })
 export class App {
@@ -25,15 +26,65 @@ export class App {
 
   page = location.hash;
 
+  hasPrevious = history.state?.guidePrevious === true;
+
+  private markEntry(previous: boolean) {
+    this.hasPrevious = history.state?.guidePrevious ?? previous;
+    history.replaceState(
+      { ...history.state, guidePrevious: this.hasPrevious },
+      "",
+    );
+  }
+
+  goBack() {
+    if (this.hasPrevious) {
+      history.back();
+      return;
+    }
+    const parent = this.page.slice(0, this.page.lastIndexOf("/"));
+    location.replace(parent.length > 1 ? parent : "#/");
+  }
+
+  private invited = false;
+
+  private invite() {
+    const dialog = document.querySelector<HTMLDialogElement>("#coffee-invite");
+    if (this.invited || !dialog?.showModal) return;
+    try {
+      if (sessionStorage.getItem("coffee-invited")) return;
+      sessionStorage.setItem("coffee-invited", "1");
+    } catch {
+      /* Private browsing may disable storage. */
+    }
+    this.invited = true;
+    dialog.showModal();
+  }
+
+  showPix(dialog: HTMLDialogElement) {
+    dialog.close();
+    const title = document.getElementById("support-title");
+    title?.focus({ preventScroll: true });
+    title?.closest("section")?.scrollIntoView({ block: "center" });
+  }
+
   navigate() {
+    const fromGuide =
+      this.page === "#/missoes" || this.page.startsWith("#/compendio");
+    this.markEntry(true);
     recordView();
     this.page = location.hash;
-    if (this.page === "#/missoes")
+    if (this.page === "#/missoes") {
+      this.recommended = false;
       this.q = this.ch = this.level = this.state = this.sort = "";
+    }
     window.scrollTo(0, 0);
-    requestAnimationFrame(() => this.updatePage(true));
+    requestAnimationFrame(() => {
+      this.updatePage(true);
+      if (fromGuide && (!this.page || this.page === "#/")) this.invite();
+    });
   }
   ngAfterViewInit() {
+    this.markEntry(false);
     recordView();
     this.updatePage(false);
   }
@@ -52,6 +103,7 @@ export class App {
   ch = "";
   level = "";
   state = "";
+  recommended = false;
   sort = "";
   error = "";
   gold = new Set<string>();

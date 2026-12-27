@@ -4,8 +4,33 @@
   }}
 </button>
 <div (window:hashchange)="navigate()">
+  <ng-template #back
+    ><nav
+      class="back-bar"
+      [attr.aria-label]="lang === 'en' ? 'Navigation' : 'Navegação'"
+    >
+      <button type="button" (click)="goBack()">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+        {{ lang === "en" ? "Back" : "Voltar" }}
+      </button>
+    </nav></ng-template
+  >
   @if (page.startsWith("#/compendio")) {
-    <guide-compendium [route]="page" [lang]="lang" />
+    <guide-compendium [route]="page" [lang]="lang"
+      ><ng-container *ngTemplateOutlet="back"></ng-container
+    ></guide-compendium>
   } @else if (page !== "#/missoes") {
     <header class="mast">
       <span><b>★ RDR2</b> PLATINUM HELP</span>
@@ -103,6 +128,29 @@
             ↗</a
           >
         </details>
+        <dialog
+          #coffee
+          id="coffee-invite"
+          aria-labelledby="coffee-title"
+          aria-describedby="coffee-copy"
+        >
+          <h2 id="coffee-title">
+            {{ lang === "pt" ? "Já vai embora?" : "Heading out?" }}
+          </h2>
+          <p id="coffee-copy">
+            {{
+              lang === "pt"
+                ? "Se o guia te ajudou na busca pela platina, que tal contribuir com R$ 1 pelo Pix? Cada cafezinho ajuda a manter o projeto."
+                : "If this guide helped you earn your platinum, consider a R$1 Pix donation to keep it going."
+            }}
+          </p>
+          <button type="button" (click)="showPix(coffee)">
+            {{ lang === "pt" ? "☕ Ver Pix" : "☕ Show Pix" }}
+          </button>
+          <button type="button" autofocus (click)="coffee.close()">
+            {{ lang === "pt" ? "Agora não" : "Not now" }}
+          </button>
+        </dialog>
         <section class="pix" aria-labelledby="support-title">
           <img
             src="pix.png"
@@ -115,8 +163,8 @@
             "
           />
           <div>
-            <h2 id="support-title">
-              ☕ {{ lang === "pt" ? "Me paga um café?" : "Buy me a coffee" }}
+            <h2 id="support-title" tabindex="-1">
+              ☕ {{ lang === "pt" ? "Me pague um café?" : "Buy me a coffee" }}
             </h2>
             <p>
               {{
@@ -167,13 +215,17 @@
     </header>
     <main>
       <section>
-        <small>★ TROFÉU · HISTÓRIA</small>
+        <div class="mission-kicker">
+          <ng-container *ngTemplateOutlet="back"></ng-container
+          ><small>★ TROFÉU · HISTÓRIA</small>
+        </div>
         <h1 tabindex="-1">Corrida do Ouro</h1>
         <strong role="status"
           >{{ gold.size }} <span>/ 70 medalhas</span></strong
         >
         <p class="gold-note">
-          Para conquistar o troféu <b>Corrida do Ouro</b>, ganhe ouro em 70
+          Para conquistar o troféu
+          <span class="trophy-name">Corrida do Ouro</span>, ganhe ouro em 70
           missões da história. Cumpra todos os requisitos de cada missão na
           mesma tentativa.
         </p>
@@ -233,21 +285,17 @@
         </select>
       </div>
       @let results = visible;
-      <p role="status">{{ results.length }} de 104 missões</p>
-      <details>
-        <summary>Como estimamos a dificuldade do ouro?</summary>
-        A marcação estima o esforço para cumprir a lista inteira em uma
-        tentativa. Consideramos a quantidade de requisitos, limites de tempo,
-        precisão, tiros na cabeça e restrições de dano e cura. Mesmo um único
-        objetivo pode ter um prazo apertado. Traduções livres em português.
-        Consulte
-        <a href="https://gta-top.com/pt-br/guides/rdr2-gold-medals">GTA Top</a>
-        e
-        <a
-          href="https://www.powerpyx.com/red-dead-redemption-2-gold-medals-guide/"
-          >PowerPyx</a
-        >.
-      </details>
+      <div class="selection">
+        <label
+          ><input
+            type="checkbox"
+            [checked]="recommended"
+            (change)="recommended = !recommended"
+          />Só as 70 recomendadas</label
+        ><span role="status"
+          >{{ results.length }} de {{ recommended ? 70 : 104 }} missões</span
+        >
+      </div>
       @for (m of results; track m.id) {
         <guide-mission [m]="m" [done]="gold.has(m.id)" (mark)="toggle(m.id)" />
       } @empty {

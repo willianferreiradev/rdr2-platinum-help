@@ -21,6 +21,9 @@ for (const route of [
       fixture.componentInstance.page = route;
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
+      const back = root.querySelector<HTMLButtonElement>(".back-bar button");
+      if (route === "#/") expect(back).toBeNull();
+      else expect(back?.textContent?.trim()).toBe("Voltar");
       root.querySelectorAll("details").forEach((item) => (item.open = true));
       root.querySelector<HTMLButtonElement>(".view")?.click();
       fixture.detectChanges();
