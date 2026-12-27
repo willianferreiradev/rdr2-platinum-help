@@ -1,0 +1,82 @@
+{
+  "configVersion": 1,
+  "timestamp": 1798381331076,
+  "index": "/rdr2-platinum-help/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/rdr2-platinum-help/192.png",
+        "/rdr2-platinum-help/512.png",
+        "/rdr2-platinum-help/fauna/01.jpg",
+        "/rdr2-platinum-help/fauna/02.jpg",
+        "/rdr2-platinum-help/fauna/03.jpg",
+        "/rdr2-platinum-help/fauna/04.jpg",
+        "/rdr2-platinum-help/fauna/05.jpg",
+        "/rdr2-platinum-help/fauna/06.jpg",
+        "/rdr2-platinum-help/fauna/07.jpg",
+        "/rdr2-platinum-help/fauna/08.jpg",
+        "/rdr2-platinum-help/fauna/09.jpg",
+        "/rdr2-platinum-help/fauna/10.jpg",
+        "/rdr2-platinum-help/fauna/11.jpg",
+        "/rdr2-platinum-help/index.html",
+        "/rdr2-platinum-help/main-HTPQQJQ7.js",
+        "/rdr2-platinum-help/manifest.webmanifest",
+        "/rdr2-platinum-help/media/animais-YNWERBO4.png",
+        "/rdr2-platinum-help/media/oswald-latin-600-normal-NFH2T64E.woff2",
+        "/rdr2-platinum-help/media/rye-latin-400-normal-TSJC5YTI.woff2",
+        "/rdr2-platinum-help/polyfills-5CFQRCPP.js",
+        "/rdr2-platinum-help/styles-3KLFBTJS.css"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/rdr2-platinum-help/192.png": "f2395b4ac11a5ba3c37f55c57f1e2d3d3b39c8e3",
+    "/rdr2-platinum-help/512.png": "77ad4cd1256cf1b6622e18ba2f7ed653c24a880d",
+    "/rdr2-platinum-help/fauna/01.jpg": "13fe3f5a0d826ed7ab15c8105d4a50fa44c48c31",
+    "/rdr2-platinum-help/fauna/02.jpg": "5f5ba5dcfacfec7e60f58a08b213224933ae4aa9",
+    "/rdr2-platinum-help/fauna/03.jpg": "a9b9bc20f1843b486d050f98a5b3b71a854eb340",
+    "/rdr2-platinum-help/fauna/04.jpg": "248e449dd6d6c47286035561f3f5414ca8f4b913",
+    "/rdr2-platinum-help/fauna/05.jpg": "5ea578b78e471ca7e1f5e254ad707037b3db17df",
+    "/rdr2-platinum-help/fauna/06.jpg": "7e32911d7b5cf780f721143c0ef7a8f3bd82955d",
+    "/rdr2-platinum-help/fauna/07.jpg": "4cf4f67cb8d822e2af3251f18a58a7eee7176dbe",
+    "/rdr2-platinum-help/fauna/08.jpg": "1e58c9d80bed6c459b77467dc0e9baa1ed833fac",
+    "/rdr2-platinum-help/fauna/09.jpg": "224d4bb5a623848190ce650324986e5fd213e103",
+    "/rdr2-platinum-help/fauna/10.jpg": "33c0d4c23a5928a0416777a19296857e713967a3",
+    "/rdr2-platinum-help/fauna/11.jpg": "89cf10f642355fb0cb07a00afe5945b9f48f5dfd",
+    "/rdr2-platinum-help/index.html": "9e12e8ba9e018d31799b853c64ad92102623951a",
+    "/rdr2-platinum-help/main-HTPQQJQ7.js": "39a7dbee0f17af518ebee773fc77aa67a8e3211b",
+    "/rdr2-platinum-help/manifest.webmanifest": "8f5722767c3004f7011ffc539e1727338fba14bb",
+    "/rdr2-platinum-help/media/animais-YNWERBO4.png": "92e9af01e3b1d507c8dfa24696b9479cc6f57ca8",
+    "/rdr2-platinum-help/media/oswald-latin-600-normal-NFH2T64E.woff2": "4b39b55b0d1ee0dfd03444aa2a8392aca49218c3",
+    "/rdr2-platinum-help/media/rye-latin-400-normal-TSJC5YTI.woff2": "e8d84da69302da873cf794c258be9532179b81ec",
+    "/rdr2-platinum-help/polyfills-5CFQRCPP.js": "f2241e9a25858f895ce299d15f6f22e849e2fd72",
+    "/rdr2-platinum-help/styles-3KLFBTJS.css": "8e24d496251402e486df23a82277bb32e7fa83cc"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
