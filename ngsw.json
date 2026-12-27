@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798382412753,
+  "timestamp": 1798382554890,
   "index": "/rdr2-platinum-help/index.html",
   "assetGroups": [
     {
@@ -25,7 +25,7 @@
         "/rdr2-platinum-help/fauna/10.jpg",
         "/rdr2-platinum-help/fauna/11.jpg",
         "/rdr2-platinum-help/index.html",
-        "/rdr2-platinum-help/main-JJCSBY6T.js",
+        "/rdr2-platinum-help/main-RJBR4MAO.js",
         "/rdr2-platinum-help/manifest.webmanifest",
         "/rdr2-platinum-help/media/animais-YNWERBO4.png",
         "/rdr2-platinum-help/media/oswald-latin-600-normal-NFH2T64E.woff2",
@@ -52,9 +52,9 @@
     "/rdr2-platinum-help/fauna/09.jpg": "224d4bb5a623848190ce650324986e5fd213e103",
     "/rdr2-platinum-help/fauna/10.jpg": "33c0d4c23a5928a0416777a19296857e713967a3",
     "/rdr2-platinum-help/fauna/11.jpg": "89cf10f642355fb0cb07a00afe5945b9f48f5dfd",
-    "/rdr2-platinum-help/index.html": "7c3217271b36a357c4ae49bef52c916046c834b9",
-    "/rdr2-platinum-help/main-JJCSBY6T.js": "ae449eec88afe6e3863bf261fae20593eee8f477",
-    "/rdr2-platinum-help/manifest.webmanifest": "8f5722767c3004f7011ffc539e1727338fba14bb",
+    "/rdr2-platinum-help/index.html": "6ce600030fc7dd7c147ce7abe05ef36a5ccc33cd",
+    "/rdr2-platinum-help/main-RJBR4MAO.js": "47b20c0d9f27fff5212eb3a1a4470a2b9101a3d5",
+    "/rdr2-platinum-help/manifest.webmanifest": "63ebb6e3647d438a2830c75f2464272742afd35e",
     "/rdr2-platinum-help/media/animais-YNWERBO4.png": "92e9af01e3b1d507c8dfa24696b9479cc6f57ca8",
     "/rdr2-platinum-help/media/oswald-latin-600-normal-NFH2T64E.woff2": "4b39b55b0d1ee0dfd03444aa2a8392aca49218c3",
     "/rdr2-platinum-help/media/rye-latin-400-normal-TSJC5YTI.woff2": "e8d84da69302da873cf794c258be9532179b81ec",
