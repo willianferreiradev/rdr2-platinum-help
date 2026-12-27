@@ -9,10 +9,10 @@ beforeEach(() => {
 });
 for (const route of [
   "#/",
-  "#/missoes",
-  "#/compendio",
-  "#/compendio/animais",
-  "#/compendio/animais/51",
+  "#/missions",
+  "#/compendium",
+  "#/compendium/animals",
+  "#/compendium/animals/51",
 ]) {
   it(
     "checks accessible structure for " + route,
@@ -29,7 +29,7 @@ for (const route of [
       fixture.detectChanges();
       expect(root.querySelectorAll("main")).toHaveLength(1);
       expect(root.querySelectorAll("h1")).toHaveLength(1);
-      if (route.endsWith("/animais"))
+      if (route.endsWith("/animals"))
         expect(root.querySelectorAll("animal-checks[role=group]")).toHaveLength(
           15,
         );

@@ -93,10 +93,10 @@ describe("Compendium", () => {
   });
   it("opens valid entries only", () => {
     const c = new Compendium();
-    c.route = "#/compendio/animais/178";
+    c.route = "#/compendium/animals/178";
     expect(c.current.id).toBe(178);
     for (const id of ["0", "-1", "179", "1.5", "a"]) {
-      c.route = "#/compendio/animais/" + id;
+      c.route = "#/compendium/animals/" + id;
       expect(c.detail).toBe(false);
     }
   });

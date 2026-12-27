@@ -3,9 +3,9 @@ const siteCode = "rdr2-platinum-help";
 export function pagePath(hash: string) {
   const path = hash.slice(1).split("?")[0];
   if (!path) return "/";
-  if (/^\/compendio\/animais\/\d+$/.test(path))
-    return "/compendio/animais/ficha";
-  return ["/", "/missoes", "/compendio", "/compendio/animais"].includes(path)
+  if (/^\/compendium\/animals\/\d+$/.test(path))
+    return "/compendium/animals/detail";
+  return ["/", "/missions", "/compendium", "/compendium/animals"].includes(path)
     ? path
     : null;
 }

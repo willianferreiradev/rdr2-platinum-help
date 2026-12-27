@@ -16,7 +16,7 @@
         }}
       </h1>
       @if (detail) {
-        <a href="#/compendio/animais"
+        <a href="#/compendium/animals"
           >‹ {{ english ? "All animals" : "Todos os animais" }}</a
         >
       } @else if (animals) {
@@ -124,11 +124,12 @@
         <div class="foot">
           <a
             [href]="
-              '#/compendio/animais/' + (current.id === 1 ? 178 : current.id - 1)
+              '#/compendium/animals/' +
+              (current.id === 1 ? 178 : current.id - 1)
             "
             >‹ {{ english ? "Previous" : "Anterior" }}</a
           >
-          <a [href]="'#/compendio/animais/' + ((current.id % 178) + 1)"
+          <a [href]="'#/compendium/animals/' + ((current.id % 178) + 1)"
             >{{ english ? "Next" : "Próximo" }} ›</a
           >
         </div>
@@ -202,12 +203,14 @@
       · "
               : ""
           }}{{ page * pageSize + index + 1 }} {{ english ? "of" : "de" }} 178
-          <a href="#/compendio">‹ {{ english ? "Compendium" : "Compêndio" }}</a>
+          <a href="#/compendium"
+            >‹ {{ english ? "Compendium" : "Compêndio" }}</a
+          >
         </div>
       }
     } @else {
       <div class="categories">
-        <a class="entry" href="#/compendio/animais"
+        <a class="entry" href="#/compendium/animals"
           ><span class="picture"></span
           >{{ english ? "Animals" : "Animais" }} ›</a
         >

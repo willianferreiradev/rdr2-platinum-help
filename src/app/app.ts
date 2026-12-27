@@ -1,3 +1,4 @@
+import { currentRoute } from "./routes";
 import { NgTemplateOutlet } from "@angular/common";
 import { recordView } from "./analytics";
 import { Backup } from "./backup";
@@ -24,7 +25,7 @@ export class App {
     }
   }
 
-  page = location.hash;
+  page = currentRoute();
 
   hasPrevious = history.state?.guidePrevious === true;
 
@@ -69,11 +70,11 @@ export class App {
 
   navigate() {
     const fromGuide =
-      this.page === "#/missoes" || this.page.startsWith("#/compendio");
+      this.page === "#/missions" || this.page.startsWith("#/compendium");
     this.markEntry(true);
+    this.page = currentRoute();
     recordView();
-    this.page = location.hash;
-    if (this.page === "#/missoes") {
+    if (this.page === "#/missions") {
       this.recommended = false;
       this.q = this.ch = this.level = this.state = this.sort = "";
     }

@@ -18,7 +18,7 @@ export class Compendium {
   warning = false;
   marks = new Set<string>();
   @Input() set route(hash: string) {
-    this.animals = hash.startsWith("#/compendio/animais");
+    this.animals = hash.startsWith("#/compendium/animals");
     const id = Number(hash.split("/")[3]);
     this.detail =
       this.animals && Number.isInteger(id) && id > 0 && id <= names.length;
@@ -89,7 +89,7 @@ export class Compendium {
     );
   }
   open(id: number) {
-    location.hash = "#/compendio/animais/" + id;
+    location.hash = "#/compendium/animals/" + id;
   }
   turn(delta: number) {
     this.page = (this.page + delta + this.pageCount) % this.pageCount;

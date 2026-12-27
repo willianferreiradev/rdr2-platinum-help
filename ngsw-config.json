@@ -1,4 +1,5 @@
 {
+  "navigationRequestStrategy": "freshness",
   "index": "/index.html",
   "assetGroups": [
     {
