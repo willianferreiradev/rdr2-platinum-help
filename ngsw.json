@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798381331076,
+  "timestamp": 1798382412753,
   "index": "/rdr2-platinum-help/index.html",
   "assetGroups": [
     {
@@ -25,13 +25,14 @@
         "/rdr2-platinum-help/fauna/10.jpg",
         "/rdr2-platinum-help/fauna/11.jpg",
         "/rdr2-platinum-help/index.html",
-        "/rdr2-platinum-help/main-HTPQQJQ7.js",
+        "/rdr2-platinum-help/main-JJCSBY6T.js",
         "/rdr2-platinum-help/manifest.webmanifest",
         "/rdr2-platinum-help/media/animais-YNWERBO4.png",
         "/rdr2-platinum-help/media/oswald-latin-600-normal-NFH2T64E.woff2",
         "/rdr2-platinum-help/media/rye-latin-400-normal-TSJC5YTI.woff2",
+        "/rdr2-platinum-help/pix.png",
         "/rdr2-platinum-help/polyfills-5CFQRCPP.js",
-        "/rdr2-platinum-help/styles-3KLFBTJS.css"
+        "/rdr2-platinum-help/styles-ZIOVX57O.css"
       ],
       "patterns": []
     }
@@ -51,14 +52,15 @@
     "/rdr2-platinum-help/fauna/09.jpg": "224d4bb5a623848190ce650324986e5fd213e103",
     "/rdr2-platinum-help/fauna/10.jpg": "33c0d4c23a5928a0416777a19296857e713967a3",
     "/rdr2-platinum-help/fauna/11.jpg": "89cf10f642355fb0cb07a00afe5945b9f48f5dfd",
-    "/rdr2-platinum-help/index.html": "9e12e8ba9e018d31799b853c64ad92102623951a",
-    "/rdr2-platinum-help/main-HTPQQJQ7.js": "39a7dbee0f17af518ebee773fc77aa67a8e3211b",
+    "/rdr2-platinum-help/index.html": "7c3217271b36a357c4ae49bef52c916046c834b9",
+    "/rdr2-platinum-help/main-JJCSBY6T.js": "ae449eec88afe6e3863bf261fae20593eee8f477",
     "/rdr2-platinum-help/manifest.webmanifest": "8f5722767c3004f7011ffc539e1727338fba14bb",
     "/rdr2-platinum-help/media/animais-YNWERBO4.png": "92e9af01e3b1d507c8dfa24696b9479cc6f57ca8",
     "/rdr2-platinum-help/media/oswald-latin-600-normal-NFH2T64E.woff2": "4b39b55b0d1ee0dfd03444aa2a8392aca49218c3",
     "/rdr2-platinum-help/media/rye-latin-400-normal-TSJC5YTI.woff2": "e8d84da69302da873cf794c258be9532179b81ec",
+    "/rdr2-platinum-help/pix.png": "0924facfb328d377ff25ead9e1e449ffc75da9c5",
     "/rdr2-platinum-help/polyfills-5CFQRCPP.js": "f2241e9a25858f895ce299d15f6f22e849e2fd72",
-    "/rdr2-platinum-help/styles-3KLFBTJS.css": "8e24d496251402e486df23a82277bb32e7fa83cc"
+    "/rdr2-platinum-help/styles-ZIOVX57O.css": "9db88f7ba1ad685241a71205577518828eba727c"
   },
   "navigationUrls": [
     {
