@@ -53,7 +53,9 @@ describe("Compendium", () => {
     grid.innerHTML = "<button>A</button><button>B</button><button>C</button>";
     document.body.append(grid);
     try {
-      grid.onkeydown = (e) => c.move(e);
+      c.route = "#/compendium/animals";
+      grid.className = "gallery";
+      grid.onkeydown = (e) => c.move(e, document.body);
       grid
         .querySelector("button")!
         .dispatchEvent(
@@ -63,5 +65,38 @@ describe("Compendium", () => {
     } finally {
       grid.remove();
     }
+  });
+
+  it("wraps detail shortcuts and respects browser navigation", () => {
+    const c = new Compendium();
+    const open = vi.spyOn(c, "open").mockImplementation(() => {});
+    c.route = "#/compendium/animals/1";
+    c.move(new KeyboardEvent("keydown", { key: "ArrowLeft" }), document.body);
+    expect(open).toHaveBeenCalledWith(178);
+    c.route = "#/compendium/animals/178";
+    c.move(new KeyboardEvent("keydown", { key: "ArrowRight" }), document.body);
+    expect(open).toHaveBeenLastCalledWith(1);
+    c.move(
+      new KeyboardEvent("keydown", { key: "ArrowLeft", altKey: true }),
+      document.body,
+    );
+    expect(open).toHaveBeenCalledTimes(2);
+  });
+  it("crosses gallery pages including the partial last page", () => {
+    const c = new Compendium();
+    c.route = "#/compendium/animals";
+    const screen = document.createElement("div");
+    screen.innerHTML =
+      '<div class="gallery">' + "<button></button>".repeat(15) + "</div>";
+    screen.onkeydown = (e) => c.move(e, screen);
+    const buttons = screen.querySelectorAll("button");
+    buttons[0].dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+    );
+    expect(c.current.id).toBe(178);
+    buttons[14].dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    expect(c.current.id).toBe(1);
   });
 });

@@ -30,45 +30,27 @@
   float: right;
   color: var(--gold);
 }
-.mast {
+.awards {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.mast button {
-  flex: none;
-  background: #171613;
-  font: 600 15px system-ui;
-  color: var(--paper);
-  padding: 8px;
-  cursor: pointer;
-}
-@media (max-width: 460px) {
-  .mast {
-    letter-spacing: 0;
-    font-size: 13px;
-    padding: 10px 3%;
-  }
-  .mast b {
-    padding: 4px;
-    margin-right: 2px;
-  }
-  .mast button {
-    font-size: 13px;
-    padding: 6px;
-  }
-}
-.flags {
-  display: flex;
-}
-.flags button {
-  float: none;
-  margin: 0;
-  border-color: #504c40;
-}
-.flags button[aria-pressed="true"] {
-  border-color: var(--gold);
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  font:
+    600 16px Oswald,
+    sans-serif;
   color: var(--gold);
-  background: #33291c;
+}
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.award::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 14v6M7 21h10'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }

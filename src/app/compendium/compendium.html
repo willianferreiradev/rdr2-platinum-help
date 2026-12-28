@@ -1,4 +1,9 @@
-<main class="screen" [attr.lang]="english ? 'en' : 'pt-BR'">
+<main
+  #screen
+  (document:keydown)="move($event, screen)"
+  class="screen"
+  [attr.lang]="english ? 'en' : 'pt-BR'"
+>
   <div class="wrap">
     <ng-content />
     <div class="title">
@@ -116,17 +121,12 @@
       {{ expanded ? english ? "Compact view" : "Visualização compacta" : english
       ? "Enhanced view" : "Visualização melhorada" }}
     </button>
-    <div
-      id="animals"
-      class="gallery"
-      [class.expanded]="expanded"
-      (keydown)="move($event)"
-    >
+    <div id="animals" class="gallery" [class.expanded]="expanded">
       @for (name of samples; track name; let i = $index) {
       <div
         class="tile"
         [class.active]="index === i"
-        (mouseenter)="index = i"
+        (mouseenter)="!screen.querySelector('.tile :focus') && (index = i)"
         (focusin)="index = i"
       >
         <button (click)="open(name.id)">
@@ -169,12 +169,12 @@
       <a class="entry" href="#/compendium/animals"
         ><span class="picture"></span>{{ english ? "Animals" : "Animais" }} ›</a
       >
-      @for (item of upcoming; track item) {
-      <div class="entry">
-        {{ english ? categoriesEn[$index] : item }}<small
-          >{{ english ? "Coming soon" : "Em breve" }}</small
-        >
-      </div>
+      @for(item of categories;track item.id){
+      <a class="entry" [href]="'#/compendium/'+item.id"
+        >{{item[lang]}} ›<small
+          >{{english?'Goal':'Meta'}} · {{item.goal}}</small
+        ></a
+      >
       }
     </div>
     }

@@ -1,0 +1,69 @@
+<main [attr.lang]="pt?'pt-BR':'en'">
+  <ng-content />
+  <small>{{pt?'Troféu · História':'Trophy · Story'}}</small>
+  <h1 tabindex="-1">{{pt?'É Arte':'It’s Art'}}</h1>
+  <p>
+    {{pt?'A partir do capítulo 2, pegue o cartaz de caça na agência dos correios
+    de Valentine. O quinto pedido só chega no epílogo.':'From Chapter 2, collect
+    the hunting poster at the Valentine post office. The fifth request unlocks
+    in the epilogue.'}}
+  </p>
+  <p>
+    {{pt?'Procure animais de três estrelas e guarde as carcaças perfeitas
+    inteiras, sem esfolar. Cace por último os que ficam no cavalo para evitar
+    que apodreçam. Envie o pedido completo pelo correio e volte para buscar a
+    resposta.':'Hunt three-star animals and keep perfect carcasses whole and
+    unskinned. Hunt animals carried on horseback last to avoid spoilage. Mail
+    each complete set and return for the reply.'}}
+  </p>
+  <h2 aria-live="polite">
+    {{done.size}} / {{ids.size}} {{pt?'etapas concluídas':'steps complete'}}
+  </h2>
+  <progress
+    [attr.aria-label]="pt?'Progresso':'Progress'"
+    [value]="done.size"
+    [max]="ids.size"
+  ></progress>
+  @if(error){
+  <p role="alert">
+    {{pt?'Falha ao acessar o progresso local.':'Could not access local
+    progress.'}}
+  </p>
+  }
+  <button [attr.aria-pressed]="pending" (click)="pending=!pending">
+    {{pending?'✓ ':''}}{{pt?'Só pendentes':'Pending only'}}
+  </button>
+  @for(group of groups;track group.en;let last=$last){ @let
+  items=visible(group.items); @if(items.length){
+  <article>
+    <h2>{{group[lang]}}</h2>
+    @if(last){
+    <p>
+      {{pt?'Espere cerca de 24 horas no jogo para a estátua sumir. Siga a ordem
+      abaixo e, nas cinco primeiras vezes, devolva a estátua à lareira e espere
+      mais um dia.':'Wait about 24 in-game hours for the statue to disappear.
+      Follow the order below. After each of the first five finds, return it to
+      the mantel and wait another day.'}}
+    </p>
+    } @for(item of items;track item[0]){
+    <label
+      ><input
+        type="checkbox"
+        [checked]="done.has(item[0])"
+        (change)="toggle(item[0])"
+      />{{item[pt?1:2]}}</label
+    >
+    }
+  </article>
+  }} @if(done.size===ids.size){
+  <p>{{pt?'Todas as etapas marcadas!':'All steps checked!'}}</p>
+  }
+  <a
+    href="https://www.powerpyx.com/red-dead-redemption-2-all-hunting-request-locations/"
+    >PowerPyx · {{pt?'Caça':'Hunting'}}</a
+  >
+  ·
+  <a href="https://www.powerpyx.com/red-dead-redemption-2-trophy-guide-roadmap/"
+    >PowerPyx · {{pt?'Estátua':'Statue'}}</a
+  >
+</main>

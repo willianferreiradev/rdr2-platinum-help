@@ -1,18 +1,42 @@
+import { Tracker } from "./compendium/tracker";
+import { trackerFor } from "./compendium/categories";
 import { Component, ViewChild } from "@angular/core";
 import { BackButton } from "./shared/back-button";
 import { currentRoute } from "./core/routes";
-import { recordView } from "./core/analytics";
+import { pagePath, recordView } from "./core/analytics";
+import { Locations } from "./locations/locations";
+import { Art } from "./art/art";
+import { West } from "./west/west";
+import { Donations } from "./donations/donations";
+import { Bears } from "./bears/bears";
+import { Camps } from "./camps/camps";
+import { Honor } from "./honor/honor";
 import { Home } from "./home/home";
 import { Compendium } from "./compendium/compendium";
 import { MissionList } from "./missions/mission-list";
 
 @Component({
   selector: "guide-app",
-  imports: [BackButton, Home, Compendium, MissionList],
+  imports: [
+    Tracker,
+    Bears,
+    Donations,
+    West,
+    Art,
+    Locations,
+    Camps,
+    Honor,
+    BackButton,
+    Home,
+    Compendium,
+    MissionList,
+  ],
+  styleUrl: "./app.css",
   templateUrl: "./app.html",
 })
 export class App {
   @ViewChild(Home) private home?: Home;
+  readonly trackerFor = trackerFor;
   page = currentRoute();
 
   private markEntry(previous: boolean) {
@@ -21,8 +45,8 @@ export class App {
     }
   }
   navigate() {
-    const fromGuide =
-      this.page === "#/missions" || this.page.startsWith("#/compendium");
+    const previous = pagePath(this.page);
+    const fromGuide = previous !== null && previous !== "/";
     this.markEntry(true);
     this.page = currentRoute();
     recordView();

@@ -1,0 +1,67 @@
+<main [attr.lang]="pt?'pt-BR':'en'">
+  <ng-content />
+  <small
+    >{{pt?'Troféu perdível · Capítulos 2 a 4':'Missable trophy · Chapters
+    2–4'}}</small
+  >
+  <h1 tabindex="-1">{{pt?'Doe aos Pobres':'Give to the Poor'}}</h1>
+  <p>
+    {{pt?'Doe um total de $250 à caixa da gangue antes de terminar o capítulo 4.
+    Some apenas suas contribuições em dinheiro e o valor dos objetos que você
+    doou.':'Donate a total of $250 to the gang’s collection box before finishing
+    Chapter 4. Count only your own cash donations and the value of items you
+    contributed.'}}
+  </p>
+  <div role="status">
+    <h2>{{money(total)}} / $250</h2>
+    <p>
+      {{total>=goal?(pt?'Meta alcançada!':'Goal reached!'):(pt?'Faltam ':'Still
+      needed · ')+money(goal-total)}}
+    </p>
+  </div>
+  <progress
+    [attr.aria-label]="pt?'Doações no jogo':'In-game donations'"
+    [max]="goal"
+    [value]="total"
+  ></progress>
+  <article>
+    <form
+      (submit)="$event.preventDefault(); amountInput.value = add(amountInput.value) ? '' : amountInput.value"
+    >
+      <label for="donation"
+        >{{pt?'Valor doado no jogo ($)':'Amount donated in game ($)'}}</label
+      >
+      <input
+        #amountInput
+        id="donation"
+        inputmode="decimal"
+        autocomplete="off"
+        [attr.aria-invalid]="invalid"
+        [attr.aria-describedby]="invalid?'amount-error':null"
+        [placeholder]="pt?'Ex. 12,50':'e.g. 12.50'"
+        (input)="invalid=false"
+      />
+      <button type="submit">{{pt?'Registrar':'Record'}}</button>
+    </form>
+    @if(invalid){
+    <p role="alert" id="amount-error">
+      {{pt?'Informe um valor positivo com até seis dígitos e duas casas
+      decimais, como 12,50.':'Enter a positive amount with up to six digits and
+      two decimal places, like 12.50.'}}
+    </p>
+    } @if(last; as amount){
+    <p>{{pt?'Último registro':'Last entry'}} · {{money(amount)}}</p>
+    <button type="button" (click)="undo()">
+      {{pt?'Desfazer último registro':'Undo last entry'}}
+    </button>
+    } @if(error){
+    <p role="alert">
+      {{pt?'Não foi possível acessar o progresso local.':'Could not access local
+      progress.'}}
+    </p>
+    }
+  </article>
+  <a href="https://www.powerpyx.com/red-dead-redemption-2-trophy-guide-roadmap/"
+    >{{pt?'Referência':'Source'}} · PowerPyx</a
+  >
+</main>

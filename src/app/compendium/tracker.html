@@ -1,0 +1,69 @@
+<main [attr.lang]="pt?'pt-BR':'en'">
+  <ng-content />
+  <small
+    >{{challenge?(pt?'Desafios':'Challenges'):(pt?'Compêndio':'Compendium')}}</small
+  >
+  <h1 tabindex="-1">{{item[lang]}}</h1>
+  @if(isPlant){ @if(challenge){
+  <p>
+    {{pt?'Marque só as espécies colhidas depois de ativar o Herbalista 9. Colha
+    novamente as que já conhecia, inclusive as orquídeas.':'Only check species
+    picked after starting Herbalist 9. Pick previously discovered plants again,
+    including orchids.'}}
+  </p>
+  <a href="#/compendium/plants"
+    >{{pt?'Ver plantas do compêndio':'View compendium plants'}} ›</a
+  >
+  }@else{
+  <p>
+    {{pt?'Colete 20 espécies diferentes para a meta do compêndio. O desafio
+    Herbalista 9 tem uma lista separada.':'Collect 20 distinct species for the
+    compendium goal. Herbalist 9 has a separate checklist.'}}
+  </p>
+  <a href="#/compendium/herbalist"
+    >{{pt?'Abrir Herbalista 9':'Open Herbalist 9'}} ›</a
+  >
+  } }@else{
+  <p>
+    {{pt?'Confira o total de itens diferentes no compêndio do jogo e registre um
+    por vez.':'Check your in-game compendium and count each distinct entry
+    once.'}}
+  </p>
+  }
+  <h2 aria-live="polite">
+    {{count}} / {{isPlant?plants.length:item.goal}} ·
+    {{count>=item.goal?(pt?'Meta atingida':'Goal met'):(pt?'Meta ':'Goal
+    ')+item.goal}}
+  </h2>
+  <progress
+    [attr.aria-label]="item[lang]"
+    [value]="count>item.goal?item.goal:count"
+    [max]="item.goal"
+  ></progress>
+  @if(error){
+  <p role="alert">
+    {{pt?'Confira o armazenamento local.':'Check local storage.'}}
+  </p>
+  }
+  <article>
+    @if(isPlant){ @for(plant of plants;track plant[1]){
+    <label
+      ><input
+        type="checkbox"
+        [checked]="done.has(plant[1])"
+        (change)="toggle(plant[1])"
+      /><span
+        >{{plant[pt?0:1]}}<span [attr.lang]="pt?'en':'pt-BR'"
+          >{{plant[pt?1:0]}}</span
+        ></span
+      ></label
+    >
+    } }@else{
+    <div>
+      <button (click)="change(-1)" [disabled]="!count">− 1</button
+      ><button (click)="change(1)" [disabled]="count===item.goal">+ 1</button>
+    </div>
+    }
+  </article>
+  <a href="#/west">{{pt?'O Melhor do Oeste':'Best in the West'}} ›</a>
+</main>

@@ -12,8 +12,16 @@
           "/*.js",
           "/*.png",
           "/*.webmanifest",
-          "/media/**","/fauna/**"
+          "/media/**",
+          "/fauna/**"
         ]
+      }
+    },
+    {
+      "name": "locations",
+      "installMode": "lazy",
+      "resources": {
+        "files": ["/locations/**"]
       }
     }
   ]

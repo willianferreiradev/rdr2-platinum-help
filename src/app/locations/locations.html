@@ -1,0 +1,97 @@
+<main [attr.lang]="pt?'pt-BR':'en'">
+  <ng-content />
+  <small
+    >{{burial?(pt?'Após a história':'Post-game'):(pt?'Modo história':'Story
+    mode')}}</small
+  >
+  <h1 tabindex="-1">
+    {{burial?(pt?'Condolências':'Paying Respects'):(pt?'Invasão de
+    Domicílio':'Breaking and Entering')}}
+  </h1>
+  @if(burial){
+  <p>
+    {{pt?'Depois de terminar a história, interaja com cada túmulo. Marque cada
+    visita separadamente.':'After finishing the story, inspect each grave. Check
+    off each visit separately.'}}
+  </p>
+  }@else{
+  <p>
+    {{pt?'Recupere o saque escondido em quatro propriedades diferentes. Marque
+    apenas depois de pegar o saque. Comece no capítulo 2 e salve antes de cada
+    visita.':'Recover the hidden stash at four different homesteads. Check each
+    place only after collecting the stash. Start in Chapter 2 and save before
+    each visit.'}}
+  </p>
+  }
+  <h2 aria-live="polite">
+    {{done.size}} / {{places.length}} {{burial?(pt?'túmulos visitados':'graves
+    visited'):(pt?'propriedades saqueadas':'homesteads robbed')}}
+  </h2>
+  <label
+    >{{pt?'Meta':'Goal'}} · {{done.size>=goal?goal:done.size}} / {{goal}}
+    <progress [value]="done.size>=goal?goal:done.size" [max]="goal"></progress
+  ></label>
+  @if(warning){
+  <p role="alert">
+    {{pt?'Verifique o armazenamento do navegador.':'Check browser storage.'}}
+  </p>
+  } @if(burial){
+  <details>
+    <summary>
+      {{pt?'Mostrar nomes e locais (spoilers)':'Show names and locations
+      (spoilers)'}}
+    </summary>
+    <ng-container [ngTemplateOutlet]="list" />
+  </details>
+  }@else{<ng-container [ngTemplateOutlet]="list" />}
+  <ng-template #list>
+    <button [attr.aria-pressed]="pending" (click)="pending=!pending">
+      {{pending?'✓ ':''}}{{pt?'Só pendentes':'Pending only'}}
+    </button>
+    @for(place of places;track place[0]){ @if(!pending||!done.has(place[0])){
+    <article>
+      <label
+        ><input
+          type="checkbox"
+          [checked]="done.has(place[0])"
+          (change)="toggle(place[0])"
+        />{{place[0]}}</label
+      >
+      <p>{{place[pt?1:2]}}</p>
+      <guide-place-photos
+        [pt]="pt"
+        [burial]="burial"
+        [name]="place[0]"
+        [folder]="'locations/'+mode+'/'+($index+1)"
+      />
+    </article>
+    }} @if(pending&&done.size===places.length){
+    <p>{{pt?'Nenhum local pendente.':'No remaining locations.'}}</p>
+    }
+    <p class="credits">
+      {{pt?'Imagens':'Images'}} · @if(burial){
+      <a
+        href="https://www.powerpyx.com/red-dead-redemption-2-all-grave-locations/"
+        >PowerPyx</a
+      >
+      ·
+      <a href="https://w.atwiki.jp/rdr2jp/pages/155.html">RDR2 Wiki Japan</a>
+      }@else{
+      <a
+        href="https://www.powerpyx.com/red-dead-redemption-2-homestead-stash-locations/"
+        >PowerPyx</a
+      >
+      ·
+      <a
+        href="https://steamcommunity.com/sharedfiles/filedetails/?id=3041042836"
+        >Steam Community</a
+      >
+      ·
+      <a
+        href="https://wand.com/maps/red-dead-redemption-2/red-dead-redemption-2/checklist/other/landmark"
+        >Wand</a
+      >
+      }
+    </p>
+  </ng-template>
+</main>

@@ -1,11 +1,26 @@
+import { trackerFor } from "../compendium/categories";
 const siteCode = "rdr2-platinum-help";
 
 export function pagePath(hash: string) {
   const path = hash.slice(1).split("?")[0];
+  if (trackerFor("#" + path)) return path;
   if (!path) return "/";
   if (/^\/compendium\/animals\/\d+$/.test(path))
     return "/compendium/animals/detail";
-  return ["/", "/missions", "/compendium", "/compendium/animals"].includes(path)
+  return [
+    "/",
+    "/homesteads",
+    "/graves",
+    "/art",
+    "/west",
+    "/donations",
+    "/bears",
+    "/camps",
+    "/honor",
+    "/missions",
+    "/compendium",
+    "/compendium/animals",
+  ].includes(path)
     ? path
     : null;
 }

@@ -1,0 +1,57 @@
+.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mast button {
+  flex: none;
+  background: #171613;
+  font: 600 15px system-ui;
+  color: var(--paper);
+  padding: 8px;
+  cursor: pointer;
+}
+@media (max-width: 460px) {
+  .mast {
+    letter-spacing: 0;
+    font-size: 13px;
+    padding: 10px 3%;
+  }
+  .mast b {
+    padding: 4px;
+    margin-right: 2px;
+  }
+  .mast button {
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+.flags {
+  display: flex;
+}
+.flags button {
+  float: none;
+  margin: 0;
+  border-color: #504c40;
+}
+.flags button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #33291c;
+}
+
+.mast {
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--paper);
+  font: inherit;
+  text-decoration: none;
+}
+.brand:hover {
+  color: var(--gold);
+}

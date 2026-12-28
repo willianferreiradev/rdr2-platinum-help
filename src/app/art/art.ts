@@ -1,0 +1,138 @@
+import { Component, Input } from "@angular/core";
+
+const key = "rdr-art-v1";
+type Step = [id: string, pt: string, en: string];
+
+const hunts: Step[][] = [
+  [
+    ["rabbit", "Lebre-de-cauda-preta", "Rabbit"],
+    ["squirrel", "Esquilo", "Squirrel"],
+  ],
+  [
+    ["cardinal", "Cardeal", "Cardinal"],
+    ["rat", "Rato", "Rat"],
+    ["woodpecker", "Pica-pau", "Woodpecker"],
+  ],
+  [
+    ["chipmunk", "Esquilo-listrado", "Chipmunk"],
+    ["oriole", "Corrupião", "Oriole"],
+    ["robin", "Tordo-americano", "Robin"],
+    ["opossum", "Gambá-da-virgínia", "Opossum"],
+  ],
+  [
+    ["songbird", "Pássaro canoro (sanhaçu)", "Songbird"],
+    ["sparrow", "Pardal", "Sparrow"],
+    ["toad", "Sapo", "Toad"],
+    ["bullfrog", "Rã-touro", "Bullfrog"],
+    ["skunk", "Cangambá-listrado", "Skunk"],
+  ],
+  [
+    ["waxwing", "Tagarela-dos-cedros", "Cedar waxwing"],
+    ["bat", "Morcego", "Bat"],
+    ["jay", "Gaio-azul", "Blue jay"],
+    ["crow", "Corvo-americano", "American crow"],
+    ["beaver", "Castor", "Beaver"],
+  ],
+];
+const requests = hunts.map((items, i) => ({
+  pt: "Pedido " + (i + 1) + (i === 4 ? " · Epílogo" : ""),
+  en: "Request " + (i + 1) + (i === 4 ? " · Epilogue" : ""),
+  items: items.concat([
+    [
+      "mail-" + (i + 1),
+      "Pedido " + (i + 1) + " enviado pelo correio",
+      "Request " + (i + 1) + " mailed",
+    ],
+  ]),
+}));
+const statue: Step[] = [
+  [
+    "invite",
+    "Buscar o convite da Sra. Hobbs no correio após o último pedido.",
+    "Collect Ms. Hobbs’ invitation at the post office after the last request.",
+  ],
+  [
+    "visit",
+    "Visitar a Sra. Hobbs a nordeste de Strawberry e receber a estátua.",
+    "Visit Ms. Hobbs northeast of Strawberry to collect the statue.",
+  ],
+  [
+    "display",
+    "Após concluir o epílogo, colocar a estátua sobre a lareira da sala em Beecher’s Hope.",
+    "After the epilogue, display the statue above the living room fireplace at Beecher’s Hope.",
+  ],
+];
+const locations: Step[] = [
+  ["bedroom", "Baú do quarto de John.", "Chest in John’s bedroom."],
+  [
+    "chimney",
+    "Chaminé da lareira do mesmo quarto.",
+    "Chimney in the same bedroom.",
+  ],
+  [
+    "loft",
+    "Baú no sótão acima da cozinha.",
+    "Chest in the loft above the kitchen.",
+  ],
+  [
+    "pen",
+    "Carrinho de mão no cercado das ovelhas, junto ao celeiro.",
+    "Wheelbarrow in the sheep pen by the barn.",
+  ],
+  [
+    "barn",
+    "Baú no andar superior do celeiro. Suba a escada.",
+    "Chest upstairs in the barn. Use the ladder.",
+  ],
+  [
+    "shann",
+    "Topo do Monte Shann, ao norte de Strawberry. Pegue a estátua para finalizar.",
+    "Summit of Mount Shann, north of Strawberry. Pick up the statue to finish.",
+  ],
+];
+
+@Component({
+  selector: "guide-art",
+  templateUrl: "./art.html",
+  styleUrl: "./art.css",
+})
+export class Art {
+  @Input({ required: true }) lang!: "pt" | "en";
+  get pt() {
+    return this.lang === "pt";
+  }
+  readonly groups = [
+    ...requests,
+    { pt: "Estátua do esquilo", en: "Squirrel statue", items: statue },
+    { pt: "Os seis esconderijos", en: "Six hiding places", items: locations },
+  ];
+  readonly ids = new Set(
+    this.groups.flatMap((g) => g.items.map((item) => item[0])),
+  );
+  readonly done = new Set<string>();
+  pending = false;
+  error = false;
+  constructor() {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      if (Array.isArray(saved))
+        for (const id of saved) if (this.ids.has(id)) this.done.add(id);
+    } catch {
+      this.error = true;
+    }
+  }
+  toggle(id: string) {
+    if (!this.ids.has(id)) return;
+    if (this.done.has(id)) this.done.delete(id);
+    else this.done.add(id);
+    try {
+      localStorage.setItem(key, JSON.stringify([...this.done]));
+      this.error = false;
+    } catch {
+      this.error = true;
+    }
+  }
+  visible(items: Step[]) {
+    return this.pending ? items.filter(([id]) => !this.done.has(id)) : items;
+  }
+}

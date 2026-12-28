@@ -1,23 +1,3 @@
-<header class="mast">
-  <span><b>★ RDR2</b> PLATINUM HELP</span>
-  <div class="flags">
-    <button
-      aria-label="PT · Português do Brasil"
-      lang="pt-BR"
-      [attr.aria-pressed]="lang === 'pt'"
-      (click)="languageChanged.emit('pt')"
-    >
-      🇧🇷 PT</button
-    ><button
-      aria-label="EN · English"
-      lang="en"
-      [attr.aria-pressed]="lang === 'en'"
-      (click)="languageChanged.emit('en')"
-    >
-      🇺🇸 EN
-    </button>
-  </div>
-</header>
 @if (preferenceError) {
 <p role="alert">
   {{ lang === "pt" ? "Idioma não salvo." : "Language not saved." }}
@@ -34,11 +14,18 @@
   <a href="#/missions"
     ><h2>Mission list</h2>
     Browse 104 missions, filter by difficulty and track your 70 gold medals.
-    Requirements are in Portuguese.</a
+    Requirements are in Portuguese.
+    <div class="awards">
+      <span class="sr-only">Trophy</span><span class="award">Gold Rush</span>
+    </div></a
   >
   <a href="#/compendium"
     ><h2>Compendium</h2>
-    Explore 178 animals in game order and track your progress for each one.</a
+    Explore 178 animals in game order and track your progress for each one.
+    <div class="awards">
+      <span class="sr-only">Trophies</span><span class="award">Zoologist</span
+      ><span class="award">Skin Deep</span>
+    </div></a
   >
   } @else {
   <small>Red Dead Redemption 2</small>
@@ -51,13 +38,64 @@
   <a href="#/missions"
     ><h2>Lista de missões</h2>
     Confira os requisitos das 104 missões, filtre pela dificuldade do ouro e
-    marque seus ouros até chegar a 70.</a
+    marque seus ouros até chegar a 70.
+    <div class="awards">
+      <span class="sr-only">Troféu</span
+      ><span class="award">Corrida do Ouro</span>
+    </div></a
   >
   <a href="#/compendium"
     ><h2>Compêndio</h2>
-    Explore os 178 animais na ordem do jogo. As outras categorias chegam
-    depois.</a
+    Explore os 178 animais na ordem do jogo. Acompanhe também as metas do
+    compêndio.
+    <div class="awards">
+      <span class="sr-only">Troféus</span><span class="award">Zoólogo</span
+      ><span class="award">Arrancando o Couro</span>
+    </div></a
   >
   }
+  <a href="#/honor"
+    ><h2>{{lang==="pt"?"Dando uma Mãozinha":"A Helping Hand"}}</h2>
+    {{lang==="pt"?"Acompanhe as missões opcionais de honra antes de avançar de
+    capítulo.":"Track optional honor missions before moving to the next
+    chapter."}}</a
+  >
+  <a href="#/camps"
+    ><h2>{{lang==="pt"?"Amigo do Peito":"Friends With Benefits"}}</h2>
+    {{lang==="pt"?"Marque uma atividade com um companheiro em cada um dos três
+    acampamentos.":"Track one companion activity at each of the three
+    camps."}}</a
+  >
+  <a href="#/homesteads"
+    ><h2>{{lang==="pt"?"Invasão de Domicílio":"Breaking and Entering"}}</h2>
+    {{lang==="pt"?"Encontre o saque escondido em 4 das 7 propriedades.":"Recover
+    hidden stashes at 4 of 7 homesteads."}}</a
+  >
+  <a href="#/graves"
+    ><h2>{{lang==="pt"?"Condolências":"Paying Respects"}}</h2>
+    {{lang==="pt"?"Visite os 9 túmulos após a história. Nomes protegidos contra
+    spoilers.":"Visit all 9 graves after the story. Names hidden to avoid
+    spoilers."}}</a
+  >
+  <a href="#/art"
+    ><h2>{{lang==="pt"?"É Arte":"It’s Art"}}</h2>
+    {{lang==="pt"?"Acompanhe as solicitações de caça e encontre a
+    estátua.":"Track hunting requests and find the statue."}}</a
+  >
+  <a href="#/west"
+    ><h2>{{lang==="pt"?"O Melhor do Oeste":"Best in the West"}}</h2>
+    {{lang==="pt"?"Confira o que falta para chegar aos 100% do jogo.":"Track the
+    requirements for 100% completion."}}</a
+  >
+  <a href="#/donations"
+    ><h2>{{lang==="pt"?"Doe aos Pobres":"Give to the Poor"}}</h2>
+    {{lang==="pt"?"Some suas doações à caixa do acampamento até atingir
+    $250.":"Track $250 in donations to the camp box."}}</a
+  >
+  <a href="#/bears"
+    ><h2>{{lang==="pt"?"Ursopador":"Grin and Bear It"}}</h2>
+    {{lang==="pt"?"Registre os 18 ataques de urso válidos.":"Track 18 qualifying
+    bear encounters."}}</a
+  >
   <guide-support [lang]="lang" />
 </main>

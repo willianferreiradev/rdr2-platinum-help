@@ -10,7 +10,18 @@ beforeEach(() => {
 for (const route of [
   "#/",
   "#/missions",
+  "#/homesteads",
+  "#/graves",
+  "#/art",
+  "#/west",
+  "#/donations",
+  "#/bears",
+  "#/camps",
+  "#/honor",
   "#/compendium",
+  "#/compendium/plants",
+  "#/compendium/herbalist",
+  "#/compendium/gear",
   "#/compendium/animals",
   "#/compendium/animals/51",
 ]) {
@@ -22,6 +33,9 @@ for (const route of [
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
       const back = root.querySelector<HTMLButtonElement>(".back-bar button");
+      expect(root.querySelectorAll("header .brand[href='#/']")).toHaveLength(1);
+      expect(root.querySelector("header .back-bar")).toBeNull();
+      if (back) expect(back.closest("main")).not.toBeNull();
       if (route === "#/") expect(back).toBeNull();
       else expect(back?.textContent?.trim()).toBe("Voltar");
       root.querySelectorAll("details").forEach((item) => (item.open = true));

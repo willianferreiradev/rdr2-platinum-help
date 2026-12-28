@@ -5,17 +5,82 @@
       : "Ir ao conteúdo"
   }}
 </button>
+<header class="mast">
+  <a
+    class="brand"
+    href="#/"
+    [attr.aria-label]="
+      lang === 'pt'
+        ? 'RDR2 Platinum Help · Início'
+        : 'RDR2 Platinum Help · Home'
+    "
+    ><b>★ RDR2</b> PLATINUM HELP</a
+  >
+  @if (!page || page === "#/") {
+    <div class="flags">
+      <button
+        aria-label="PT · Português do Brasil"
+        lang="pt-BR"
+        [attr.aria-pressed]="lang === 'pt'"
+        (click)="changeLanguage('pt')"
+      >
+        🇧🇷 PT</button
+      ><button
+        aria-label="EN · English"
+        lang="en"
+        [attr.aria-pressed]="lang === 'en'"
+        (click)="changeLanguage('en')"
+      >
+        🇺🇸 EN
+      </button>
+    </div>
+  } @else if (page === "#/missions") {
+    <a href="#/">‹ INÍCIO</a>
+  }
+</header>
 <div (window:hashchange)="navigate()">
-  @if (page.startsWith("#/compendium")) {
+  @if (page === "#/homesteads") {
+    <guide-locations mode="homesteads" [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-locations>
+  } @else if (page === "#/graves") {
+    <guide-locations mode="graves" [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-locations>
+  } @else if (page === "#/art") {
+    <guide-art [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-art>
+  } @else if (page === "#/west") {
+    <guide-west [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-west>
+  } @else if (page === "#/donations") {
+    <guide-donations [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-donations>
+  } @else if (page === "#/bears") {
+    <guide-bears [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-bears>
+  } @else if (page === "#/camps") {
+    <guide-camps [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-camps>
+  } @else if (page === "#/honor") {
+    <guide-honor [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-honor>
+  } @else if (trackerFor(page); as category) {
+    <guide-tracker [category]="category" [lang]="lang"
+      ><guide-back-button [lang]="lang" [page]="page"
+    /></guide-tracker>
+  } @else if (page.startsWith("#/compendium")) {
     <guide-compendium [route]="page" [lang]="lang"
       ><guide-back-button [lang]="lang" [page]="page"
     /></guide-compendium>
   } @else if (page !== "#/missions") {
-    <guide-home
-      [lang]="lang"
-      [preferenceError]="preferenceError"
-      (languageChanged)="changeLanguage($event)"
-    />
+    <guide-home [lang]="lang" [preferenceError]="preferenceError" />
   } @else {
     <guide-missions
       ><guide-back-button [lang]="lang" [page]="page"

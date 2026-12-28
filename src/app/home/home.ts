@@ -1,10 +1,4 @@
-import {
-  Component,
-  Input,
-  Output,
-  EventEmitter,
-  ViewChild,
-} from "@angular/core";
+import { Component, Input, ViewChild } from "@angular/core";
 import { Support } from "./support";
 @Component({
   selector: "guide-home",
@@ -15,7 +9,6 @@ import { Support } from "./support";
 export class Home {
   @Input({ required: true }) lang!: "pt" | "en";
   @Input() preferenceError = false;
-  @Output() languageChanged = new EventEmitter<"pt" | "en">();
   @ViewChild(Support) private support?: Support;
   invite() {
     this.support?.invite();

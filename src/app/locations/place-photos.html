@@ -1,0 +1,58 @@
+<div class="photos">
+  @for(type of types; track type){
+  <button
+    type="button"
+    aria-haspopup="dialog"
+    [attr.aria-label]="(pt?'Ampliar':'Enlarge')+' · '+label(type)+' · '+name"
+    (click)="open(type,viewer)"
+  >
+    <img
+      loading="lazy"
+      decoding="async"
+      [src]="folder+'-'+type+'.jpg'"
+      alt=""
+    />
+    <span
+      >{{label(type)}}
+      <svg aria-hidden="true" viewBox="0 0 20 20">
+        <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" /></svg
+    ></span>
+  </button>
+  }
+</div>
+<dialog #viewer [attr.aria-label]="name" (close)="selected=null;zoomed=false">
+  <div class="tools">
+    <strong>{{name}}</strong>
+    <button autofocus type="button" (click)="viewer.close()">
+      {{pt?'Fechar':'Close'}} ×
+    </button>
+  </div>
+  @if(selected){
+  <div
+    class="canvas"
+    [class.zoomed]="zoomed"
+    tabindex="0"
+    role="region"
+    [attr.aria-label]="label(selected)"
+  >
+    <img
+      [src]="folder+'-'+selected+'.jpg'"
+      [alt]="label(selected)+' · '+name"
+    />
+  </div>
+  <div class="tools">
+    @for(type of types; track type){
+    <button
+      type="button"
+      [attr.aria-pressed]="selected===type"
+      (click)="selected=type;zoomed=false"
+    >
+      {{label(type)}}
+    </button>
+    }
+    <button type="button" [attr.aria-pressed]="zoomed" (click)="zoomed=!zoomed">
+      Zoom 2×
+    </button>
+  </div>
+  }
+</dialog>

@@ -1,0 +1,80 @@
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+button {
+  float: none;
+  margin: 0;
+  min-width: 0;
+}
+.photos button {
+  padding: 0;
+  overflow: hidden;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  background: #100f0e;
+}
+.photos img {
+  aspect-ratio: 16/9;
+}
+span,
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+}
+svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+dialog {
+  width: min(96vw, 1280px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--line);
+}
+dialog::backdrop {
+  background: #000d;
+}
+dialog img {
+  max-height: calc(96dvh - 140px);
+}
+.tools button {
+  flex: 1;
+  min-height: 44px;
+}
+.tools strong + button {
+  flex: none;
+}
+strong {
+  font-size: 18px;
+}
+button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--ink);
+  background: var(--gold);
+}
+.canvas {
+  overflow: auto;
+  max-height: calc(96dvh - 140px);
+  overscroll-behavior: contain;
+}
+.zoomed img {
+  width: 200%;
+  max-height: none;
+}
+.tools button {
+  padding: 6px 3px;
+  font-size: 15px;
+}

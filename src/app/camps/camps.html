@@ -1,0 +1,67 @@
+<main [attr.lang]="pt?'pt-BR':'en'">
+  <ng-content />
+  <small>{{pt?'Troféu perdível · História':'Missable trophy · Story'}}</small>
+  <h1 tabindex="-1">{{pt?'Amigo do Peito':'Friends With Benefits'}}</h1>
+  <p>
+    {{pt?'Conclua uma atividade com um companheiro em cada acampamento antes de
+    mudar de capítulo. Duas atividades no mesmo lugar contam só uma
+    vez.':'Complete one companion activity at each camp before changing
+    chapters. Two activities at the same camp count only once.'}}
+  </p>
+  <p>
+    {{pt?'Procure os ícones brancos no mapa do acampamento. Se ninguém estiver
+    disponível, durma e volte em outro horário.':'Look for white activity icons
+    on the camp map. If nobody is available, sleep and check again at a
+    different time.'}}
+  </p>
+  <h2 aria-live="polite">
+    {{done.size}} / {{camps.length}} {{pt?'acampamentos concluídos':'camps
+    complete'}}
+  </h2>
+  <progress
+    [attr.aria-label]="pt?'Progresso':'Progress'"
+    [value]="done.size"
+    [max]="camps.length"
+  ></progress>
+  @if(error){
+  <p role="alert">
+    {{pt?'Não foi possível acessar o progresso local.':'Could not access local
+    progress.'}}
+  </p>
+  }
+  <button [attr.aria-pressed]="pending" (click)="pending=!pending">
+    {{pending?'✓ ':''}}{{pt?'Só pendentes':'Pending only'}}
+  </button>
+  @for(camp of camps;track camp.chapter){
+  @if(!pending||!done.has(camp.chapter)){
+  <article>
+    <label
+      ><input
+        type="checkbox"
+        [checked]="done.has(camp.chapter)"
+        (change)="toggle(camp.chapter)"
+      />
+      <span
+        ><small>{{pt?'Capítulo':'Chapter'}} {{camp.chapter}}</small
+        >{{camp.name}}</span
+      ></label
+    >
+    <p>
+      {{pt?'Marque após uma atividade, por exemplo':'Check after one activity,
+      for example'}}
+    </p>
+    <ul>
+      @for(activity of (pt?camp.pt:camp.en);track activity){
+      <li>{{activity}}</li>
+      }
+    </ul>
+  </article>
+  }} @if(done.size===camps.length){
+  <p>
+    {{pt?'Você marcou os três acampamentos!':'You checked all three camps!'}}
+  </p>
+  }
+  <a href="https://www.powerpyx.com/red-dead-redemption-2-trophy-guide-roadmap/"
+    >{{pt?'Referência':'Source'}} · PowerPyx</a
+  >
+</main>
