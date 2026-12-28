@@ -37,6 +37,10 @@ Abra [localhost:4287](http://localhost:4287/).
 | `npm run lint:fix` | Corrige a ordem dos imports e o espaçamento e formata os arquivos |
 | `npm run ci` | Verifica formatação e lint, executa os testes e gera a versão para o Pages |
 
+## Publicação
+
+Cada push na `main` executa `npm run ci`. Se todas as verificações passarem, o GitHub Actions publica a versão validada no GitHub Pages. Pull requests e execuções manuais fazem apenas as verificações.
+
 ## Padrões de código
 
 - Organize por funcionalidade. Use caminhos relativos na mesma pasta e aliases entre pastas. O ESLint separa Angular, pacotes externos e imports internos e ordena cada grupo alfabeticamente.

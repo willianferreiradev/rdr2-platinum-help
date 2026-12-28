@@ -37,6 +37,10 @@ Open [localhost:4287](http://localhost:4287/).
 | `npm run lint:fix` | Fix import order and spacing, then format source files |
 | `npm run ci` | Check formatting and lint, run tests and build for Pages |
 
+## Deployment
+
+Each push to `main` runs `npm run ci`. If all checks pass, GitHub Actions publishes the verified build to GitHub Pages. Pull requests and manual runs only run checks.
+
 ## Code conventions
 
 - Group files by feature. Use relative imports within a folder and aliases across folders. ESLint groups Angular, external packages and internal imports, sorting each group alphabetically.
