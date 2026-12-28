@@ -1,23 +1,28 @@
-import { Tracker } from "./compendium/tracker";
-import { trackerFor } from "./compendium/categories";
-import { Component, ViewChild } from "@angular/core";
-import { BackButton } from "./shared/back-button";
-import { currentRoute } from "./core/routes";
-import { pagePath, recordView } from "./core/analytics";
-import { Locations } from "./locations/locations";
-import { Art } from "./art/art";
-import { West } from "./west/west";
-import { Donations } from "./donations/donations";
-import { Bears } from "./bears/bears";
-import { Camps } from "./camps/camps";
-import { Honor } from "./honor/honor";
-import { Home } from "./home/home";
-import { Compendium } from "./compendium/compendium";
-import { MissionList } from "./missions/mission-list";
+import { Component, inject, ViewChild } from "@angular/core";
+
+import { TranslatePipe } from "@ngx-translate/core";
+
+import { Art } from "@app/art/art";
+import { Bears } from "@app/bears/bears";
+import { Camps } from "@app/camps/camps";
+import { trackerFor } from "@app/compendium/categories";
+import { Compendium } from "@app/compendium/compendium";
+import { Tracker } from "@app/compendium/tracker";
+import { Donations } from "@app/donations/donations";
+import { Home } from "@app/home/home";
+import { Honor } from "@app/honor/honor";
+import { Locations } from "@app/locations/locations";
+import { MissionList } from "@app/missions/mission-list";
+import { West } from "@app/west/west";
+import { BackButton } from "@componentes/back-button";
+import { pagePath, recordView } from "@core/analytics";
+import { currentRoute } from "@core/routes";
+import { Language, LanguageService } from "@services/language.service";
 
 @Component({
   selector: "guide-app",
   imports: [
+    TranslatePipe,
     Tracker,
     Bears,
     Donations,
@@ -31,10 +36,11 @@ import { MissionList } from "./missions/mission-list";
     Compendium,
     MissionList,
   ],
-  styleUrl: "./app.css",
+  styleUrl: "./app.scss",
   templateUrl: "./app.html",
 })
 export class App {
+  private readonly language = inject(LanguageService);
   @ViewChild(Home) private home?: Home;
   readonly trackerFor = trackerFor;
   page = currentRoute();
@@ -44,6 +50,7 @@ export class App {
       history.replaceState({ ...history.state, guidePrevious: previous }, "");
     }
   }
+
   navigate() {
     const previous = pagePath(this.page);
     const fromGuide = previous !== null && previous !== "/";
@@ -56,39 +63,32 @@ export class App {
       if (fromGuide && (!this.page || this.page === "#/")) this.home?.invite();
     });
   }
+
   ngAfterViewInit() {
     this.markEntry(false);
     recordView();
     this.updatePage(false);
   }
+
   updatePage(focus: boolean) {
     const heading = document.querySelector<HTMLElement>("guide-app h1");
     if (!heading) return;
     document.title = heading.closest(".home")
-      ? this.lang === "pt"
-        ? "RDR2 Platinum Help | Guia de platina de Red Dead Redemption 2"
-        : "RDR2 Platinum Help | Red Dead Redemption 2 Platinum Guide"
+      ? this.language.title
       : heading.textContent?.trim() + " · RDR2 Platinum Help";
     if (focus) heading.focus({ preventScroll: true });
   }
-  lang: "pt" | "en" = "pt";
-  preferenceError = false;
-  changeLanguage(value: string) {
-    this.preferenceError = false;
-    requestAnimationFrame(() => this.updatePage(false));
-    this.lang = value === "en" ? "en" : "pt";
-    try {
-      localStorage.setItem("rdr-compendium-lang", this.lang);
-    } catch {
-      this.preferenceError = true;
-    }
+
+  get lang() {
+    return this.language.current;
   }
-  constructor() {
-    try {
-      if (localStorage.getItem("rdr-compendium-lang") === "en")
-        this.lang = "en";
-    } catch {
-      this.preferenceError = true;
-    }
+
+  get preferenceError() {
+    return this.language.error;
+  }
+
+  changeLanguage(value: Language) {
+    this.language.change(value);
+    requestAnimationFrame(() => this.updatePage(false));
   }
 }

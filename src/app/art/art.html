@@ -1,69 +1,52 @@
-<main [attr.lang]="pt?'pt-BR':'en'">
+<main [attr.lang]="pt ? 'pt-BR' : 'en'">
   <ng-content />
-  <small>{{pt?'Troféu · História':'Trophy · Story'}}</small>
-  <h1 tabindex="-1">{{pt?'É Arte':'It’s Art'}}</h1>
-  <p>
-    {{pt?'A partir do capítulo 2, pegue o cartaz de caça na agência dos correios
-    de Valentine. O quinto pedido só chega no epílogo.':'From Chapter 2, collect
-    the hunting poster at the Valentine post office. The fifth request unlocks
-    in the epilogue.'}}
-  </p>
-  <p>
-    {{pt?'Procure animais de três estrelas e guarde as carcaças perfeitas
-    inteiras, sem esfolar. Cace por último os que ficam no cavalo para evitar
-    que apodreçam. Envie o pedido completo pelo correio e volte para buscar a
-    resposta.':'Hunt three-star animals and keep perfect carcasses whole and
-    unskinned. Hunt animals carried on horseback last to avoid spoilage. Mail
-    each complete set and return for the reply.'}}
-  </p>
+  <small>{{ "common.trophyStory" | translate }}</small>
+  <h1 tabindex="-1">{{ "common.itSArt" | translate }}</h1>
+  <p>{{ "art.fromChapter2CollectTheHunting" | translate }}</p>
+  <p>{{ "art.huntThreeStarAnimalsAndKeep" | translate }}</p>
   <h2 aria-live="polite">
-    {{done.size}} / {{ids.size}} {{pt?'etapas concluídas':'steps complete'}}
+    {{ done.size }} / {{ ids.size }} {{ "art.stepsComplete" | translate }}
   </h2>
   <progress
-    [attr.aria-label]="pt?'Progresso':'Progress'"
+    [attr.aria-label]="'common.progress' | translate"
     [value]="done.size"
     [max]="ids.size"
   ></progress>
-  @if(error){
-  <p role="alert">
-    {{pt?'Falha ao acessar o progresso local.':'Could not access local
-    progress.'}}
-  </p>
+  @if (error) {
+    <p role="alert">{{ "common.couldNotAccessLocalProgress" | translate }}</p>
   }
-  <button [attr.aria-pressed]="pending" (click)="pending=!pending">
-    {{pending?'✓ ':''}}{{pt?'Só pendentes':'Pending only'}}
+  <button [attr.aria-pressed]="pending" (click)="pending = !pending">
+    {{ pending ? "✓ " : "" }}{{ "common.pendingOnly" | translate }}
   </button>
-  @for(group of groups;track group.en;let last=$last){ @let
-  items=visible(group.items); @if(items.length){
-  <article>
-    <h2>{{group[lang]}}</h2>
-    @if(last){
-    <p>
-      {{pt?'Espere cerca de 24 horas no jogo para a estátua sumir. Siga a ordem
-      abaixo e, nas cinco primeiras vezes, devolva a estátua à lareira e espere
-      mais um dia.':'Wait about 24 in-game hours for the statue to disappear.
-      Follow the order below. After each of the first five finds, return it to
-      the mantel and wait another day.'}}
-    </p>
-    } @for(item of items;track item[0]){
-    <label
-      ><input
-        type="checkbox"
-        [checked]="done.has(item[0])"
-        (change)="toggle(item[0])"
-      />{{item[pt?1:2]}}</label
-    >
+  @for (group of groups; track group.en; let last = $last) {
+    @let items = visible(group.items);
+    @if (items.length) {
+      <article>
+        <h2>{{ group[lang] }}</h2>
+        @if (last) {
+          <p>{{ "art.waitAbout24InGameHours" | translate }}</p>
+        }
+        @for (item of items; track item[0]) {
+          <label
+            ><input
+              type="checkbox"
+              [checked]="done.has(item[0])"
+              (change)="toggle(item[0])"
+            />{{ item[pt ? 1 : 2] }}</label
+          >
+        }
+      </article>
     }
-  </article>
-  }} @if(done.size===ids.size){
-  <p>{{pt?'Todas as etapas marcadas!':'All steps checked!'}}</p>
+  }
+  @if (done.size === ids.size) {
+    <p>{{ "art.allStepsChecked" | translate }}</p>
   }
   <a
     href="https://www.powerpyx.com/red-dead-redemption-2-all-hunting-request-locations/"
-    >PowerPyx · {{pt?'Caça':'Hunting'}}</a
+    >PowerPyx · {{ "art.hunting" | translate }}</a
   >
   ·
   <a href="https://www.powerpyx.com/red-dead-redemption-2-trophy-guide-roadmap/"
-    >PowerPyx · {{pt?'Estátua':'Statue'}}</a
+    >PowerPyx · {{ "art.statue" | translate }}</a
   >
 </main>

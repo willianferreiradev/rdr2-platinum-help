@@ -1,6 +1,7 @@
-import { Compendium } from "./compendium";
-import animals from "./animals.json";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import animals from "./animals.json";
+import { Compendium } from "./compendium";
 
 beforeEach(() => {
   localStorage.clear();

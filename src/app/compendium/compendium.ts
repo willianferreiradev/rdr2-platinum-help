@@ -1,12 +1,16 @@
+import { Component, Input } from "@angular/core";
+
+import { TranslatePipe } from "@ngx-translate/core";
+
+import names from "./animals.json";
 import { categories } from "./categories";
 import { Checklist } from "./checklist";
-import names from "./animals.json";
-import { Component, Input } from "@angular/core";
+
 @Component({
-  imports: [Checklist],
+  imports: [TranslatePipe, Checklist],
   selector: "guide-compendium",
   templateUrl: "./compendium.html",
-  styleUrl: "./compendium.css",
+  styleUrl: "./compendium.scss",
 })
 export class Compendium {
   readonly categories = categories;
@@ -19,6 +23,7 @@ export class Compendium {
   expanded = false;
   warning = false;
   marks = new Set<string>();
+
   @Input() set route(hash: string) {
     this.animals = hash.startsWith("#/compendium/animals");
     const id = Number(hash.split("/")[3]);
@@ -29,9 +34,11 @@ export class Compendium {
       this.index = (id - 1) % this.pageSize;
     }
   }
+
   get current() {
     return this.samples[this.index];
   }
+
   percent(row: (typeof names)[number]) {
     return Math.round(
       (100 *
@@ -40,6 +47,7 @@ export class Compendium {
         row.actions.length,
     );
   }
+
   toggle(key: string) {
     if (this.marks.has(key)) this.marks.delete(key);
     else this.marks.add(key);
@@ -50,6 +58,7 @@ export class Compendium {
       this.warning = true;
     }
   }
+
   switchView() {
     this.expanded = !this.expanded;
     try {
@@ -61,6 +70,7 @@ export class Compendium {
 
   index = 0;
   @Input() lang: "pt" | "en" = "pt";
+
   constructor() {
     try {
       this.expanded = localStorage.getItem("rdr-expanded") === "true";
@@ -71,23 +81,29 @@ export class Compendium {
       this.warning = true;
     }
   }
+
   get english() {
     return this.lang === "en";
   }
+
   page = 0;
+
   get samples() {
     return names.slice(
       this.page * this.pageSize,
       this.page * this.pageSize + this.pageSize,
     );
   }
+
   open(id: number) {
     location.hash = "#/compendium/animals/" + id;
   }
+
   turn(delta: number) {
     this.page = (this.page + delta + this.pageCount) % this.pageCount;
     this.index = 0;
   }
+
   // Source sheets: https://imgur.com/a/OrDaHTj. Final page uses matching species.
   portrait(i: number) {
     const id =
@@ -104,6 +120,7 @@ export class Compendium {
       pos: ((x - 143) / 1628) * 100 + "% " + ((y - 95) / 888) * 100 + "%",
     };
   }
+
   move(e: KeyboardEvent, screen: HTMLElement) {
     if (
       e.defaultPrevented ||

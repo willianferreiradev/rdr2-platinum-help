@@ -33,7 +33,16 @@ Abra [localhost:4287](http://localhost:4287/).
 | --- | --- |
 | `npm test` | Executa os testes uma vez |
 | `npm run build:pages` | Prepara o aplicativo Angular para o GitHub Pages em `/rdr2-platinum-help/` |
-| `npm run ci` | Verifica a formatação, executa os testes e gera a versão para o Pages |
+| `npm run lint` | Verifica o TypeScript e os templates Angular com ESLint |
+| `npm run lint:fix` | Corrige a ordem dos imports e o espaçamento e formata os arquivos |
+| `npm run ci` | Verifica formatação e lint, executa os testes e gera a versão para o Pages |
+
+## Padrões de código
+
+- Organize por funcionalidade. Use caminhos relativos na mesma pasta e aliases entre pastas. O ESLint separa Angular, pacotes externos e imports internos e ordena cada grupo alfabeticamente.
+- Use `@componentes/` para componentes compartilhados, `@services/` para serviços, `@core/` para lógica central, `@app/` para funcionalidades e `@i18n/` para traduções.
+- Mantenha os estilos de cada componente em SCSS e as variáveis compartilhadas em `src/_tokens.scss`. Use BEM em componentes com várias partes, como `guide-header__brand`.
+- Inclua os textos de interface nos dois catálogos JSON de `src/app/i18n/`. Use o pipe do ngx-translate nos templates. Os dados do jogo ficam junto à funcionalidade.
 
 ## Licença e créditos
 

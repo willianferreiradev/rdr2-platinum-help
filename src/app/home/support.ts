@@ -1,10 +1,14 @@
-import { Component, Input, ViewChild, ElementRef } from "@angular/core";
-import { Backup } from "../backup/backup";
+import { Component, ElementRef, Input, ViewChild } from "@angular/core";
+
+import { TranslatePipe } from "@ngx-translate/core";
+
+import { Backup } from "@app/backup/backup";
+
 @Component({
   selector: "guide-support",
-  imports: [Backup],
+  imports: [TranslatePipe, Backup],
   templateUrl: "./support.html",
-  styleUrl: "./support.css",
+  styleUrl: "./support.scss",
 })
 export class Support {
   @Input({ required: true }) lang!: "pt" | "en";
@@ -12,6 +16,7 @@ export class Support {
   @ViewChild("supportTitle") private title?: ElementRef<HTMLElement>;
   readonly pixKey = "13226655-b0c3-4c48-a0ed-b458b031710d";
   copyStatus: "idle" | "done" | "manual" = "idle";
+
   async copyPix(field: HTMLInputElement) {
     try {
       await navigator.clipboard.writeText(this.pixKey);

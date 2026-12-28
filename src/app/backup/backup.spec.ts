@@ -1,8 +1,9 @@
-import { MissionList } from "../missions/mission-list";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { Compendium } from "@app/compendium/compendium";
+import { MissionList } from "@app/missions/mission-list";
 import { Backup } from "./backup";
 import { validateBackup as validate } from "./validate-backup";
-import { Compendium } from "../compendium/compendium";
-import { beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeEach(() => {
   localStorage.clear();

@@ -33,7 +33,16 @@ Open [localhost:4287](http://localhost:4287/).
 | --- | --- |
 | `npm test` | Run the tests once |
 | `npm run build:pages` | Build the Angular app for GitHub Pages under `/rdr2-platinum-help/` |
-| `npm run ci` | Check formatting, run tests and build for Pages |
+| `npm run lint` | Check TypeScript and Angular templates with ESLint |
+| `npm run lint:fix` | Fix import order and spacing, then format source files |
+| `npm run ci` | Check formatting and lint, run tests and build for Pages |
+
+## Code conventions
+
+- Group files by feature. Use relative imports within a folder and aliases across folders. ESLint groups Angular, external packages and internal imports, sorting each group alphabetically.
+- Use `@componentes/` for shared components, `@services/` for services, `@core/` for core logic, `@app/` for features and `@i18n/` for language catalogs.
+- Keep component styles in SCSS. Share design values in `src/_tokens.scss`. Use BEM names for multi-part components such as `guide-header__brand`.
+- Keep interface text in both JSON catalogs in `src/app/i18n/`. Use the ngx-translate pipe for labels. Game data stays with its feature.
 
 ## License and credits
 

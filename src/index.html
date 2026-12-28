@@ -5,6 +5,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#201e19" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="fonts/oswald-latin-600-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="fonts/rye-latin-400-normal.woff2"
+      crossorigin
+    />
+    <style>
+      html {
+        background: #100f0e;
+        color-scheme: dark;
+      }
+      @font-face {
+        font-family: Oswald;
+        font-style: normal;
+        font-weight: 600;
+        font-display: optional;
+        src: url("fonts/oswald-latin-600-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Rye;
+        font-style: normal;
+        font-weight: 400;
+        font-display: optional;
+        src: url("fonts/rye-latin-400-normal.woff2") format("woff2");
+      }
+    </style>
     <title>RDR2 Platinum Help | Guia de platina de Red Dead Redemption 2</title>
     <meta
       name="description"
@@ -49,13 +83,14 @@
     <link rel="manifest" href="./manifest.webmanifest" />
   </head>
   <body>
-    <guide-app
+    <guide-app></guide-app>
+    <noscript
       ><h1>RDR2 Platinum Help | Guia de platina de Red Dead Redemption 2</h1>
       <p>
         Acompanhe as 70 medalhas de ouro em Red Dead Redemption 2. Consulte
         requisitos de 104 missões e marque o progresso dos 178 animais no
         compêndio.
-      </p></guide-app
+      </p></noscript
     >
   </body>
 </html>

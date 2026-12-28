@@ -1,5 +1,7 @@
-import { it, expect } from "vitest";
+import { expect, it } from "vitest";
+
 import { canonicalRoute } from "./routes";
+
 it.each([
   ["#/missoes", "#/missions"],
   ["#/compendio", "#/compendium"],

@@ -1,5 +1,5 @@
-import animals from "../compendium/animals.json";
-import { rows } from "../missions/missions";
+import animals from "@app/compendium/animals.json";
+import { rows } from "@app/missions/missions";
 
 const ids = new Set(rows.map((m) => m.id));
 const actions = new Set(

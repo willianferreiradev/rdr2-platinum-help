@@ -1,6 +1,7 @@
-import { MissionList } from "./mission-list";
-import { filterMissions, rows, difficultyLabels } from "./missions";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { MissionList } from "./mission-list";
+import { difficultyLabels, filterMissions, rows } from "./missions";
 
 beforeEach(() => {
   localStorage.clear();

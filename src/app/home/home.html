@@ -1,101 +1,61 @@
 @if (preferenceError) {
-<p role="alert">
-  {{ lang === "pt" ? "Idioma não salvo." : "Language not saved." }}
-</p>
+  <p role="alert">{{ "home.languageNotSaved" | translate }}</p>
 }
 <main class="home" [attr.lang]="lang === 'pt' ? 'pt-BR' : 'en'">
-  @if (lang === "en") {
   <small>Red Dead Redemption 2</small>
-  <h1 tabindex="-1">Platinum guide</h1>
-  <p>
-    This guide focuses on trophies that need a checklist or counter. Trophies
-    you unlock automatically by playing through the story are left out.
-  </p>
+  <h1 tabindex="-1">{{ "home.platinumGuide" | translate }}</h1>
+  <p>{{ "home.thisGuideFocusesOnTrophiesThat" | translate }}</p>
   <a href="#/missions"
-    ><h2>Mission list</h2>
-    Browse 104 missions, filter by difficulty and track your 70 gold medals.
-    Requirements are in Portuguese.
+    ><h2>{{ "home.missionList" | translate }}</h2>
+    {{ "home.browse104MissionsFilterByDifficulty" | translate }}
     <div class="awards">
-      <span class="sr-only">Trophy</span><span class="award">Gold Rush</span>
+      <span class="sr-only">{{ "home.trophy" | translate }}</span><span
+        class="award"
+        >{{ "home.goldRush" | translate }}</span
+      >
     </div></a
   >
   <a href="#/compendium"
-    ><h2>Compendium</h2>
-    Explore 178 animals in game order and track your progress for each one.
+    ><h2>{{ "common.compendium" | translate }}</h2>
+    {{ "home.explore178AnimalsInGameOrder" | translate }}
     <div class="awards">
-      <span class="sr-only">Trophies</span><span class="award">Zoologist</span
-      ><span class="award">Skin Deep</span>
+      <span class="sr-only">{{ "home.trophies" | translate }}</span><span
+        class="award"
+        >{{ "common.zoologist" | translate }}</span
+      ><span class="award">{{ "common.skinDeep" | translate }}</span>
     </div></a
   >
-  } @else {
-  <small>Red Dead Redemption 2</small>
-  <h1 tabindex="-1">Guia de platina</h1>
-  <p>
-    Este guia reúne troféus que pedem uma lista ou um contador para acompanhar
-    seu progresso. Os que você desbloqueia automaticamente ao avançar na
-    história ficam de fora.
-  </p>
-  <a href="#/missions"
-    ><h2>Lista de missões</h2>
-    Confira os requisitos das 104 missões, filtre pela dificuldade do ouro e
-    marque seus ouros até chegar a 70.
-    <div class="awards">
-      <span class="sr-only">Troféu</span
-      ><span class="award">Corrida do Ouro</span>
-    </div></a
-  >
-  <a href="#/compendium"
-    ><h2>Compêndio</h2>
-    Explore os 178 animais na ordem do jogo. Acompanhe também as metas do
-    compêndio.
-    <div class="awards">
-      <span class="sr-only">Troféus</span><span class="award">Zoólogo</span
-      ><span class="award">Arrancando o Couro</span>
-    </div></a
-  >
-  }
   <a href="#/honor"
-    ><h2>{{lang==="pt"?"Dando uma Mãozinha":"A Helping Hand"}}</h2>
-    {{lang==="pt"?"Acompanhe as missões opcionais de honra antes de avançar de
-    capítulo.":"Track optional honor missions before moving to the next
-    chapter."}}</a
+    ><h2>{{ "common.aHelpingHand" | translate }}</h2>
+    {{ "home.trackOptionalHonorMissionsBeforeMoving" | translate }}</a
   >
   <a href="#/camps"
-    ><h2>{{lang==="pt"?"Amigo do Peito":"Friends With Benefits"}}</h2>
-    {{lang==="pt"?"Marque uma atividade com um companheiro em cada um dos três
-    acampamentos.":"Track one companion activity at each of the three
-    camps."}}</a
+    ><h2>{{ "common.friendsWithBenefits" | translate }}</h2>
+    {{ "home.trackOneCompanionActivityAtEach" | translate }}</a
   >
   <a href="#/homesteads"
-    ><h2>{{lang==="pt"?"Invasão de Domicílio":"Breaking and Entering"}}</h2>
-    {{lang==="pt"?"Encontre o saque escondido em 4 das 7 propriedades.":"Recover
-    hidden stashes at 4 of 7 homesteads."}}</a
+    ><h2>{{ "common.breakingAndEntering" | translate }}</h2>
+    {{ "home.recoverHiddenStashesAt4Of" | translate }}</a
   >
   <a href="#/graves"
-    ><h2>{{lang==="pt"?"Condolências":"Paying Respects"}}</h2>
-    {{lang==="pt"?"Visite os 9 túmulos após a história. Nomes protegidos contra
-    spoilers.":"Visit all 9 graves after the story. Names hidden to avoid
-    spoilers."}}</a
+    ><h2>{{ "common.payingRespects" | translate }}</h2>
+    {{ "home.visitAll9GravesAfterThe" | translate }}</a
   >
   <a href="#/art"
-    ><h2>{{lang==="pt"?"É Arte":"It’s Art"}}</h2>
-    {{lang==="pt"?"Acompanhe as solicitações de caça e encontre a
-    estátua.":"Track hunting requests and find the statue."}}</a
+    ><h2>{{ "common.itSArt" | translate }}</h2>
+    {{ "home.trackHuntingRequestsAndFindThe" | translate }}</a
   >
   <a href="#/west"
-    ><h2>{{lang==="pt"?"O Melhor do Oeste":"Best in the West"}}</h2>
-    {{lang==="pt"?"Confira o que falta para chegar aos 100% do jogo.":"Track the
-    requirements for 100% completion."}}</a
+    ><h2>{{ "common.bestInTheWest" | translate }}</h2>
+    {{ "home.trackTheRequirementsFor100Completion" | translate }}</a
   >
   <a href="#/donations"
-    ><h2>{{lang==="pt"?"Doe aos Pobres":"Give to the Poor"}}</h2>
-    {{lang==="pt"?"Some suas doações à caixa do acampamento até atingir
-    $250.":"Track $250 in donations to the camp box."}}</a
+    ><h2>{{ "common.giveToThePoor" | translate }}</h2>
+    {{ "home.track250InDonationsToThe" | translate }}</a
   >
   <a href="#/bears"
-    ><h2>{{lang==="pt"?"Ursopador":"Grin and Bear It"}}</h2>
-    {{lang==="pt"?"Registre os 18 ataques de urso válidos.":"Track 18 qualifying
-    bear encounters."}}</a
+    ><h2>{{ "common.grinAndBearIt" | translate }}</h2>
+    {{ "home.track18QualifyingBearEncounters" | translate }}</a
   >
   <guide-support [lang]="lang" />
 </main>

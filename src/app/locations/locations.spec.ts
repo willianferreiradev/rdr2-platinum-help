@@ -1,5 +1,8 @@
-import { it, expect } from "vitest";
+import { provideTranslateService } from "@ngx-translate/core";
+import { expect, it } from "vitest";
+
 import { Locations } from "./locations";
+
 it("tracks distinct stashes beyond the four required and isolates graves", () => {
   const guide = new Locations();
   guide.mode = "homesteads";
@@ -22,11 +25,13 @@ it("tracks distinct stashes beyond the four required and isolates graves", () =>
 });
 
 import { TestBed } from "@angular/core/testing";
+
 for (const [mode, total] of [
   ["graves", 9],
   ["homesteads", 7],
 ] as const) {
   it("keeps " + mode + " photos paired with their place when filtering", () => {
+    TestBed.configureTestingModule({ providers: [provideTranslateService()] });
     const fixture = TestBed.createComponent(Locations);
     fixture.componentRef.setInput("lang", "pt");
     fixture.componentRef.setInput("mode", mode);

@@ -1,62 +1,89 @@
 <main>
   <section>
     <div class="mission-kicker">
-      <ng-content /><small>★ TROFÉU · HISTÓRIA</small>
+      <ng-content /><small>★ {{ "missions.story" | translate }}</small>
     </div>
-    <h1 tabindex="-1">Corrida do Ouro</h1>
-    <strong role="status">{{ gold.size }} <span>/ 70 medalhas</span></strong>
+    <h1 tabindex="-1">{{ "missions.title" | translate }}</h1>
+    <strong role="status"
+      >{{ gold.size }}
+      <span>/ 70 {{ "missions.medals" | translate }}</span></strong
+    >
     <p class="gold-note">
-      Para conquistar o troféu
-      <span class="trophy-name">Corrida do Ouro</span>, ganhe ouro em 70 missões
-      da história. Cumpra todos os requisitos de cada missão na mesma tentativa.
+      {{ "missions.intro" | translate }}
+      <span class="trophy-name">{{ "missions.title" | translate }}</span>,
+      {{ "missions.instructions" | translate }}
     </p>
     <progress
-      aria-label="Medalhas de ouro"
+      [attr.aria-label]="'missions.goldMedals' | translate"
       max="70"
       [value]="gold.size"
     ></progress>
-    {{ gold.size >= 70 ? "Meta alcançada!" : "Faltam " + (70 - gold.size) + "
-    para a meta" }} ·
-    <span role="status">{{ error || "Salvo neste navegador" }}</span>
+    {{
+      gold.size >= 70
+        ? ("missions.reached" | translate)
+        : ("missions.remaining" | translate: { count: 70 - gold.size })
+    }}
+    ·
+    <span role="status">{{ error || "missions.saved" | translate }}</span>
   </section>
-  <div class="filters" role="search" aria-label="Filtrar missões">
+  <div
+    class="filters"
+    role="search"
+    [attr.aria-label]="'missions.filter' | translate"
+  >
     <input
       type="search"
-      aria-label="Buscar missão"
-      placeholder="Buscar em português ou inglês…"
+      [attr.aria-label]="'missions.search' | translate"
+      [placeholder]="'missions.placeholder' | translate"
       #qField
       (input)="q = qField.value"
     />
-    <select aria-label="Capítulo" #chField (change)="ch = chField.value">
-      <option value="">Todos os capítulos</option>
+    <select
+      [attr.aria-label]="'common.chapter' | translate"
+      #chField
+      (change)="ch = chField.value"
+    >
+      <option value="">{{ "common.allChapters" | translate }}</option>
       @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) {
-      <option [value]="n">
-        {{ n > 6 ? "Epílogo " + (n - 6) : "Capítulo " + n }}
-      </option>
+        <option [value]="n">
+          {{
+            n > 6
+              ? ("missions.epilogue" | translate) + " " + (n - 6)
+              : ("common.chapter" | translate) + " " + n
+          }}
+        </option>
       }
     </select>
     <select
-      aria-label="Dificuldade do ouro"
+      [attr.aria-label]="'missions.difficulty' | translate"
       #levelField
       (change)="level = levelField.value"
     >
-      <option value="">Dificuldade do ouro</option>
+      <option value="">{{ "missions.difficulty" | translate }}</option>
       @for (label of levels; track label) {
-      <option>{{ label }}</option>
+        <option [value]="label">
+          {{ "missions.tier" + ($index + 1) | translate }}
+        </option>
       }
     </select>
     <select
-      aria-label="Progresso"
+      [attr.aria-label]="'common.progress' | translate"
       #stateField
       (change)="state = stateField.value"
     >
-      <option value="">Todas</option>
-      <option>Pendente</option>
-      <option>Ouro</option>
+      <option value="">{{ "missions.all" | translate }}</option>
+      <option value="Pendente">{{ "missions.pending" | translate }}</option>
+      <option value="Ouro">{{ "missions.gold" | translate }}</option>
     </select>
-    <select aria-label="Ordem" #sortField (change)="sort = sortField.value">
-      <option value="">Por capítulo</option>
-      <option>Ouros mais fáceis</option>
+    <select
+      [attr.aria-label]="'missions.order' | translate"
+      #sortField
+      (change)="sort = sortField.value"
+    >
+      <option value="">{{ "missions.byChapter" | translate }}</option>
+      <option value="Ouros mais fáceis">
+        {{ "missions.easiest" | translate }}
+      </option>
     </select>
   </div>
   @let results = visible;
@@ -66,14 +93,15 @@
         type="checkbox"
         [checked]="recommended"
         (change)="recommended = !recommended"
-      />Só as 70 recomendadas</label
-    ><span role="status"
-      >{{ results.length }} de {{ recommended ? 70 : 104 }} missões</span
-    >
+      />{{ "missions.recommendedOnly" | translate }}</label
+    ><span role="status">{{
+      "missions.results"
+        | translate: { count: results.length, total: recommended ? 70 : 104 }
+    }}</span>
   </div>
   @for (m of results; track m.id) {
-  <guide-mission [m]="m" [done]="gold.has(m.id)" (mark)="toggle(m.id)" />
+    <guide-mission [m]="m" [done]="gold.has(m.id)" (mark)="toggle(m.id)" />
   } @empty {
-  <p>Nenhuma missão encontrada. Tente remover um filtro.</p>
+    <p>{{ "missions.empty" | translate }}</p>
   }
 </main>
