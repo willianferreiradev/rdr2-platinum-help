@@ -1,16 +1,20 @@
 import { Component, Input } from "@angular/core";
+
+import { TranslatePipe } from "@ngx-translate/core";
+
 import { validateBackup } from "./validate-backup";
+
 @Component({
+  imports: [TranslatePipe],
   selector: "guide-backup",
   templateUrl: "./backup.html",
-  styles: [
-    "summary{font:600 17px Oswald,sans-serif;color:var(--gold);padding:10px 0}button{float:none;margin:4px 10px 4px 0}",
-  ],
+  styleUrl: "./backup.scss",
 })
 export class Backup {
   @Input() en = false;
   pending: ReturnType<typeof validateBackup> | null = null;
   error = false;
+
   current() {
     return validateBackup({
       format: "rdr2-platinum-help/v1",
@@ -20,6 +24,7 @@ export class Backup {
       expanded: localStorage.getItem("rdr-expanded") === "true",
     });
   }
+
   download() {
     try {
       this.error = false;
@@ -37,6 +42,7 @@ export class Backup {
       this.error = true;
     }
   }
+
   async read(input: HTMLInputElement) {
     const file = input.files?.[0];
     input.value = "";
@@ -50,6 +56,7 @@ export class Backup {
       this.error = true;
     }
   }
+
   apply() {
     if (!this.pending) return;
     try {

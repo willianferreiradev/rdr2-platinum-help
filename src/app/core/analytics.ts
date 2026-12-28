@@ -1,4 +1,5 @@
-import { trackerFor } from "../compendium/categories";
+import { trackerFor } from "@app/compendium/categories";
+
 const siteCode = "rdr2-platinum-help";
 
 export function pagePath(hash: string) {

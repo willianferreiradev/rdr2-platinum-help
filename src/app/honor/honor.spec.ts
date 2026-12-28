@@ -1,5 +1,7 @@
-import { it, expect, beforeEach } from "vitest";
+import { beforeEach, expect, it } from "vitest";
+
 import { Honor } from "./honor";
+
 beforeEach(() => localStorage.clear());
 it("filters both languages and restores only completed groups", () => {
   const h = new Honor();

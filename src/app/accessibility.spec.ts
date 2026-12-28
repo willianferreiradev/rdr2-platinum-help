@@ -1,11 +1,18 @@
 import { TestBed } from "@angular/core/testing";
-import { it, expect, beforeEach, vi, afterEach } from "vitest";
+
+import { provideTranslateService } from "@ngx-translate/core";
 import axe from "axe-core";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
 import { App } from "./app";
+
 beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
   localStorage.clear();
-  TestBed.configureTestingModule({ imports: [App] });
+  TestBed.configureTestingModule({
+    imports: [App],
+    providers: [provideTranslateService()],
+  });
 });
 for (const route of [
   "#/",
@@ -33,7 +40,9 @@ for (const route of [
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
       const back = root.querySelector<HTMLButtonElement>(".back-bar button");
-      expect(root.querySelectorAll("header .brand[href='#/']")).toHaveLength(1);
+      expect(
+        root.querySelectorAll("header .guide-header__brand[href='#/']"),
+      ).toHaveLength(1);
       expect(root.querySelector("header .back-bar")).toBeNull();
       if (back) expect(back.closest("main")).not.toBeNull();
       if (route === "#/") expect(back).toBeNull();

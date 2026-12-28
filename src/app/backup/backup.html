@@ -1,38 +1,28 @@
 <details>
-  <summary>{{ en ? "My progress" : "Meu progresso" }}</summary>
-  <p>
-    {{ en ? "Saved in this browser. Export before switching devices or clearing
-    browser data." : "Salvo neste navegador. Exporte antes de trocar de
-    dispositivo ou limpar os dados do site." }}
-  </p>
-  <button (click)="download()">
-    {{ en ? "Export JSON" : "Exportar JSON" }}
-  </button>
+  <summary>{{ "backup.myProgress" | translate }}</summary>
+  <p>{{ "backup.savedInThisBrowserExportBefore" | translate }}</p>
+  <button (click)="download()">{{ "backup.exportJson" | translate }}</button>
   <button (click)="file.click()">
-    {{ en ? "Import JSON" : "Importar JSON" }}
+    {{ "backup.importJson" | translate }}
   </button>
   <input
     hidden
-    [attr.aria-label]="en ? 'Backup file' : 'Arquivo de backup'"
+    [attr.aria-label]="'backup.backupFile' | translate"
     #file
     type="file"
     accept=".json,application/json"
     (change)="read(file)"
   />
   @if (pending; as data) {
-  <p role="status">
-    {{ data.gold.length }} {{ en ? "gold medals" : "ouros" }} · {{
-    data.marks.length }} {{ en ? "animal checks" : "marcações de animais" }}. {{
-    en ? "Keep existing checks and restore language and view?" : "Manter as
-    marcações atuais, adicionar as do arquivo e restaurar idioma e
-    visualização?" }}
-  </p>
-  <button (click)="apply()">{{ en ? "Merge" : "Combinar" }}</button>
-  <button (click)="pending = null">{{ en ? "Cancel" : "Cancelar" }}</button>
-  } @if (error) {
-  <p role="alert">
-    {{ en ? "Check the backup file and browser storage." : "Confira o arquivo de
-    backup e o armazenamento do navegador." }}
-  </p>
+    <p role="status">
+      {{ data.gold.length }} {{ "backup.goldMedals" | translate }} ·
+      {{ data.marks.length }} {{ "backup.animalChecks" | translate }}.
+      {{ "backup.keepExistingChecksAndRestoreLanguage" | translate }}
+    </p>
+    <button (click)="apply()">{{ "backup.merge" | translate }}</button>
+    <button (click)="pending = null">{{ "backup.cancel" | translate }}</button>
+  }
+  @if (error) {
+    <p role="alert">{{ "backup.checkTheBackupFileAndBrowser" | translate }}</p>
   }
 </details>

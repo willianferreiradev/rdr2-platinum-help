@@ -1,1 +1,1 @@
-{"overrides":[{"files":"src/app/*.html","options":{"parser":"angular"}}]}
+{"overrides":[{"files":"src/app/**/*.html","options":{"parser":"angular"}}]}

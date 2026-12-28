@@ -1,4 +1,7 @@
-import { Component, Input, Output, EventEmitter } from "@angular/core";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
+
+import { TranslatePipe } from "@ngx-translate/core";
+
 import type { Mission } from "./missions";
 
 const icons: [RegExp, string][] = [
@@ -18,8 +21,9 @@ const icons: [RegExp, string][] = [
   ],
 ];
 @Component({
+  imports: [TranslatePipe],
   selector: "guide-mission",
-  styleUrl: "./mission.css",
+  styleUrl: "./mission.scss",
   templateUrl: "./mission.html",
 })
 export class MissionCard {
@@ -29,6 +33,7 @@ export class MissionCard {
       "M12 2l3 7 7 .6-5.4 5 1.6 7L12 18l-6.2 3.6 1.6-7-5.4-5L9 9Z"
     );
   }
+
   @Input({ required: true }) m!: Mission;
   @Input() done = false;
   @Output() mark = new EventEmitter<void>();

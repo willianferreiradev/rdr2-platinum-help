@@ -1,5 +1,7 @@
 import { afterEach, expect, it } from "vitest";
+
 import { West } from "./west";
+
 const key = "rdr-west-v1";
 afterEach(() => localStorage.removeItem(key));
 it("tracks 35 distinct requirements across five categories", () => {

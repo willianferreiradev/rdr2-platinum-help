@@ -1,59 +1,39 @@
-<main [attr.lang]="pt?'pt-BR':'en'">
+<main [attr.lang]="pt ? 'pt-BR' : 'en'">
   <ng-content />
-  <small>{{pt?'Troféu · História':'Trophy · Story'}}</small>
-  <h1 tabindex="-1">{{pt?'Ursopador':'Grin and Bear It'}}</h1>
-  <p>
-    {{pt?'Sobreviva a 18 ataques de urso no modo História. Em cada ataque,
-    primeiro deixe o urso te derrubar. Solte-se e mate o urso antes de se
-    levantar.':'Survive 18 bear attacks in Story Mode. Each time, let the bear
-    knock you down first. Break free and kill it before you get back up.'}}
-  </p>
+  <small>{{ "common.trophyStory" | translate }}</small>
+  <h1 tabindex="-1">{{ "common.grinAndBearIt" | translate }}</h1>
+  <p>{{ "bears.survive18BearAttacksInStory" | translate }}</p>
   <article>
     <h2 aria-live="polite">
-      {{count}} / {{goal}} {{pt?'ataques':'attacks'}} @if(count===goal){·
-      {{pt?'Meta alcançada!':'Goal reached!' }}}
+      {{ count }} / {{ goal }} {{ "bears.attacks" | translate }}
+      @if (count === goal) {
+        · {{ "common.goalReached" | translate }}
+      }
     </h2>
     <progress
-      [attr.aria-label]="pt?'Ataques concluídos':'Completed attacks'"
+      [attr.aria-label]="'bears.completedAttacks' | translate"
       [value]="count"
       [max]="goal"
     ></progress>
     <div>
-      <button type="button" (click)="change(1)" [disabled]="count===goal">
-        {{pt?'+1 ataque':'+1 attack'}}
+      <button type="button" (click)="change(1)" [disabled]="count === goal">
+        {{ "bears.1Attack" | translate }}
       </button>
-      <button type="button" (click)="change(-1)" [disabled]="count===0">
-        {{pt?'Desfazer':'Undo'}}
+      <button type="button" (click)="change(-1)" [disabled]="count === 0">
+        {{ "bears.undo" | translate }}
       </button>
     </div>
-    @if(error){
-    <p role="alert">
-      {{pt?'Não foi possível acessar o progresso local.':'Could not access local
-      progress.'}}
-    </p>
+    @if (error) {
+      <p role="alert">{{ "common.couldNotAccessLocalProgress" | translate }}</p>
     }
   </article>
-  <h2>{{pt?'Como fazer o ataque contar':'How to make each attack count'}}</h2>
+  <h2>{{ "bears.howToMakeEachAttackCount" | translate }}</h2>
   <ol>
-    <li>
-      {{pt?'Procure na mata entre Wallace Station e Watson’s Cabin pela manhã.
-      Se não encontrar um urso, tente em Barrow Lagoon.':'Search the woods
-      between Wallace Station and Watson’s Cabin in the morning. Try Barrow
-      Lagoon if you have no luck.'}}
-    </li>
-    <li>
-      {{pt?'Desça do cavalo, equipe uma arma potente com munição expressa e
-      deixe o urso te agarrar e te derrubar.':'Dismount, equip a powerful weapon
-      with express ammo and let the bear grab you and knock you down.'}}
-    </li>
-    <li>
-      {{pt?'Siga o comando na tela para se soltar e mate o urso antes de se
-      levantar. Só então registre o ataque.':'Follow the on-screen prompt to
-      break free and kill the bear before getting up. Only then log the
-      attack.'}}
-    </li>
+    <li>{{ "bears.searchTheWoodsBetweenWallaceStation" | translate }}</li>
+    <li>{{ "bears.dismountEquipAPowerfulWeaponWith" | translate }}</li>
+    <li>{{ "bears.followTheOnScreenPromptTo" | translate }}</li>
   </ol>
   <a href="https://www.powerpyx.com/red-dead-redemption-2-trophy-guide-roadmap/"
-    >{{pt?'Referência':'Source'}} · PowerPyx</a
+    >{{ "common.source" | translate }} · PowerPyx</a
   >
 </main>

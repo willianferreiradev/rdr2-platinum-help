@@ -1,10 +1,12 @@
-.mast {
+@use "../tokens";
+.guide-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  flex-wrap: wrap;
 }
-.mast button {
+.guide-header button {
   flex: none;
   background: #171613;
   font: 600 15px system-ui;
@@ -12,39 +14,36 @@
   padding: 8px;
   cursor: pointer;
 }
-@media (max-width: 460px) {
-  .mast {
+@media (max-width: tokens.$mobile) {
+  .guide-header {
     letter-spacing: 0;
     font-size: 13px;
     padding: 10px 3%;
   }
-  .mast b {
+  .guide-header b {
     padding: 4px;
     margin-right: 2px;
   }
-  .mast button {
+  .guide-header button {
     font-size: 13px;
     padding: 6px;
   }
 }
-.flags {
+.guide-header__languages {
   display: flex;
 }
-.flags button {
+.guide-header__languages button {
   float: none;
   margin: 0;
   border-color: #504c40;
 }
-.flags button[aria-pressed="true"] {
+.guide-header__languages button[aria-pressed="true"] {
   border-color: var(--gold);
   color: var(--gold);
   background: #33291c;
 }
 
-.mast {
-  flex-wrap: wrap;
-}
-.brand {
+.guide-header__brand {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
@@ -52,6 +51,6 @@
   font: inherit;
   text-decoration: none;
 }
-.brand:hover {
+.guide-header__brand:hover {
   color: var(--gold);
 }

@@ -1,5 +1,7 @@
 import { afterEach, expect, it } from "vitest";
+
 import { Donations } from "./donations";
+
 const key = "rdr-donations-v1";
 afterEach(() => localStorage.removeItem(key));
 it("tracks cents, restores contributions and undoes the last entry", () => {

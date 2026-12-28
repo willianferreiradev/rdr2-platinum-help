@@ -15,11 +15,24 @@
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
-            "assets": [{ "glob": "**/*", "input": "public" }],
-            "styles": ["src/styles.css"]
+            "assets": [
+              { "glob": "**/*", "input": "public" },
+              {
+                "glob": "oswald-latin-600-normal.woff2",
+                "input": "node_modules/@fontsource/oswald/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "rye-latin-400-normal.woff2",
+                "input": "node_modules/@fontsource/rye/files",
+                "output": "fonts"
+              }
+            ],
+            "styles": ["src/styles.scss"]
           },
           "configurations": {
             "production": {
+              "optimization": { "styles": { "inlineCritical": false } },
               "budgets": [
                 {
                   "type": "initial",
@@ -64,7 +77,8 @@
             "buildTarget": "rdr2-platinum-help:build:development"
           }
         }
-      }
+      },
+      "schematics": { "@schematics/angular:component": { "style": "scss" } }
     }
   },
   "cli": { "analytics": false }

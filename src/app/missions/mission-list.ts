@@ -1,11 +1,15 @@
 import { Component } from "@angular/core";
+
+import { TranslatePipe } from "@ngx-translate/core";
+
 import { MissionCard } from "./mission";
-import { rows, difficultyLabels, filterMissions } from "./missions";
+import { difficultyLabels, filterMissions, rows } from "./missions";
+
 @Component({
   selector: "guide-missions",
-  imports: [MissionCard],
+  imports: [TranslatePipe, MissionCard],
   templateUrl: "./mission-list.html",
-  styleUrl: "./mission-list.css",
+  styleUrl: "./mission-list.scss",
 })
 export class MissionList {
   readonly levels = difficultyLabels;
@@ -17,6 +21,7 @@ export class MissionList {
   sort = "";
   error = "";
   gold = new Set<string>();
+
   constructor() {
     try {
       const ids: unknown = JSON.parse(
@@ -27,9 +32,10 @@ export class MissionList {
           rows.filter((m) => ids.includes(m.id)).map((m) => m.id),
         );
     } catch {
-      this.error = "Não foi possível ler o progresso.";
+      this.error = "missions.readError";
     }
   }
+
   toggle(id: string) {
     this.error = "";
     if (this.gold.has(id)) this.gold.delete(id);
@@ -37,9 +43,10 @@ export class MissionList {
     try {
       localStorage.setItem("rdr-gold-v1", JSON.stringify([...this.gold]));
     } catch {
-      this.error = "Não foi possível salvar neste navegador.";
+      this.error = "missions.writeError";
     }
   }
+
   get visible() {
     return filterMissions(this, this.gold);
   }

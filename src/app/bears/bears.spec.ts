@@ -1,5 +1,7 @@
 import { afterEach, expect, it } from "vitest";
+
 import { Bears } from "./bears";
+
 const key = "rdr-bears-v1";
 afterEach(() => localStorage.removeItem(key));
 it("keeps the counter within the trophy range and saves corrections", () => {

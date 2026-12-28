@@ -1,58 +1,53 @@
-<main [attr.lang]="pt?'pt-BR':'en'">
+<main [attr.lang]="pt ? 'pt-BR' : 'en'">
   <ng-content />
-  <small>{{pt?'Troféu · História':'Trophy · Story'}}</small>
-  <h1 tabindex="-1">{{pt?'O Melhor do Oeste':'Best in the West'}}</h1>
-  <p>
-    {{pt?'Confira os 100% no menu Progresso → Conclusão total. Esta lista conta
-    requisitos marcados. Cada um tem um peso diferente no jogo.':'Check your
-    percentage under Progress → Total Completion. This checklist counts
-    completed requirements. Their weight varies in the game.'}}
-  </p>
+  <small>{{ "common.trophyStory" | translate }}</small>
+  <h1 tabindex="-1">{{ "common.bestInTheWest" | translate }}</h1>
+  <p>{{ "west.checkYourPercentageUnderProgressTotal" | translate }}</p>
   <h2 aria-live="polite">
-    {{done.size}} / {{total}} {{pt?'requisitos concluídos':'requirements met'}}
+    {{ done.size }} / {{ total }} {{ "west.requirementsMet" | translate }}
   </h2>
   <progress
-    [attr.aria-label]="pt?'Requisitos concluídos':'Requirements met'"
+    [attr.aria-label]="'west.requirementsMetLabel' | translate"
     [value]="done.size"
     [max]="total"
   ></progress>
-  @if(error){
-  <p role="alert">
-    {{pt?'Não foi possível acessar o progresso local.':'Could not access local
-    progress.'}}
-  </p>
+  @if (error) {
+    <p role="alert">{{ "common.couldNotAccessLocalProgress" | translate }}</p>
   }
-  <button [attr.aria-pressed]="pending" (click)="pending=!pending">
-    {{pending?'✓ ':''}}{{pt?'Só pendentes':'Pending only'}}
+  <button [attr.aria-pressed]="pending" (click)="pending = !pending">
+    {{ pending ? "✓ " : "" }}{{ "common.pendingOnly" | translate }}
   </button>
-  @for(section of sections; track section.en){ @let completed=count(section);
-  @if(!pending||completed < section.items.length){
-  <h2>
-    {{section[lang]}} <span>· {{completed}} / {{section.items.length}}</span>
-  </h2>
-  <article>
-    @for(item of section.items;track item.id){
-    @if(!pending||!done.has(item.id)){
-    <label
-      ><input
-        type="checkbox"
-        [checked]="done.has(item.id)"
-        (change)="toggle(item.id)"
-      />{{item[lang]}}</label
-    >
-    @if(links.get(item.id); as link){
-    <a [href]="'#/compendium/'+link.id"
-      >{{pt?'Abrir':'Open'}} {{link[lang]}} ›</a
-    >
-    } }}
-  </article>
-  }} @if(done.size===total){
-  <p>
-    {{pt?'Lista completa! Confira os 100% no jogo.':'Checklist complete! Confirm
-    100% in the game.'}}
-  </p>
+  @for (section of sections; track section.en) {
+    @let completed = count(section);
+    @if (!pending || completed < section.items.length) {
+      <h2>
+        {{ section[lang] }}
+        <span>· {{ completed }} / {{ section.items.length }}</span>
+      </h2>
+      <article>
+        @for (item of section.items; track item.id) {
+          @if (!pending || !done.has(item.id)) {
+            <label
+              ><input
+                type="checkbox"
+                [checked]="done.has(item.id)"
+                (change)="toggle(item.id)"
+              />{{ item[lang] }}</label
+            >
+            @if (links.get(item.id); as link) {
+              <a [href]="'#/compendium/' + link.id"
+                >{{ "west.open" | translate }} {{ link[lang] }} ›</a
+              >
+            }
+          }
+        }
+      </article>
+    }
+  }
+  @if (done.size === total) {
+    <p>{{ "west.checklistCompleteConfirm100InThe" | translate }}</p>
   }
   <a href="https://www.powerpyx.com/red-dead-redemption-2-100-guide-checklist/"
-    >{{pt?'Referência':'Source'}} · PowerPyx</a
+    >{{ "common.source" | translate }} · PowerPyx</a
   >
 </main>

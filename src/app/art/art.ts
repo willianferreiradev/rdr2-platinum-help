@@ -1,5 +1,7 @@
 import { Component, Input } from "@angular/core";
 
+import { TranslatePipe } from "@ngx-translate/core";
+
 const key = "rdr-art-v1";
 type Step = [id: string, pt: string, en: string];
 
@@ -92,15 +94,18 @@ const locations: Step[] = [
 ];
 
 @Component({
+  imports: [TranslatePipe],
   selector: "guide-art",
   templateUrl: "./art.html",
-  styleUrl: "./art.css",
+  styleUrl: "./art.scss",
 })
 export class Art {
   @Input({ required: true }) lang!: "pt" | "en";
+
   get pt() {
     return this.lang === "pt";
   }
+
   readonly groups = [
     ...requests,
     { pt: "Estátua do esquilo", en: "Squirrel statue", items: statue },
@@ -112,6 +117,7 @@ export class Art {
   readonly done = new Set<string>();
   pending = false;
   error = false;
+
   constructor() {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -121,6 +127,7 @@ export class Art {
       this.error = true;
     }
   }
+
   toggle(id: string) {
     if (!this.ids.has(id)) return;
     if (this.done.has(id)) this.done.delete(id);
@@ -132,6 +139,7 @@ export class Art {
       this.error = true;
     }
   }
+
   visible(items: Step[]) {
     return this.pending ? items.filter(([id]) => !this.done.has(id)) : items;
   }

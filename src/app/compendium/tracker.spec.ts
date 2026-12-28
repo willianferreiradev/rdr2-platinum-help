@@ -1,6 +1,8 @@
-import { it, expect } from "vitest";
-import { Tracker } from "./tracker";
+import { expect, it } from "vitest";
+
 import { trackerFor } from "./categories";
+import { Tracker } from "./tracker";
+
 it("keeps Herbalist 9 independent of earlier plant discoveries", () => {
   localStorage.clear();
   const t = new Tracker();

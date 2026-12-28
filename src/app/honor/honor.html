@@ -1,72 +1,63 @@
-<main [attr.lang]="pt?'pt-BR':'en'">
+<main [attr.lang]="pt ? 'pt-BR' : 'en'">
   <ng-content />
-  <small>{{pt?'Troféu perdível · História':'Missable trophy · Story'}}</small>
-  <h1 tabindex="-1">{{pt?'Dando uma Mãozinha':'A Helping Hand'}}</h1>
-  <p>
-    {{pt?'Faça um salvamento manual antes de avançar de capítulo. Marque cada
-    grupo só depois de concluir todas as partes, inclusive as que não aparecem
-    no registro.':'Save manually before changing chapters. Check each group
-    after finishing every part, including those missing from the log.'}}
-  </p>
+  <small>{{ "common.missableTrophyStory" | translate }}</small>
+  <h1 tabindex="-1">{{ "common.aHelpingHand" | translate }}</h1>
+  <p>{{ "honor.saveManuallyBeforeChangingChaptersCheck" | translate }}</p>
   <h2 aria-live="polite">
-    {{done.size}} / {{items.length}} {{pt?'grupos concluídos':'groups
-    complete'}}
+    {{ done.size }} / {{ items.length }}
+    {{ "honor.groupsComplete" | translate }}
   </h2>
   <progress
-    [attr.aria-label]="pt?'Progresso':'Progress'"
+    [attr.aria-label]="'common.progress' | translate"
     [value]="done.size"
     [max]="items.length"
   ></progress>
-  @if(error){
-  <p role="alert">
-    {{pt?'Falha ao acessar o progresso local.':'Could not access local
-    progress.'}}
-  </p>
+  @if (error) {
+    <p role="alert">{{ "common.couldNotAccessLocalProgress" | translate }}</p>
   }
   <div class="filters">
     <input
       #search
       type="search"
-      [attr.aria-label]="pt?'Buscar missões':'Search missions'"
-      [placeholder]="pt?'Missão ou personagem · PT / EN':'Mission or character · PT / EN'"
-      (input)="query=search.value"
+      [attr.aria-label]="'honor.searchMissions' | translate"
+      [placeholder]="'honor.missionOrCharacterPtEn' | translate"
+      (input)="query = search.value"
     />
     <select
       #filter
-      [attr.aria-label]="pt?'Capítulo':'Chapter'"
-      (change)="chapter=+filter.value"
+      [attr.aria-label]="'common.chapter' | translate"
+      (change)="chapter = +filter.value"
     >
-      <option value="0">{{pt?'Todos os capítulos':'All chapters'}}</option>
-      @for(c of chapters;track c){
-      <option [value]="c">{{pt?'Capítulo':'Chapter'}} {{c}}</option>
+      <option value="0">{{ "common.allChapters" | translate }}</option>
+      @for (c of chapters; track c) {
+        <option [value]="c">{{ "common.chapter" | translate }} {{ c }}</option>
       }
     </select>
-    <button [attr.aria-pressed]="pending" (click)="pending=!pending">
-      {{pending?'✓ ':''}}{{pt?'Só pendentes':'Pending only'}}
+    <button [attr.aria-pressed]="pending" (click)="pending = !pending">
+      {{ pending ? "✓ " : "" }}{{ "common.pendingOnly" | translate }}
     </button>
   </div>
-  @let list=visible; @for(m of list;track m.id;let i=$index){
-  @if(i===0||list[i-1].chapter!==m.chapter){
-  <h2>{{pt?'Capítulo':'Chapter'}} {{m.chapter}}</h2>
-  }
-  <label
-    ><input
-      type="checkbox"
-      [checked]="done.has(m.id)"
-      (change)="toggle(m.id)"
-    />
-    <div>
-      <span>{{pt?m.pt:m.en}} {{m.parts}}</span>
-      <small [attr.lang]="pt?'en':'pt-BR'">{{pt?m.en:m.pt}}</small>
-      <p>{{m.tips[pt?0:1]}}</p>
-    </div></label
-  >
-  }@empty{
-  <p>
-    {{pt?'Nenhum grupo com esses filtros.':'No groups match these filters.'}}
-  </p>
+  @let list = visible;
+  @for (m of list; track m.id; let i = $index) {
+    @if (i === 0 || list[i - 1].chapter !== m.chapter) {
+      <h2>{{ "common.chapter" | translate }} {{ m.chapter }}</h2>
+    }
+    <label
+      ><input
+        type="checkbox"
+        [checked]="done.has(m.id)"
+        (change)="toggle(m.id)"
+      />
+      <div>
+        <span>{{ pt ? m.pt : m.en }} {{ m.parts }}</span>
+        <small [attr.lang]="pt ? 'en' : 'pt-BR'">{{ pt ? m.en : m.pt }}</small>
+        <p>{{ m.tips[pt ? 0 : 1] }}</p>
+      </div></label
+    >
+  } @empty {
+    <p>{{ "honor.noGroupsMatchTheseFilters" | translate }}</p>
   }
   <a href="https://www.powerpyx.com/red-dead-redemption-2-trophy-guide-roadmap/"
-    >{{pt?'Referência':'Source'}} · PowerPyx</a
+    >{{ "common.source" | translate }} · PowerPyx</a
   >
 </main>

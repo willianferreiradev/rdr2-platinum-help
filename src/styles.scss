@@ -1,13 +1,12 @@
-@import "@fontsource/oswald/latin-600.css";
-@import "@fontsource/rye/latin-400.css";
+@use "tokens";
 :root {
   color-scheme: dark;
-  --ink: #100f0e;
-  --paper: #f1e9d7;
-  --red: #cf3026;
-  --gold: #e7bc67;
-  --line: #928877;
-  --panel: #242321;
+  --ink: #{tokens.$ink};
+  --paper: #{tokens.$paper};
+  --red: #{tokens.$red};
+  --gold: #{tokens.$gold};
+  --line: #{tokens.$line};
+  --panel: #{tokens.$panel};
   --display: 600 22px Oswald, sans-serif;
 }
 * {

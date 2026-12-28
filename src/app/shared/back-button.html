@@ -1,7 +1,4 @@
-<nav
-  class="back-bar"
-  [attr.aria-label]="lang === 'en' ? 'Navigation' : 'Navegação'"
->
+<nav class="back-bar" [attr.aria-label]="'back_button.navigation' | translate">
   <button type="button" (click)="goBack()">
     <svg
       aria-hidden="true"
@@ -16,6 +13,6 @@
     >
       <path d="M20 12H4m7-7-7 7 7 7" />
     </svg>
-    {{ lang === "en" ? "Back" : "Voltar" }}
+    {{ "back_button.back" | translate }}
   </button>
 </nav>

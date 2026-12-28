@@ -1,12 +1,16 @@
 import { Component, Input } from "@angular/core";
+
+import { TranslatePipe } from "@ngx-translate/core";
+
 @Component({
+  imports: [TranslatePipe],
   selector: "guide-back-button",
   templateUrl: "./back-button.html",
-  styleUrl: "./back-button.css",
+  styleUrl: "./back-button.scss",
 })
 export class BackButton {
   @Input({ required: true }) page!: string;
-  @Input({ required: true }) lang!: "pt" | "en";
+
   goBack() {
     if (history.state?.guidePrevious) {
       history.back();

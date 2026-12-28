@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
+
 import { Camps } from "./camps";
+
 it("counts distinct camps, restores progress and allows corrections", () => {
   localStorage.setItem("rdr-camps-v1", "[2,2,5]");
   const guide = new Camps();

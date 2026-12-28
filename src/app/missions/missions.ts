@@ -1,10 +1,11 @@
+import data from "@data/missions";
 import goldGuide from "./gold.json";
+
 // Ranks and titles follow RDR2_Gold_Rush_70_missoes_PT_BR.pdf.
 // Other ratings: https://www.playstationtrophies.org/forum/topic/305934-gold-medal-video-guides-w-commentary/
 // Medium = Moderada, Hard = Difícil, Avoid = Muito difícil.
 const guide: Record<string, { rank?: number; pt?: string; level: string }> =
   goldGuide;
-import data from "../../../missions.json";
 export const norm = (s: string) =>
   s
     .toLowerCase()

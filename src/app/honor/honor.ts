@@ -1,5 +1,7 @@
 import { Component, Input } from "@angular/core";
 
+import { TranslatePipe } from "@ngx-translate/core";
+
 const debt = [
   "Empréstimos e Outros Pecados",
   "Money Lending and Other Sins",
@@ -142,53 +144,18 @@ function normalize(value: string) {
     .trim();
 }
 @Component({
+  imports: [TranslatePipe],
   selector: "guide-honor",
   templateUrl: "./honor.html",
-  styles: `
-    main {
-      max-width: 840px;
-    }
-    label {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      cursor: pointer;
-      padding: 18px;
-      background: var(--panel);
-      border-left: 3px solid var(--line);
-      margin: 10px 0;
-    }
-    label:has(:checked) {
-      border-color: var(--gold);
-    }
-    input[type="checkbox"] {
-      min-width: 22px;
-      width: 22px;
-      height: 22px;
-      flex: none;
-      accent-color: var(--gold);
-      margin: 4px 0;
-    }
-    span {
-      font: var(--display);
-      text-transform: none;
-    }
-    small {
-      color: var(--gold);
-    }
-    p {
-      margin: 6px 0;
-    }
-    h2 {
-      margin: 28px 0 8px;
-    }
-  `,
+  styleUrl: "./honor.scss",
 })
 export class Honor {
   @Input({ required: true }) lang!: "pt" | "en";
+
   get pt() {
     return this.lang === "pt";
   }
+
   items = rows.map(([chapter, id, pt, en, parts, tips]) => ({
     chapter,
     id,
@@ -204,6 +171,7 @@ export class Honor {
   pending = false;
   error = false;
   done = new Set<string>();
+
   constructor() {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -214,6 +182,7 @@ export class Honor {
       this.error = true;
     }
   }
+
   toggle(id: string) {
     if (this.done.has(id)) this.done.delete(id);
     else this.done.add(id);
@@ -224,6 +193,7 @@ export class Honor {
       this.error = true;
     }
   }
+
   get visible() {
     const words = normalize(this.query).split(" ");
     return this.items.filter(

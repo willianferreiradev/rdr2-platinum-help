@@ -3,6 +3,14 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "@app/*": ["./src/app/*"],
+      "@componentes/*": ["./src/app/shared/*"],
+      "@services/*": ["./src/app/core/services/*"],
+      "@core/*": ["./src/app/core/*"],
+      "@i18n/*": ["./src/app/i18n/*"],
+      "@data/missions": ["./missions.json"]
+    },
     "resolveJsonModule": true,
     "strict": true,
     "noImplicitOverride": true,

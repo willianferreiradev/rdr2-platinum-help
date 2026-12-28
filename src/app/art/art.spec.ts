@@ -1,5 +1,7 @@
-import { afterEach, it, expect } from "vitest";
+import { afterEach, expect, it } from "vitest";
+
 import { Art } from "./art";
+
 const key = "rdr-art-v1";
 afterEach(() => localStorage.removeItem(key));
 it("tracks 19 animals, 5 mailings, 3 setup steps and 6 hiding places", () => {
