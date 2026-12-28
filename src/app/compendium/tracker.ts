@@ -2,6 +2,8 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
+import { catalog } from "./catalog";
 import { trackers } from "./categories";
 import { plants } from "./plants";
 
@@ -12,34 +14,78 @@ import { plants } from "./plants";
   styleUrl: "./tracker.scss",
 })
 export class Tracker {
-  @Input({ required: true }) lang!: "pt" | "en";
+  @Input({ required: true }) lang!: Language;
 
   @Input({ required: true }) set category(value: (typeof trackers)[number]) {
     this.item = value;
-    this.count = 0;
+    this.query = "";
+    this.pending = false;
+    this.unknownCount = 0;
     this.done.clear();
     this.error = false;
     try {
       const saved = JSON.parse(localStorage.getItem(this.key) ?? "null");
-      if (this.isPlant && Array.isArray(saved)) {
-        for (const [, id] of plants) if (saved.includes(id)) this.done.add(id);
-        this.count = this.done.size;
-      } else if (
+      const names = this.isPlant ? saved : saved?.entries;
+      if (Array.isArray(names))
+        for (const row of this.entries)
+          if (names.includes(row.en)) this.done.add(row.en);
+      const legacy = typeof saved === "number" ? saved : saved?.unknownCount;
+      if (
         !this.isPlant &&
-        Number.isInteger(saved) &&
-        saved >= 0 &&
-        saved <= value.goal
+        !this.cards &&
+        Number.isInteger(legacy) &&
+        legacy > 0 &&
+        legacy <= value.goal
       )
-        this.count = saved;
+        this.unknownCount = legacy;
     } catch {
       this.error = true;
     }
   }
 
+  query = "";
+  pending = false;
+  unknownCount = 0;
+
+  get entries() {
+    return catalog[this.item.id];
+  }
+
+  get cards() {
+    return this.item.id === "cards";
+  }
+
+  get count() {
+    return this.done.size + this.unknownCount;
+  }
+
+  get progress() {
+    if (!this.cards) return Math.min(this.count, this.item.goal);
+    const totals = new Map<number, number>();
+    for (const row of this.entries)
+      if (row.series !== undefined && this.done.has(row.en))
+        totals.set(row.series, (totals.get(row.series) ?? 0) + 1);
+    return Math.max(0, ...totals.values());
+  }
+
+  get visible() {
+    const normalize = (value: string) =>
+      value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    const term = normalize(this.query.trim());
+    return this.entries.filter(
+      (row) =>
+        (!this.pending || !this.done.has(row.en)) &&
+        (!term ||
+          [row.pt, row.en, row.es].some((name) =>
+            normalize(name).includes(term),
+          )),
+    );
+  }
+
   item!: (typeof trackers)[number];
   readonly plants = plants;
   done = new Set<string>();
-  count = 0;
+
   error = false;
 
   get pt() {
@@ -60,13 +106,18 @@ export class Tracker {
 
   toggle(id: string) {
     if (this.done.has(id)) this.done.delete(id);
-    else this.done.add(id);
-    this.count = this.done.size;
+    else {
+      this.done.add(id);
+      if (this.unknownCount) this.unknownCount--;
+    }
     this.save();
   }
 
   change(delta: number) {
-    this.count = Math.max(0, Math.min(this.item.goal, this.count + delta));
+    this.unknownCount = Math.max(
+      0,
+      Math.min(this.item.goal - this.done.size, this.unknownCount + delta),
+    );
     this.save();
   }
 
@@ -74,7 +125,11 @@ export class Tracker {
     try {
       localStorage.setItem(
         this.key,
-        JSON.stringify(this.isPlant ? [...this.done] : this.count),
+        JSON.stringify(
+          this.isPlant
+            ? [...this.done]
+            : { entries: [...this.done], unknownCount: this.unknownCount },
+        ),
       );
       this.error = false;
     } catch {

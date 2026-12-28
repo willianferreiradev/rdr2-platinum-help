@@ -1,7 +1,7 @@
 @if (preferenceError) {
   <p role="alert">{{ "home.languageNotSaved" | translate }}</p>
 }
-<main class="home" [attr.lang]="lang === 'pt' ? 'pt-BR' : 'en'">
+<main class="home" [attr.lang]="lang === 'pt' ? 'pt-BR' : lang">
   <small>Red Dead Redemption 2</small>
   <h1 tabindex="-1">{{ "home.platinumGuide" | translate }}</h1>
   <p>{{ "home.thisGuideFocusesOnTrophiesThat" | translate }}</p>
@@ -26,35 +26,39 @@
     </div></a
   >
   <a href="#/honor"
-    ><h2>{{ "common.aHelpingHand" | translate }}</h2>
+    ><h2 class="home__trophy">{{ "common.aHelpingHand" | translate }}</h2>
     {{ "home.trackOptionalHonorMissionsBeforeMoving" | translate }}</a
   >
   <a href="#/camps"
-    ><h2>{{ "common.friendsWithBenefits" | translate }}</h2>
+    ><h2 class="home__trophy">
+      {{ "common.friendsWithBenefits" | translate }}
+    </h2>
     {{ "home.trackOneCompanionActivityAtEach" | translate }}</a
   >
   <a href="#/homesteads"
-    ><h2>{{ "common.breakingAndEntering" | translate }}</h2>
+    ><h2 class="home__trophy">
+      {{ "common.breakingAndEntering" | translate }}
+    </h2>
     {{ "home.recoverHiddenStashesAt4Of" | translate }}</a
   >
   <a href="#/graves"
-    ><h2>{{ "common.payingRespects" | translate }}</h2>
+    ><h2 class="home__trophy">{{ "common.payingRespects" | translate }}</h2>
     {{ "home.visitAll9GravesAfterThe" | translate }}</a
   >
   <a href="#/art"
-    ><h2>{{ "common.itSArt" | translate }}</h2>
+    ><h2 class="home__trophy">{{ "common.itSArt" | translate }}</h2>
     {{ "home.trackHuntingRequestsAndFindThe" | translate }}</a
   >
   <a href="#/west"
-    ><h2>{{ "common.bestInTheWest" | translate }}</h2>
+    ><h2 class="home__trophy">{{ "common.bestInTheWest" | translate }}</h2>
     {{ "home.trackTheRequirementsFor100Completion" | translate }}</a
   >
   <a href="#/donations"
-    ><h2>{{ "common.giveToThePoor" | translate }}</h2>
+    ><h2 class="home__trophy">{{ "common.giveToThePoor" | translate }}</h2>
     {{ "home.track250InDonationsToThe" | translate }}</a
   >
   <a href="#/bears"
-    ><h2>{{ "common.grinAndBearIt" | translate }}</h2>
+    ><h2 class="home__trophy">{{ "common.grinAndBearIt" | translate }}</h2>
     {{ "home.track18QualifyingBearEncounters" | translate }}</a
   >
   <guide-support [lang]="lang" />

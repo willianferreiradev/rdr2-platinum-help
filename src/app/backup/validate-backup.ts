@@ -17,7 +17,7 @@ export function validateBackup(input: unknown) {
     !Array.isArray(marks) ||
     !gold.every((x) => ids.has(x)) ||
     !marks.every((x) => actions.has(x)) ||
-    (lang !== "pt" && lang !== "en") ||
+    (lang !== "pt" && lang !== "en" && lang !== "es") ||
     typeof expanded !== "boolean"
   )
     throw Error();

@@ -3,6 +3,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
 import { PlacePhotos } from "./place-photos";
 import { graves, homesteads } from "./places";
 
@@ -13,7 +14,7 @@ import { graves, homesteads } from "./places";
   styleUrl: "./locations.scss",
 })
 export class Locations {
-  @Input({ required: true }) lang!: "pt" | "en";
+  @Input({ required: true }) lang!: Language;
   @Input({ required: true }) mode!: "graves" | "homesteads";
 
   get pt() {

@@ -30,3 +30,39 @@ it("bounds and restores separate counters", () => {
   t.category = trackerFor("#/compendium/gear")!;
   expect(t.count).toBe(10);
 });
+it.each([
+  ["gear", 79],
+  ["horses", 19],
+  ["fish", 30],
+  ["gangs", 6],
+  ["weapons", 63],
+  ["cards", 144],
+] as const)("has unique entries for %s", (id, size) => {
+  const t = new Tracker();
+  t.category = trackerFor("#/compendium/" + id)!;
+  expect(new Set(t.entries.map((row) => row.en)).size).toBe(size);
+});
+it("identifies anonymous records without double counting across languages", () => {
+  localStorage.clear();
+  localStorage.setItem("rdr-compendium-gear-v1", "2");
+  const t = new Tracker();
+  t.category = trackerFor("#/compendium/gear")!;
+  t.query = "prismaticos";
+  expect(t.visible[0].en).toBe("Binoculars");
+  t.toggle("Binoculars");
+  t.pending = true;
+  expect(t.visible).toHaveLength(0);
+  t.category = trackerFor("#/compendium/gear")!;
+  expect(t.count).toBe(2);
+  expect(t.done.has("Binoculars")).toBe(true);
+  expect(t.unknownCount).toBe(1);
+});
+it("requires a matching card set", () => {
+  localStorage.clear();
+  const t = new Tracker();
+  t.category = trackerFor("#/compendium/cards")!;
+  for (const row of t.entries.slice(1, 13)) t.toggle(row.en);
+  expect(t.progress).toBe(11);
+  t.toggle(t.entries[0].en);
+  expect(t.progress).toBe(12);
+});

@@ -2,6 +2,8 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
+
 const key = "rdr-bears-v1";
 
 @Component({
@@ -11,7 +13,7 @@ const key = "rdr-bears-v1";
   styleUrl: "./bears.scss",
 })
 export class Bears {
-  @Input({ required: true }) lang!: "pt" | "en";
+  @Input({ required: true }) lang!: Language;
   readonly goal = 18;
   count = 0;
   error = false;

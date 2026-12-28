@@ -2,6 +2,8 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
+
 const key = "rdr-camps-v1";
 @Component({
   imports: [TranslatePipe],
@@ -10,7 +12,7 @@ const key = "rdr-camps-v1";
   styleUrl: "./camps.scss",
 })
 export class Camps {
-  @Input({ required: true }) lang!: "pt" | "en";
+  @Input({ required: true }) lang!: Language;
 
   get pt() {
     return this.lang === "pt";

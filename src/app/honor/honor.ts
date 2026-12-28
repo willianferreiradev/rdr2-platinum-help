@@ -2,6 +2,8 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
+
 const debt = [
   "Empréstimos e Outros Pecados",
   "Money Lending and Other Sins",
@@ -150,7 +152,7 @@ function normalize(value: string) {
   styleUrl: "./honor.scss",
 })
 export class Honor {
-  @Input({ required: true }) lang!: "pt" | "en";
+  @Input({ required: true }) lang!: Language;
 
   get pt() {
     return this.lang === "pt";

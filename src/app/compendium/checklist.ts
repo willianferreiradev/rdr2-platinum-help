@@ -2,13 +2,14 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
 import type animals from "./animals.json";
 
 @Component({
   imports: [TranslatePipe],
   host: {
     role: "group",
-    "[attr.aria-label]": "english ? animal.en : animal.pt",
+    "[attr.aria-label]": "animal[lang]",
   },
   selector: "animal-checks",
   template: ` @for (action of animal.actions; track action) {
@@ -25,6 +26,6 @@ import type animals from "./animals.json";
 export class Checklist {
   @Input({ required: true }) animal!: (typeof animals)[number];
   @Input({ required: true }) marks!: Set<string>;
-  @Input() english = false;
+  @Input() lang: Language = "pt";
   @Output() changed = new EventEmitter<string>();
 }

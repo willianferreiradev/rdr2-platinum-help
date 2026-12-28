@@ -4,9 +4,10 @@ import { inject, Injectable } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
 import en from "@i18n/en.json";
+import es from "@i18n/es.json";
 import pt from "@i18n/pt.json";
 
-export type Language = "pt" | "en";
+export type Language = "pt" | "en" | "es";
 
 @Injectable({ providedIn: "root" })
 export class LanguageService {
@@ -19,8 +20,10 @@ export class LanguageService {
   constructor() {
     this.translate.setTranslation("pt", pt);
     this.translate.setTranslation("en", en);
+    this.translate.setTranslation("es", es);
     try {
-      if (localStorage.getItem(this.key) === "en") this.current = "en";
+      const saved = localStorage.getItem(this.key);
+      if (saved === "en" || saved === "es") this.current = saved;
     } catch {
       this.error = true;
     }
@@ -30,7 +33,7 @@ export class LanguageService {
   private activate(language: Language) {
     this.current = language;
     this.translate.use(language);
-    this.document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+    this.document.documentElement.lang = language === "pt" ? "pt-BR" : language;
   }
 
   change(language: Language) {

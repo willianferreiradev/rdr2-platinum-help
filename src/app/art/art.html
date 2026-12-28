@@ -1,4 +1,4 @@
-<main [attr.lang]="pt ? 'pt-BR' : 'en'">
+<main [attr.lang]="pt ? 'pt-BR' : lang">
   <ng-content />
   <small>{{ "common.trophyStory" | translate }}</small>
   <h1 tabindex="-1">{{ "common.itSArt" | translate }}</h1>
@@ -22,7 +22,7 @@
     @let items = visible(group.items);
     @if (items.length) {
       <article>
-        <h2>{{ group[lang] }}</h2>
+        <h2>{{ group[lang === "es" ? "en" : lang] }}</h2>
         @if (last) {
           <p>{{ "art.waitAbout24InGameHours" | translate }}</p>
         }

@@ -1,4 +1,4 @@
-<main [attr.lang]="pt ? 'pt-BR' : 'en'">
+<main [attr.lang]="pt ? 'pt-BR' : lang">
   <ng-content />
   <small>{{ "common.trophyStory" | translate }}</small>
   <h1 tabindex="-1">{{ "common.bestInTheWest" | translate }}</h1>
@@ -21,7 +21,7 @@
     @let completed = count(section);
     @if (!pending || completed < section.items.length) {
       <h2>
-        {{ section[lang] }}
+        {{ section[lang === "es" ? "en" : lang] }}
         <span>· {{ completed }} / {{ section.items.length }}</span>
       </h2>
       <article>
@@ -32,7 +32,7 @@
                 type="checkbox"
                 [checked]="done.has(item.id)"
                 (change)="toggle(item.id)"
-              />{{ item[lang] }}</label
+              />{{ item[lang === "es" ? "en" : lang] }}</label
             >
             @if (links.get(item.id); as link) {
               <a [href]="'#/compendium/' + link.id"

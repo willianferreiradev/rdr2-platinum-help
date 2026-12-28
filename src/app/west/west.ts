@@ -3,6 +3,7 @@ import { Component, Input } from "@angular/core";
 import { TranslatePipe } from "@ngx-translate/core";
 
 import { categories } from "@app/compendium/categories";
+import type { Language } from "@services/language.service";
 import { sections } from "./requirements";
 
 const key = "rdr-west-v1";
@@ -20,14 +21,20 @@ export class West {
     ...categories.map((item) => [item.id, item] as const),
     [
       "animals",
-      { pt: "Animais", en: "Animals", id: "animals", goal: 50 },
+      { pt: "Animais", es: "Animales", en: "Animals", id: "animals", goal: 50 },
     ] as const,
     [
       "challenges",
-      { pt: "Herbalista 9", en: "Herbalist 9", id: "herbalist", goal: 43 },
+      {
+        pt: "Herbalista 9",
+        es: "Herbolario 9",
+        en: "Herbalist 9",
+        id: "herbalist",
+        goal: 43,
+      },
     ] as const,
   ]);
-  @Input({ required: true }) lang!: "pt" | "en";
+  @Input({ required: true }) lang!: Language;
 
   get pt() {
     return this.lang === "pt";

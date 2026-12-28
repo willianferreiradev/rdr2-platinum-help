@@ -34,10 +34,6 @@
     "contributeToTheProject": "Contribute to the project",
     "foundAMistakeOrHaveA": "Found a mistake or have a tip? Include the mission or animal name and explain what you would change.",
     "suggestAnImprovementOnGithub": "Suggest an improvement on GitHub",
-    "headingOut": "Heading out?",
-    "ifThisGuideHelpedYouEarn": "If this guide helped you earn your platinum, consider a R$1 Pix donation to keep it going.",
-    "showPix": "☕ Show Pix",
-    "notNow": "Not now",
     "pixQrCodeForAContribution": "Pix QR code for a contribution of any amount",
     "buyMeACoffee": "Buy me a coffee",
     "scanTheQrCodeOrCopy": "Scan the QR code or copy the Pix key. Choose an amount and check the recipient in your banking app.",
@@ -104,10 +100,15 @@
     "viewCompendiumPlants": "View compendium plants",
     "collect20DistinctSpeciesForThe": "Collect 20 distinct species for the compendium goal. Herbalist 9 has a separate checklist.",
     "openHerbalist9": "Open Herbalist 9",
-    "checkYourInGameCompendiumAnd": "Check your in-game compendium and count each distinct entry once.",
+    "checkYourInGameCompendiumAnd": "Check off entries already in your in-game compendium.",
     "goalMet": "Goal met",
     "goal": "Goal ",
-    "checkLocalStorage": "Check local storage."
+    "checkLocalStorage": "Check local storage.",
+    "find": "Search this category",
+    "remaining": "Pending only",
+    "empty": "No matching entries.",
+    "legacy": "Unnamed previous entries. Each check identifies one until none remain.",
+    "series": "Collect 12 cards in one set. The bar shows your most complete set."
   },
   "compendium": {
     "animals": "Animals",

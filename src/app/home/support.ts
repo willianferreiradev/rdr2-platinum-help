@@ -3,6 +3,7 @@ import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import { TranslatePipe } from "@ngx-translate/core";
 
 import { Backup } from "@app/backup/backup";
+import type { Language } from "@services/language.service";
 
 @Component({
   selector: "guide-support",
@@ -11,8 +12,7 @@ import { Backup } from "@app/backup/backup";
   styleUrl: "./support.scss",
 })
 export class Support {
-  @Input({ required: true }) lang!: "pt" | "en";
-  @ViewChild("coffee") private coffee?: ElementRef<HTMLDialogElement>;
+  @Input({ required: true }) lang!: Language;
   @ViewChild("supportTitle") private title?: ElementRef<HTMLElement>;
   readonly pixKey = "13226655-b0c3-4c48-a0ed-b458b031710d";
   copyStatus: "idle" | "done" | "manual" = "idle";
@@ -28,25 +28,14 @@ export class Support {
     }
   }
 
-  private invited = false;
-
-  invite() {
-    const dialog = this.coffee?.nativeElement;
-    if (this.invited || !dialog?.showModal) return;
-    try {
-      if (sessionStorage.getItem("coffee-invited")) return;
-      sessionStorage.setItem("coffee-invited", "1");
-    } catch {
-      /* Private browsing may disable storage. */
-    }
-    this.invited = true;
-    dialog.showModal();
-  }
-
-  showPix(dialog: HTMLDialogElement) {
-    dialog.close();
+  showPix() {
     const title = this.title?.nativeElement;
     title?.focus({ preventScroll: true });
-    title?.closest("section")?.scrollIntoView({ block: "center" });
+    title?.closest("section")?.scrollIntoView({
+      block: "center",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   }
 }

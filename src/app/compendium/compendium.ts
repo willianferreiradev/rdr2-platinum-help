@@ -2,6 +2,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
 import names from "./animals.json";
 import { categories } from "./categories";
 import { Checklist } from "./checklist";
@@ -69,7 +70,7 @@ export class Compendium {
   }
 
   index = 0;
-  @Input() lang: "pt" | "en" = "pt";
+  @Input() lang: Language = "pt";
 
   constructor() {
     try {
@@ -83,7 +84,7 @@ export class Compendium {
   }
 
   get english() {
-    return this.lang === "en";
+    return this.lang !== "pt";
   }
 
   page = 0;

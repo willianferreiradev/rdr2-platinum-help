@@ -2,6 +2,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
 import { validateBackup } from "./validate-backup";
 
 @Component({
@@ -11,7 +12,7 @@ import { validateBackup } from "./validate-backup";
   styleUrl: "./backup.scss",
 })
 export class Backup {
-  @Input() en = false;
+  @Input() lang: Language = "pt";
   pending: ReturnType<typeof validateBackup> | null = null;
   error = false;
 
@@ -20,7 +21,7 @@ export class Backup {
       format: "rdr2-platinum-help/v1",
       gold: JSON.parse(localStorage.getItem("rdr-gold-v1") ?? "[]"),
       marks: JSON.parse(localStorage.getItem("rdr-fauna-v1") ?? "[]"),
-      lang: this.en ? "en" : "pt",
+      lang: this.lang,
       expanded: localStorage.getItem("rdr-expanded") === "true",
     });
   }

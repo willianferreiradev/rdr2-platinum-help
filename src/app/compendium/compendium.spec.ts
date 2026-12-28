@@ -101,3 +101,10 @@ describe("Compendium", () => {
     expect(c.current.id).toBe(1);
   });
 });
+
+it("provides Spanish field notes for every animal", () => {
+  for (const { note } of animals) {
+    expect(note.es.trim()).toBeTruthy();
+    expect(note.es).not.toBe(note.en);
+  }
+});

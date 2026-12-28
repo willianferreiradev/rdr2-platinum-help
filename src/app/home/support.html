@@ -1,5 +1,5 @@
 <footer class="support">
-  <guide-backup [en]="lang === 'en'" />
+  <guide-backup [lang]="lang" />
   <details>
     <summary>{{ "support.contributeToTheProject" | translate }}</summary>
     <p>{{ "support.foundAMistakeOrHaveA" | translate }}</p>
@@ -10,23 +10,6 @@
       >{{ "support.suggestAnImprovementOnGithub" | translate }} ↗</a
     >
   </details>
-  <dialog
-    #coffee
-    id="coffee-invite"
-    aria-labelledby="coffee-title"
-    aria-describedby="coffee-copy"
-  >
-    <h2 id="coffee-title">{{ "support.headingOut" | translate }}</h2>
-    <p id="coffee-copy">
-      {{ "support.ifThisGuideHelpedYouEarn" | translate }}
-    </p>
-    <button type="button" (click)="showPix(coffee)">
-      {{ "support.showPix" | translate }}
-    </button>
-    <button type="button" autofocus (click)="coffee.close()">
-      {{ "support.notNow" | translate }}
-    </button>
-  </dialog>
   <section class="pix" aria-labelledby="support-title">
     <img
       src="pix.png"

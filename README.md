@@ -49,3 +49,5 @@ Open [localhost:4287](http://localhost:4287/).
 The original source code is available under the [ISC License](LICENSE). Third-party libraries, fonts, images and game materials retain their respective rights and licenses.
 
 This fan project is independent of Rockstar Games and Take-Two Interactive.
+
+Compendium references: [PowerPyx](https://www.powerpyx.com/red-dead-redemption-2-full-compendium/) and [LMI](https://lmi.gg/rdr2/wiki/tracker/compendium). Cards are indexed by set and number. When migrating an old category counter, each newly checked entry replaces one unidentified record until all previous records are identified.

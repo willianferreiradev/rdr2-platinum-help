@@ -15,7 +15,7 @@ import { Locations } from "@app/locations/locations";
 import { MissionList } from "@app/missions/mission-list";
 import { West } from "@app/west/west";
 import { BackButton } from "@componentes/back-button";
-import { pagePath, recordView } from "@core/analytics";
+import { recordView } from "@core/analytics";
 import { currentRoute } from "@core/routes";
 import { Language, LanguageService } from "@services/language.service";
 
@@ -41,7 +41,7 @@ import { Language, LanguageService } from "@services/language.service";
 })
 export class App {
   private readonly language = inject(LanguageService);
-  @ViewChild(Home) private home?: Home;
+  @ViewChild(Home) protected home?: Home;
   readonly trackerFor = trackerFor;
   page = currentRoute();
 
@@ -52,15 +52,12 @@ export class App {
   }
 
   navigate() {
-    const previous = pagePath(this.page);
-    const fromGuide = previous !== null && previous !== "/";
     this.markEntry(true);
     this.page = currentRoute();
     recordView();
     window.scrollTo(0, 0);
     requestAnimationFrame(() => {
       this.updatePage(true);
-      if (fromGuide && (!this.page || this.page === "#/")) this.home?.invite();
     });
   }
 

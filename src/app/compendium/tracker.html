@@ -1,4 +1,4 @@
-<main [attr.lang]="pt ? 'pt-BR' : 'en'">
+<main [attr.lang]="pt ? 'pt-BR' : lang">
   <ng-content />
   <small>{{
     challenge
@@ -19,47 +19,69 @@
       >
     }
   } @else {
-    <p>{{ "tracker.checkYourInGameCompendiumAnd" | translate }}</p>
+    <p>
+      {{
+        (cards ? "tracker.series" : "tracker.checkYourInGameCompendiumAnd")
+          | translate
+      }}
+    </p>
   }
   <h2 aria-live="polite">
-    {{ count }} / {{ isPlant ? plants.length : item.goal }} ·
+    {{ count }} / {{ entries.length }} ·
     {{
-      count >= item.goal
+      progress >= item.goal
         ? ("tracker.goalMet" | translate)
         : ("tracker.goal" | translate) + item.goal
     }}
   </h2>
   <progress
     [attr.aria-label]="item[lang]"
-    [value]="count > item.goal ? item.goal : count"
+    [value]="progress"
     [max]="item.goal"
   ></progress>
   @if (error) {
     <p role="alert">{{ "tracker.checkLocalStorage" | translate }}</p>
   }
+
+  @if (unknownCount) {
+    <p>{{ unknownCount }} · {{ "tracker.legacy" | translate }}</p>
+    <button (click)="change(-1)">− 1</button>
+  }
+  <div class="filters">
+    <label
+      >{{ "tracker.find" | translate
+      }}<input
+        type="search"
+        #search
+        [value]="query"
+        (input)="query = search.value"
+    /></label>
+    <label
+      ><input
+        type="checkbox"
+        [checked]="pending"
+        (change)="pending = !pending"
+      />{{ "tracker.remaining" | translate }}</label
+    >
+  </div>
   <article>
-    @if (isPlant) {
-      @for (plant of plants; track plant[1]) {
-        <label
-          ><input
-            type="checkbox"
-            [checked]="done.has(plant[1])"
-            (change)="toggle(plant[1])"
-          /><span
-            >{{ plant[pt ? 0 : 1]
-            }}<span [attr.lang]="pt ? 'en' : 'pt-BR'">{{
-              plant[pt ? 1 : 0]
-            }}</span></span
-          ></label
-        >
-      }
-    } @else {
-      <div>
-        <button (click)="change(-1)" [disabled]="!count">− 1</button
-        ><button (click)="change(1)" [disabled]="count === item.goal">
-          + 1
-        </button>
-      </div>
+    @for (row of visible; track row.en) {
+      <label class="entry"
+        ><input
+          type="checkbox"
+          [checked]="done.has(row.en)"
+          (change)="toggle(row.en)"
+        /><strong
+          >{{ row[lang] }}
+          @if (lang !== "en" && row[lang] !== row.en) {
+            <span lang="en">{{ row.en }}</span>
+          } @else if (lang === "en" && row.pt !== row.en) {
+            <span lang="pt-BR">{{ row.pt }}</span>
+          }
+        </strong></label
+      >
+    } @empty {
+      <p role="status">{{ "tracker.empty" | translate }}</p>
     }
   </article>
   <a href="#/west">{{ "common.bestInTheWest" | translate }} ›</a>

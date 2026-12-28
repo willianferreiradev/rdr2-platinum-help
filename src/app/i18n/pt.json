@@ -34,10 +34,6 @@
     "contributeToTheProject": "Contribuir com o projeto",
     "foundAMistakeOrHaveA": "Encontrou um erro ou tem uma dica? Inclua o nome da missão ou do animal e explique o que mudaria.",
     "suggestAnImprovementOnGithub": "Sugerir uma melhoria no GitHub",
-    "headingOut": "Já vai embora?",
-    "ifThisGuideHelpedYouEarn": "Se o guia te ajudou na busca pela platina, que tal contribuir com R$ 1 pelo Pix? Cada cafezinho ajuda a manter o projeto.",
-    "showPix": "☕ Ver Pix",
-    "notNow": "Agora não",
     "pixQrCodeForAContribution": "QR Code Pix para contribuição de valor livre",
     "buyMeACoffee": "Me pague um café?",
     "scanTheQrCodeOrCopy": "Escaneie o QR Code ou copie a chave Pix. Escolha o valor e confira o destinatário no app do banco.",
@@ -104,10 +100,15 @@
     "viewCompendiumPlants": "Ver plantas do compêndio",
     "collect20DistinctSpeciesForThe": "Colete 20 espécies diferentes para a meta do compêndio. O desafio Herbalista 9 tem uma lista separada.",
     "openHerbalist9": "Abrir Herbalista 9",
-    "checkYourInGameCompendiumAnd": "Confira o total de itens diferentes no compêndio do jogo e registre um por vez.",
+    "checkYourInGameCompendiumAnd": "Marque os itens que já aparecem no compêndio do jogo.",
     "goalMet": "Meta atingida",
     "goal": "Meta ",
-    "checkLocalStorage": "Confira o armazenamento local."
+    "checkLocalStorage": "Confira o armazenamento local.",
+    "find": "Buscar na categoria",
+    "remaining": "Só pendentes",
+    "empty": "Nenhum item corresponde aos filtros.",
+    "legacy": "Registros antigos sem nome. Cada item marcado identifica um deles até zerar.",
+    "series": "Complete 12 cartas da mesma série. A barra mostra sua série mais avançada."
   },
   "compendium": {
     "animals": "Animais",

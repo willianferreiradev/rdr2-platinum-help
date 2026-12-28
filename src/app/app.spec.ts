@@ -4,6 +4,7 @@ import { provideTranslateService } from "@ngx-translate/core";
 import { beforeEach, expect, it } from "vitest";
 
 import en from "@i18n/en.json";
+import es from "@i18n/es.json";
 import pt from "@i18n/pt.json";
 import { App } from "./app";
 
@@ -30,9 +31,13 @@ it("switches text and document language without reloading", () => {
   expect(title.textContent.trim()).toBe("Platinum guide");
   expect(document.documentElement.lang).toBe("en");
   expect(localStorage.getItem("rdr-compendium-lang")).toBe("en");
+  fixture.componentInstance.changeLanguage("es");
+  fixture.detectChanges();
+  expect(title.textContent.trim()).toBe("Guía de platino");
+  expect(document.documentElement.lang).toBe("es");
   fixture.componentInstance.changeLanguage("pt");
 });
-it("keeps both catalogs in sync", () => {
+it("keeps all catalogs in sync", () => {
   const keys = (catalog: Record<string, object>) =>
     Object.entries(catalog)
       .flatMap(([group, labels]) =>
@@ -40,4 +45,5 @@ it("keeps both catalogs in sync", () => {
       )
       .sort();
   expect(keys(pt)).toEqual(keys(en));
+  expect(keys(pt)).toEqual(keys(es));
 });

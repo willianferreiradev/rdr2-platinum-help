@@ -34,3 +34,31 @@ a {
   color: var(--gold);
   padding: 12px 0;
 }
+.filters {
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 1rem 0;
+  label:first-child {
+    display: grid;
+    gap: 4px;
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+  input[type="search"] {
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    background: #151412;
+    color: inherit;
+    border: 1px solid var(--gold);
+    font: inherit;
+  }
+}
+.entry {
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff30;
+  overflow-wrap: anywhere;
+  &:has(:checked) {
+    color: var(--gold);
+  }
+}

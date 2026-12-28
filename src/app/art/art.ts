@@ -2,6 +2,8 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import type { Language } from "@services/language.service";
+
 const key = "rdr-art-v1";
 type Step = [id: string, pt: string, en: string];
 
@@ -100,7 +102,7 @@ const locations: Step[] = [
   styleUrl: "./art.scss",
 })
 export class Art {
-  @Input({ required: true }) lang!: "pt" | "en";
+  @Input({ required: true }) lang!: Language;
 
   get pt() {
     return this.lang === "pt";

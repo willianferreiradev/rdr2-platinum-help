@@ -29,6 +29,11 @@ for (const route of [
   "#/compendium/plants",
   "#/compendium/herbalist",
   "#/compendium/gear",
+  "#/compendium/cards",
+  "#/compendium/fish",
+  "#/compendium/gangs",
+  "#/compendium/horses",
+  "#/compendium/weapons",
   "#/compendium/animals",
   "#/compendium/animals/51",
 ]) {

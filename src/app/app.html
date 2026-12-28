@@ -9,6 +9,29 @@
     ><b>★ RDR2</b> PLATINUM HELP</a
   >
   @if (!page || page === "#/") {
+    <button
+      type="button"
+      class="guide-header__coffee"
+      aria-controls="support-title"
+      (click)="home?.showPix()"
+    >
+      <svg
+        aria-hidden="true"
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M7 6c2-2-2-2 0-4m5 4c2-2-2-2 0-4M2 22h17"
+        />
+      </svg>
+      {{ "support.buyMeACoffee" | translate }}
+    </button>
     <div class="guide-header__languages">
       <button
         aria-label="PT · Português do Brasil"
@@ -23,7 +46,14 @@
         [attr.aria-pressed]="lang === 'en'"
         (click)="changeLanguage('en')"
       >
-        🇺🇸 EN
+        🇺🇸 EN</button
+      ><button
+        lang="es"
+        aria-label="ES · Español"
+        [attr.aria-pressed]="lang === 'es'"
+        (click)="changeLanguage('es')"
+      >
+        🇪🇸 ES
       </button>
     </div>
   } @else if (page === "#/missions") {
