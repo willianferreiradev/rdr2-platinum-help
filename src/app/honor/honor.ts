@@ -2,6 +2,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import { progressStore } from "@core/progress-store";
 import type { Language } from "@services/language.service";
 
 const debt = [
@@ -12,7 +13,7 @@ const love = [
   "O Caminho do Amor Verdadeiro",
   "The Course of True Love",
 ] as const;
-const rows: [number, string, string, string, string, string][] = [
+export const rows: [number, string, string, string, string, string][] = [
   [
     2,
     "debts2",
@@ -176,7 +177,7 @@ export class Honor {
 
   constructor() {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      const saved: unknown = JSON.parse(progressStore.getItem(key) ?? "[]");
       if (!Array.isArray(saved)) throw Error();
       for (const item of this.items)
         if (saved.includes(item.id)) this.done.add(item.id);
@@ -189,7 +190,7 @@ export class Honor {
     if (this.done.has(id)) this.done.delete(id);
     else this.done.add(id);
     try {
-      localStorage.setItem(key, JSON.stringify([...this.done]));
+      progressStore.setItem(key, JSON.stringify([...this.done]));
       this.error = false;
     } catch {
       this.error = true;

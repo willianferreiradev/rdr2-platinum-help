@@ -1,6 +1,18 @@
 {
   "navigationRequestStrategy": "freshness",
   "index": "/index.html",
+  "dataGroups": [
+    {
+      "name": "public-auth-config",
+      "urls": ["/auth-config.json"],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 1,
+        "maxAge": "365d",
+        "timeout": "3s"
+      }
+    }
+  ],
   "assetGroups": [
     {
       "name": "app",

@@ -3,6 +3,7 @@ import { Component, Input } from "@angular/core";
 import { TranslatePipe } from "@ngx-translate/core";
 
 import { categories } from "@app/compendium/categories";
+import { progressStore } from "@core/progress-store";
 import type { Language } from "@services/language.service";
 import { sections } from "./requirements";
 
@@ -40,7 +41,10 @@ export class West {
     return this.lang === "pt";
   }
 
-  readonly sections = sections;
+  get sections() {
+    return sections;
+  }
+
   readonly total = ids.size;
   readonly done = new Set<string>();
   pending = false;
@@ -48,7 +52,7 @@ export class West {
 
   constructor() {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      const saved: unknown = JSON.parse(progressStore.getItem(key) ?? "[]");
       if (!Array.isArray(saved)) throw Error();
       for (const id of saved) if (ids.has(id)) this.done.add(id);
     } catch {
@@ -65,7 +69,7 @@ export class West {
     if (this.done.has(id)) this.done.delete(id);
     else this.done.add(id);
     try {
-      localStorage.setItem(key, JSON.stringify([...this.done]));
+      progressStore.setItem(key, JSON.stringify([...this.done]));
       this.error = false;
     } catch {
       this.error = true;

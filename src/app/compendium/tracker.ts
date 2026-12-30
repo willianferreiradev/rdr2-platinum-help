@@ -2,6 +2,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import { progressStore } from "@core/progress-store";
 import type { Language } from "@services/language.service";
 import { catalog } from "./catalog";
 import { trackers } from "./categories";
@@ -89,7 +90,7 @@ export class Tracker extends Gallery {
     this.done.clear();
     this.error = false;
     try {
-      const saved = JSON.parse(localStorage.getItem(this.key) ?? "null");
+      const saved = JSON.parse(progressStore.getItem(this.key) ?? "null");
       const names = this.isPlant ? saved : saved?.entries;
       if (Array.isArray(names))
         for (const row of this.entries)
@@ -148,7 +149,11 @@ export class Tracker extends Gallery {
   }
 
   item!: (typeof trackers)[number];
-  readonly plants = plants;
+
+  get plants() {
+    return plants;
+  }
+
   done = new Set<string>();
 
   error = false;
@@ -189,7 +194,7 @@ export class Tracker extends Gallery {
 
   private save() {
     try {
-      localStorage.setItem(
+      progressStore.setItem(
         this.key,
         JSON.stringify(
           this.isPlant

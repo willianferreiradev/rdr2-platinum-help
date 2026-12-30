@@ -1,0 +1,45 @@
+<dialog #dialog aria-labelledby="support-title">
+  <div class="heading">
+    <h2 id="support-title">☕ {{ "support.buyMeACoffee" | translate }}</h2>
+    <button
+      type="button"
+      [attr.aria-label]="'place_photos.close' | translate"
+      (click)="dialog.close()"
+    >
+      ×
+    </button>
+  </div>
+  <div class="pix">
+    <img
+      src="pix.png"
+      width="212"
+      height="212"
+      [alt]="'support.pixQrCodeForAContribution' | translate"
+    />
+    <div>
+      <p>{{ "support.scanTheQrCodeOrCopy" | translate }}</p>
+      <label
+        >{{ "support.randomPixKey" | translate }}
+        <input readonly #pix [value]="pixKey" (click)="pix.select()"
+      /></label>
+      <button (click)="copyPix(pix)">
+        {{ "support.copyPixKey" | translate }}
+      </button>
+      <span role="status">{{
+        copyStatus === "done"
+          ? ("support.keyCopied" | translate)
+          : copyStatus === "manual"
+            ? ("support.copyTheSelectedKeyManually" | translate)
+            : ""
+      }}</span>
+      <a
+        class="coffee"
+        href="https://nubank.com.br/cobrar/14bqh/6b312089-d48a-409c-82d0-10ab9b0e97f1"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ "support.openInNubank" | translate }} ↗
+      </a>
+    </div>
+  </div>
+</dialog>

@@ -19,6 +19,7 @@ export function pagePath(hash: string) {
     "/camps",
     "/honor",
     "/missions",
+    "/online",
     "/compendium",
     "/compendium/animals",
   ].includes(path)

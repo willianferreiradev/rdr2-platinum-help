@@ -1,0 +1,96 @@
+dialog {
+  width: min(640px, 94vw);
+  max-height: 90dvh;
+  padding: clamp(14px, 3vw, 24px);
+  background: #1c1a17;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #000c;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+h2 {
+  margin: 0;
+  color: var(--gold);
+}
+h2:after {
+  content: none;
+}
+button {
+  float: none;
+  margin: 0;
+  min-height: 44px;
+}
+.heading button {
+  font: 28px Georgia;
+  flex: 0 0 44px;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.pix {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+.pix p {
+  margin: 0;
+  line-height: 1.5;
+}
+.pix .coffee {
+  color: var(--gold);
+  padding: 10px 0;
+}
+.pix span {
+  display: block;
+}
+.pix input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: clamp(11px, 3vw, 16px) monospace;
+  margin: 6px 0;
+}
+.pix .coffee {
+  display: block;
+  width: fit-content;
+}
+.pix span {
+  color: var(--gold);
+}
+.pix img {
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.pix label {
+  display: block;
+  margin-top: 12px;
+}
+.pix button {
+  margin-left: 0;
+}
+@media (max-width: 760px) {
+  .pix {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    gap: 12px;
+  }
+  .pix img {
+    justify-self: center;
+  }
+  .pix input {
+    font-size: clamp(10px, 2.9vw, 16px);
+    padding: 9px 4px;
+  }
+}

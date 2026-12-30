@@ -1,0 +1,171 @@
+<main>
+  <ng-content />
+  <small>★ Red Dead Online</small>
+  <h1 tabindex="-1">{{ "online.on" | translate }}</h1>
+  <div class="switch">
+    <button [attr.aria-pressed]="!board" (click)="board = false">
+      {{ "online.check" | translate }} · {{ done.size }}/17
+    </button>
+    <button #discussion [attr.aria-pressed]="board" (click)="board = true">
+      {{ "online.board" | translate }}
+    </button>
+  </div>
+  @if (error) {
+    <p role="alert">{{ "online.error" | translate }}</p>
+  }
+  @if (!board) {
+    <progress
+      [attr.aria-label]="'online.on' | translate"
+      [value]="done.size"
+      max="17"
+    ></progress>
+    <label
+      ><input
+        type="checkbox"
+        [checked]="pending"
+        (change)="pending = !pending"
+      />{{ "online.pending" | translate }}</label
+    >
+    @for (t of trophies; track t.id) {
+      @if (!pending || !done.has(t.id)) {
+        <article class="trophy">
+          <label
+            ><input
+              type="checkbox"
+              [checked]="done.has(t.id)"
+              (change)="toggle(t.id)"
+            />
+            <div>
+              <span>{{ t[lang] }}</span>
+              <p>{{ t.hint[lang] }}</p>
+            </div></label
+          >
+          <button
+            (click)="boost(t.id); discussion.focus()"
+            [attr.aria-label]="('online.boost' | translate) + ' · ' + t[lang]"
+          >
+            {{ "online.boost" | translate }} ›
+          </button>
+        </article>
+      }
+    }
+  } @else {
+    <p class="notice">{{ "online.notice" | translate }}</p>
+    <div class="filters">
+      <select
+        #platformField
+        (change)="platform = platformField.value"
+        [attr.aria-label]="'online.platform' | translate"
+      >
+        <option value="">{{ "online.platform" | translate }}</option>
+        @for (p of platforms; track p) {
+          <option [selected]="platform === p">{{ p }}</option>
+        }
+      </select>
+      <select
+        #gameField
+        (change)="game = gameField.value"
+        [attr.aria-label]="'online.all' | translate"
+      >
+        <option value="">{{ "online.all" | translate }}</option>
+        @for (t of trophies; track t.id) {
+          <option [value]="t.id" [selected]="game === t.id">
+            {{ t[lang] }}
+          </option>
+        }
+      </select>
+    </div>
+    <form (submit)="$event.preventDefault(); post()">
+      <small
+        >{{ name(game) || ("online.general" | translate) }} ·
+        {{ platform || ("online.platform" | translate) }}</small
+      >
+      <div class="identity">
+        {{ "online.as" | translate }}
+        <span>{{ alias || ("online.anon" | translate) }}</span>
+      </div>
+      <textarea
+        name="message"
+        maxlength="500"
+        rows="3"
+        #messageField
+        [value]="message"
+        (input)="message = messageField.value"
+        [attr.aria-label]="'online.message' | translate"
+        [placeholder]="'online.message' | translate"
+      ></textarea>
+      <button [disabled]="!message.trim()">
+        {{ "online.add" | translate }}
+      </button>
+    </form>
+    <input
+      class="search"
+      type="search"
+      #queryField
+      [value]="query"
+      (input)="query = queryField.value"
+      [attr.aria-label]="'online.search' | translate"
+      [placeholder]="'online.search' | translate"
+    />
+    @for (topic of visible; track topic) {
+      <article>
+        <small
+          >{{ name(topic.game) || ("online.general" | translate) }} ·
+          {{ topic.platform || ("online.platform" | translate) }}</small
+        >
+        <div class="byline">
+          <span>{{ topic.author || ("online.anon" | translate) }}</span>
+          @if (topic.createdAt; as stamp) {
+            <time [attr.datetime]="stamp">{{
+              displayTime(stamp, lang, now)
+            }}</time>
+          } @else {
+            <time>{{ "online.unknown" | translate }}</time>
+          }
+        </div>
+        <p>{{ topic.message }}</p>
+        <details>
+          <summary>
+            {{ "online.answers" | translate }} ({{ topic.answers.length }})
+          </summary>
+          @for (answer of topic.answers; track $index) {
+            <div class="reply">
+              <div class="byline">
+                <span>{{ answer.author || ("online.anon" | translate) }}</span>
+                @if (answer.createdAt; as stamp) {
+                  <time [attr.datetime]="stamp">{{
+                    displayTime(stamp, lang, now)
+                  }}</time>
+                } @else {
+                  <time>{{ "online.unknown" | translate }}</time>
+                }
+              </div>
+              <p>{{ answer.message }}</p>
+            </div>
+          }
+          <form
+            (submit)="
+              $event.preventDefault();
+              reply(topic, response.value);
+              response.value = ''
+            "
+          >
+            <div class="identity">
+              {{ "online.as" | translate }}
+              <span>{{ alias || ("online.anon" | translate) }}</span>
+            </div>
+            <textarea
+              #response
+              maxlength="500"
+              rows="2"
+              [attr.aria-label]="'online.reply' | translate"
+            ></textarea>
+            <button>{{ "online.reply" | translate }}</button>
+          </form>
+        </details>
+      </article>
+    } @empty {
+      <p>{{ "online.empty" | translate }}</p>
+    }
+  }
+</main>

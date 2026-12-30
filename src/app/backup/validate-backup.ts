@@ -1,5 +1,6 @@
 import animals from "@app/compendium/animals.json";
 import { rows } from "@app/missions/missions";
+import { mergeProgress } from "./progress";
 
 const ids = new Set(rows.map((m) => m.id));
 const actions = new Set(
@@ -12,20 +13,24 @@ export function validateBackup(input: unknown) {
     unknown
   >;
   if (
-    format !== "rdr2-platinum-help/v1" ||
+    (format !== "rdr2-platinum-help/v1" &&
+      format !== "rdr2-platinum-help/v2") ||
     !Array.isArray(gold) ||
     !Array.isArray(marks) ||
     !gold.every((x) => ids.has(x)) ||
     !marks.every((x) => actions.has(x)) ||
-    (lang !== "pt" && lang !== "en" && lang !== "es") ||
-    typeof expanded !== "boolean"
+    (format === "rdr2-platinum-help/v1" &&
+      ((lang !== "pt" && lang !== "en" && lang !== "es") ||
+        typeof expanded !== "boolean"))
   )
     throw Error();
   return {
-    format,
+    progress:
+      format === "rdr2-platinum-help/v2"
+        ? mergeProgress({}, (input as Record<string, unknown>)["progress"])
+        : {},
+    format: "rdr2-platinum-help/v2",
     gold: [...new Set<string>(gold)],
     marks: [...new Set<string>(marks)],
-    lang,
-    expanded,
   };
 }

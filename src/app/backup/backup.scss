@@ -9,3 +9,13 @@ button {
   float: none;
   margin: 4px 10px 4px 0;
 }
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+p {
+  margin: 4px 0 8px;
+}
+summary {
+  cursor: pointer;
+}

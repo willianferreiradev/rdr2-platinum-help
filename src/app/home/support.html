@@ -1,49 +1,116 @@
-<footer class="support">
-  <guide-backup [lang]="lang" />
-  <details>
-    <summary>{{ "support.contributeToTheProject" | translate }}</summary>
-    <p>{{ "support.foundAMistakeOrHaveA" | translate }}</p>
-    <a
-      target="_blank"
-      rel="noopener noreferrer"
-      href="https://github.com/willianferreiradev/rdr2-platinum-help/issues/new"
-      >{{ "support.suggestAnImprovementOnGithub" | translate }} ↗</a
+<footer>
+  <div class="sunset" aria-hidden="true">
+    <svg
+      viewBox="0 0 1440 160"
+      preserveAspectRatio="xMidYMax slice"
+      width="100%"
+      height="100%"
     >
-  </details>
-  <section class="pix" aria-labelledby="support-title">
-    <img
-      src="pix.png"
-      width="212"
-      height="212"
-      [alt]="'support.pixQrCodeForAContribution' | translate"
-    />
-    <div>
-      <h2 #supportTitle id="support-title" tabindex="-1">
-        ☕ {{ "support.buyMeACoffee" | translate }}
-      </h2>
-      <p>{{ "support.scanTheQrCodeOrCopy" | translate }}</p>
-      <label
-        >{{ "support.randomPixKey" | translate }}
-        <input readonly #pix [value]="pixKey" (click)="pix.select()"
-      /></label>
-      <button (click)="copyPix(pix)">
-        {{ "support.copyPixKey" | translate }}
-      </button>
-      <span role="status">{{
-        copyStatus === "done"
-          ? ("support.keyCopied" | translate)
-          : copyStatus === "manual"
-            ? ("support.copyTheSelectedKeyManually" | translate)
-            : ""
-      }}</span>
-      <a
-        class="coffee"
-        href="https://nubank.com.br/cobrar/14bqh/6b312089-d48a-409c-82d0-10ab9b0e97f1"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {{ "support.openInNubank" | translate }} ↗
-      </a>
+      <defs>
+        <linearGradient id="dusk" x2="0" y2="1">
+          <stop stop-color="#201a16" stop-opacity="0" />
+          <stop offset="1" stop-color="#b74722" />
+        </linearGradient>
+        <path
+          id="saguaro"
+          d="M0 0l-1-30q-15 0-15-13v-11q3-5 6 0v11q0 7 9 6v-33q4-7 8 0v42q8 0 8-8v-11q3-6 6 0v11q0 14-14 15L6 0Z"
+        />
+      </defs>
+      <path fill="url(#dusk)" d="M0 0h1440v160H0z" />
+      <circle cx="720" cy="105" r="57" fill="#edab55" />
+      <path
+        fill="#aa4624"
+        d="M598 76h114l-40 3h-55zm133 17h154l-109 3h-55zM0 108l189-28 85 15 127-13 88 20 79-6 62 11 93-5 72 11 76-30 110 16 230-38 229 24v75H0Z"
+      />
+      <path
+        fill="#55271d"
+        d="M0 81l172 31 118-13 48-14 12-22 7-1 3-31 41 1 5 12 4 29 14 2 7 14 60 20 104 1 132 21 147-25 35-14 20-20 4-29 9-1 3-17 7 1 2 53 12 6 6-28 5-1 3-20 44-1 3 42 16 3 16 20 93 11 212-36v90H0Z"
+      />
+      <g fill="#100f0d">
+        <path
+          d="M0 76l80 19 64-1 101 23 77-3 92 18 125-12 172 20 68-10 80 3 137-18 90 6 129-26 68 2 157-32v95H0Z"
+        />
+        <use href="#saguaro" transform="translate(209 112) scale(1.2)" />
+        <use href="#saguaro" transform="translate(501 128) scale(.73)" />
+        <use href="#saguaro" transform="translate(856 137) scale(-.63 .63)" />
+        <use href="#saguaro" transform="translate(1178 106) scale(-1.3 1.3)" />
+        <path
+          d="M784 52q8-4 14 1 5-8 14-7-10 3-13 11-7-6-15-5m36-13q6-2 10 1 4-6 10-4-6 1-10 7-5-4-10-4"
+        />
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="columns">
+      <div class="intro">
+        <a href="#/" class="brand"><b>★ RDR2</b> Platinum Help</a>
+        <p>
+          {{ "footer.by" | translate }}
+          <a
+            href="https://github.com/willianferreiradev"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Willian Ferreira</a
+          >
+        </p>
+        <a href="#/missions">{{ "home.missionList" | translate }}</a>
+        <a href="#/online">{{ "online.on" | translate }}</a>
+      </div>
+      <div>
+        <h2>{{ "online.off" | translate }}</h2>
+        <a href="#/west">{{ "common.bestInTheWest" | translate }}</a>
+        <a href="#/honor">{{ "common.aHelpingHand" | translate }}</a>
+        <a href="#/camps">{{ "common.friendsWithBenefits" | translate }}</a>
+        <a href="#/homesteads">{{
+          "common.breakingAndEntering" | translate
+        }}</a>
+        <a href="#/graves">{{ "common.payingRespects" | translate }}</a>
+        <a href="#/art">{{ "common.itSArt" | translate }}</a>
+        <a href="#/donations">{{ "common.giveToThePoor" | translate }}</a>
+        <a href="#/bears">{{ "common.grinAndBearIt" | translate }}</a>
+      </div>
+      <div>
+        <h2>
+          <a href="#/compendium">{{ "common.compendium" | translate }}</a>
+        </h2>
+        <a href="#/compendium/animals">{{
+          "compendium.animals" | translate
+        }}</a>
+        @for (item of categories; track item.id) {
+          <a [href]="'#/compendium/' + item.id">{{ item[lang] }}</a>
+        }
+      </div>
+      <div class="tip">
+        <h2>★ {{ "footer.support" | translate }}</h2>
+        <p>{{ "footer.tip" | translate }}</p>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          (click)="coffeeRequested.emit()"
+        >
+          ☕ {{ "support.buyMeACoffee" | translate }}
+        </button>
+      </div>
     </div>
-  </section>
+    <div class="bottom">
+      <div>
+        <h2>{{ "support.contributeToTheProject" | translate }}</h2>
+        <p>{{ "support.foundAMistakeOrHaveA" | translate }}</p>
+      </div>
+      <div>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://github.com/willianferreiradev/rdr2-platinum-help/issues/new"
+          >{{ "support.suggestAnImprovementOnGithub" | translate }} ↗</a
+        >
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://github.com/willianferreiradev/rdr2-platinum-help"
+          >{{ "footer.code" | translate }} ↗</a
+        >
+      </div>
+    </div>
+  </div>
 </footer>

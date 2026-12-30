@@ -24,6 +24,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ci
+      - name: Configure public Supabase client
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          PUBLIC_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          node <<'JS'
+          const key = process.env.PUBLIC_KEY?.trim();
+          if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) throw Error('Missing or invalid publishable key');
+          require('node:fs').writeFileSync('dist/rdr2-platinum-help/browser/auth-config.json',JSON.stringify({key}));
+          JS
       - name: Upload verified Pages build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4

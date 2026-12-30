@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import { progressStore } from "@core/progress-store";
 import { MissionCard } from "./mission";
 import { difficultyLabels, filterMissions, rows } from "./missions";
 
@@ -25,7 +26,7 @@ export class MissionList {
   constructor() {
     try {
       const ids: unknown = JSON.parse(
-        localStorage.getItem("rdr-gold-v1") || "[]",
+        progressStore.getItem("rdr-gold-v1") || "[]",
       );
       if (Array.isArray(ids))
         this.gold = new Set(
@@ -41,7 +42,7 @@ export class MissionList {
     if (this.gold.has(id)) this.gold.delete(id);
     else this.gold.add(id);
     try {
-      localStorage.setItem("rdr-gold-v1", JSON.stringify([...this.gold]));
+      progressStore.setItem("rdr-gold-v1", JSON.stringify([...this.gold]));
     } catch {
       this.error = "missions.writeError";
     }

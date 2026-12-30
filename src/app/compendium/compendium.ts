@@ -2,6 +2,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import { progressStore } from "@core/progress-store";
 import type { Language } from "@services/language.service";
 import names from "./animals.json";
 import { categories } from "./categories";
@@ -65,7 +66,7 @@ export class Compendium extends Gallery {
     if (this.marks.has(key)) this.marks.delete(key);
     else this.marks.add(key);
     try {
-      localStorage.setItem("rdr-fauna-v1", JSON.stringify([...this.marks]));
+      progressStore.setItem("rdr-fauna-v1", JSON.stringify([...this.marks]));
       this.warning = false;
     } catch {
       this.warning = true;
@@ -78,7 +79,7 @@ export class Compendium extends Gallery {
     super();
     try {
       this.marks = new Set(
-        JSON.parse(localStorage.getItem("rdr-fauna-v1") || "[]"),
+        JSON.parse(progressStore.getItem("rdr-fauna-v1") || "[]"),
       );
     } catch {
       this.warning = true;

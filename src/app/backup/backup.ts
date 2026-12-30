@@ -1,8 +1,8 @@
-import { Component, Input } from "@angular/core";
+import { Component } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
-import type { Language } from "@services/language.service";
+import { combine, saveSnapshot, snapshot } from "./snapshot";
 import { validateBackup } from "./validate-backup";
 
 @Component({
@@ -12,18 +12,11 @@ import { validateBackup } from "./validate-backup";
   styleUrl: "./backup.scss",
 })
 export class Backup {
-  @Input() lang: Language = "pt";
   pending: ReturnType<typeof validateBackup> | null = null;
   error = false;
 
   current() {
-    return validateBackup({
-      format: "rdr2-platinum-help/v1",
-      gold: JSON.parse(localStorage.getItem("rdr-gold-v1") ?? "[]"),
-      marks: JSON.parse(localStorage.getItem("rdr-fauna-v1") ?? "[]"),
-      lang: this.lang,
-      expanded: localStorage.getItem("rdr-expanded") === "true",
-    });
+    return snapshot();
   }
 
   download() {
@@ -51,8 +44,9 @@ export class Backup {
     this.error = false;
     if (!file) return;
     try {
-      if (file.size > 100000) throw Error();
-      this.pending = validateBackup(JSON.parse(await file.text()));
+      if (file.size > 1000000) throw Error();
+      const raw = JSON.parse(await file.text());
+      this.pending = validateBackup(raw);
     } catch {
       this.error = true;
     }
@@ -61,17 +55,7 @@ export class Backup {
   apply() {
     if (!this.pending) return;
     try {
-      const data = this.pending,
-        old = this.current();
-      const merged = validateBackup({
-        ...data,
-        gold: old.gold.concat(data.gold),
-        marks: old.marks.concat(data.marks),
-      });
-      localStorage.setItem("rdr-fauna-v1", JSON.stringify(merged.marks));
-      localStorage.setItem("rdr-gold-v1", JSON.stringify(merged.gold));
-      localStorage.setItem("rdr-compendium-lang", merged.lang);
-      localStorage.setItem("rdr-expanded", String(merged.expanded));
+      saveSnapshot(combine(this.current(), this.pending));
       location.reload();
     } catch {
       this.error = true;

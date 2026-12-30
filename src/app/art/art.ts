@@ -3,6 +3,7 @@ import { Component, Input } from "@angular/core";
 import { TranslatePipe } from "@ngx-translate/core";
 
 import animals from "@app/compendium/animals.json";
+import { progressStore } from "@core/progress-store";
 import type { Language } from "@services/language.service";
 
 const key = "rdr-art-v1";
@@ -102,6 +103,11 @@ const locations: Step[] = [
   ],
 ];
 
+export const artGroups = [
+  ...requests,
+  { pt: "Estátua do esquilo", en: "Squirrel statue", items: statue },
+  { pt: "Os seis esconderijos", en: "Six hiding places", items: locations },
+];
 @Component({
   imports: [TranslatePipe],
   selector: "guide-art",
@@ -115,11 +121,7 @@ export class Art {
     return this.lang === "pt";
   }
 
-  readonly groups = [
-    ...requests,
-    { pt: "Estátua do esquilo", en: "Squirrel statue", items: statue },
-    { pt: "Os seis esconderijos", en: "Six hiding places", items: locations },
-  ];
+  readonly groups = artGroups;
   readonly ids = new Set(
     this.groups.flatMap((g) => g.items.map((item) => item[0])),
   );
@@ -129,7 +131,7 @@ export class Art {
 
   constructor() {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      const saved: unknown = JSON.parse(progressStore.getItem(key) ?? "[]");
       if (Array.isArray(saved))
         for (const id of saved) if (this.ids.has(id)) this.done.add(id);
     } catch {
@@ -142,7 +144,7 @@ export class Art {
     if (this.done.has(id)) this.done.delete(id);
     else this.done.add(id);
     try {
-      localStorage.setItem(key, JSON.stringify([...this.done]));
+      progressStore.setItem(key, JSON.stringify([...this.done]));
       this.error = false;
     } catch {
       this.error = true;

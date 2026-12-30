@@ -24,6 +24,7 @@
     "@fontsource/oswald": "^6.0.0",
     "@fontsource/rye": "^6.0.0",
     "@ngx-translate/core": "^17.0.0",
+    "@supabase/supabase-js": "^2.121.0",
     "rxjs": "^7.8.2",
     "typescript": "5.9",
     "zone.js": "^0.15.1"

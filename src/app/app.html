@@ -8,12 +8,26 @@
     [attr.aria-label]="'app.rdr2PlatinumHelpHome' | translate"
     ><b>★ RDR2</b> PLATINUM HELP</a
   >
-  @if (!page || page === "#/") {
+  <nav [attr.aria-label]="'online.nav' | translate">
+    <a href="#/" [attr.aria-current]="page !== '#/online' ? 'page' : null">{{
+      "online.off" | translate
+    }}</a>
+    <a
+      href="#/online"
+      [attr.aria-current]="page === '#/online' ? 'page' : null"
+      >{{ "online.on" | translate }}</a
+    >
+  </nav>
+  <div class="guide-header__actions">
+    <guide-login [lang]="lang"><guide-backup /></guide-login>
+
     <button
       type="button"
       class="guide-header__coffee"
-      aria-controls="support-title"
-      (click)="home?.showPix()"
+      aria-haspopup="dialog"
+      [attr.aria-label]="'support.buyMeACoffee' | translate"
+      [attr.title]="'support.buyMeACoffee' | translate"
+      (click)="coffee.open()"
     >
       <svg
         aria-hidden="true"
@@ -30,70 +44,77 @@
           d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M7 6c2-2-2-2 0-4m5 4c2-2-2-2 0-4M2 22h17"
         />
       </svg>
-      {{ "support.buyMeACoffee" | translate }}
     </button>
-    <div class="guide-header__languages">
-      <button
-        aria-label="PT · Português do Brasil"
-        lang="pt-BR"
-        [attr.aria-pressed]="lang === 'pt'"
-        (click)="changeLanguage('pt')"
-      >
-        🇧🇷 PT</button
-      ><button
-        aria-label="EN · English"
-        lang="en"
-        [attr.aria-pressed]="lang === 'en'"
-        (click)="changeLanguage('en')"
-      >
-        🇺🇸 EN</button
-      ><button
-        lang="es"
-        aria-label="ES · Español"
-        [attr.aria-pressed]="lang === 'es'"
-        (click)="changeLanguage('es')"
-      >
-        🇪🇸 ES
-      </button>
-    </div>
-  } @else if (page === "#/missions") {
-    <a href="#/">‹ {{ "common.home" | translate }}</a>
-  }
+    <a
+      class="github"
+      href="https://github.com/willianferreiradev/rdr2-platinum-help"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub · RDR2 Platinum Help"
+      title="GitHub"
+      ><img src="github.svg" width="23" height="23" alt=""
+    /></a>
+    <select
+      #languagePicker
+      class="guide-header__languages"
+      [attr.aria-label]="'app.language' | translate"
+      [value]="lang"
+      (change)="changeLanguage(languagePicker.value)"
+    >
+      <option value="pt" lang="pt-BR">🇧🇷 PT</option>
+      <option value="en" lang="en">🇺🇸 EN</option>
+      <option value="es" lang="es">🇪🇸 ES</option>
+    </select>
+  </div>
 </header>
-<div (window:hashchange)="navigate()">
-  @if (page === "#/homesteads") {
-    <guide-locations mode="homesteads" [lang]="lang"
-      ><guide-back-button [page]="page"
-    /></guide-locations>
-  } @else if (page === "#/graves") {
-    <guide-locations mode="graves" [lang]="lang"
-      ><guide-back-button [page]="page"
-    /></guide-locations>
-  } @else if (page === "#/art") {
-    <guide-art [lang]="lang"><guide-back-button [page]="page" /></guide-art>
-  } @else if (page === "#/west") {
-    <guide-west [lang]="lang"><guide-back-button [page]="page" /></guide-west>
-  } @else if (page === "#/donations") {
-    <guide-donations [lang]="lang"
-      ><guide-back-button [page]="page"
-    /></guide-donations>
-  } @else if (page === "#/bears") {
-    <guide-bears [lang]="lang"><guide-back-button [page]="page" /></guide-bears>
-  } @else if (page === "#/camps") {
-    <guide-camps [lang]="lang"><guide-back-button [page]="page" /></guide-camps>
-  } @else if (page === "#/honor") {
-    <guide-honor [lang]="lang"><guide-back-button [page]="page" /></guide-honor>
-  } @else if (trackerFor(page); as category) {
-    <guide-tracker [category]="category" [route]="page" [lang]="lang"
-      ><guide-back-button [page]="page"
-    /></guide-tracker>
-  } @else if (page.startsWith("#/compendium")) {
-    <guide-compendium [route]="page" [lang]="lang"
-      ><guide-back-button [page]="page"
-    /></guide-compendium>
-  } @else if (page !== "#/missions") {
-    <guide-home [lang]="lang" [preferenceError]="preferenceError" />
-  } @else {
-    <guide-missions><guide-back-button [page]="page" /></guide-missions>
-  }
-</div>
+<guide-pix #coffee />
+@for (v of [version()]; track v) {
+  <div (window:hashchange)="navigate()">
+    @if (page === "#/online") {
+      <guide-online [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-online>
+    } @else if (page === "#/homesteads") {
+      <guide-locations mode="homesteads" [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-locations>
+    } @else if (page === "#/graves") {
+      <guide-locations mode="graves" [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-locations>
+    } @else if (page === "#/art") {
+      <guide-art [lang]="lang"><guide-back-button [page]="page" /></guide-art>
+    } @else if (page === "#/west") {
+      <guide-west [lang]="lang"><guide-back-button [page]="page" /></guide-west>
+    } @else if (page === "#/donations") {
+      <guide-donations [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-donations>
+    } @else if (page === "#/bears") {
+      <guide-bears [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-bears>
+    } @else if (page === "#/camps") {
+      <guide-camps [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-camps>
+    } @else if (page === "#/honor") {
+      <guide-honor [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-honor>
+    } @else if (trackerFor(page); as category) {
+      <guide-tracker [category]="category" [route]="page" [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-tracker>
+    } @else if (page.startsWith("#/compendium")) {
+      <guide-compendium [route]="page" [lang]="lang"
+        ><guide-back-button [page]="page"
+      /></guide-compendium>
+    } @else if (page !== "#/missions") {
+      <guide-home [lang]="lang" [preferenceError]="preferenceError" />
+    } @else {
+      <guide-missions><guide-back-button [page]="page" /></guide-missions>
+    }
+  </div>
+}
+<guide-support [lang]="lang" (coffeeRequested)="coffee.open()" />

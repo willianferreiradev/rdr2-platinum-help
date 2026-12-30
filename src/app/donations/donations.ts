@@ -2,6 +2,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import { progressStore } from "@core/progress-store";
 import type { Language } from "@services/language.service";
 
 const key = "rdr-donations-v1";
@@ -33,7 +34,7 @@ export class Donations {
 
   constructor() {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      const saved: unknown = JSON.parse(progressStore.getItem(key) ?? "[]");
       if (
         Array.isArray(saved) &&
         saved.every((v) => Number.isSafeInteger(v) && v > 0 && v <= 99999999)
@@ -69,7 +70,7 @@ export class Donations {
 
   private save() {
     try {
-      localStorage.setItem(key, JSON.stringify(this.entries));
+      progressStore.setItem(key, JSON.stringify(this.entries));
       this.error = false;
     } catch {
       this.error = true;

@@ -1,0 +1,111 @@
+<button
+  type="button"
+  class="sync"
+  aria-haspopup="dialog"
+  (click)="open(preview)"
+>
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path
+      d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6"
+    />
+  </svg>
+  {{ session.email() ? copy.account : copy.open }}
+</button>
+<dialog
+  (close)="preview.querySelector('form')?.reset()"
+  #preview
+  aria-labelledby="sync-title"
+  aria-describedby="sync-info"
+>
+  <div class="top">
+    <small>{{ copy.account }}</small>
+    <button
+      class="close"
+      type="button"
+      [attr.aria-label]="copy.close"
+      (click)="preview.close()"
+    >
+      ×
+    </button>
+  </div>
+
+  <h2 id="sync-title">
+    {{ session.email() ? copy.account : register ? copy.create : copy.signIn }}
+  </h2>
+  <p id="sync-info">
+    {{ session.email() ? copy[session.sync.status()] : copy.info }}
+  </p>
+
+  @if (session.email()) {
+    <p>{{ session.email() }}</p>
+    <button class="method" [disabled]="busy()" (click)="submit('logout')">
+      {{ copy.logout }}
+    </button>
+  } @else {
+    <form
+      #form
+      class="fields"
+      (submit)="
+        $event.preventDefault(); submit(register ? 'register' : 'login', form)
+      "
+    >
+      <label
+        >{{ copy.address
+        }}<input name="email" required autocomplete="email" type="email"
+      /></label>
+      <label
+        >{{ copy.password
+        }}<input
+          required
+          name="password"
+          [autocomplete]="register ? 'new-password' : 'current-password'"
+          type="password"
+      /></label>
+      @if (register) {
+        <label
+          >{{ copy.confirm
+          }}<input
+            required
+            name="confirm"
+            autocomplete="new-password"
+            type="password"
+        /></label>
+      }
+      <button type="submit" [disabled]="!session.ready() || busy()">
+        {{ register ? copy.create : copy.signIn }}
+      </button>
+    </form>
+    <button
+      class="method google"
+      [disabled]="!session.ready() || busy()"
+      (click)="submit('google')"
+    >
+      <img src="google.svg" alt="" width="20" height="20" />{{ copy.google }}
+    </button>
+    <button
+      class="method toggle"
+      [disabled]="busy()"
+      (click)="register = !register; notice.set(null); form.reset()"
+    >
+      {{ register ? copy.back : copy.create }}
+    </button>
+  }
+  <p role="status">
+    @if (notice(); as key) {
+      {{ copy[key] }}
+    } @else if (!session.ready()) {
+      {{ copy.unavailable }}
+    }
+  </p>
+  <ng-content />
+</dialog>

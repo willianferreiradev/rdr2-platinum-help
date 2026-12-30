@@ -2,6 +2,7 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import { progressStore } from "@core/progress-store";
 import type { Language } from "@services/language.service";
 
 const key = "rdr-camps-v1";
@@ -58,7 +59,7 @@ export class Camps {
 
   constructor() {
     try {
-      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      const saved: unknown = JSON.parse(progressStore.getItem(key) ?? "[]");
       if (!Array.isArray(saved)) throw Error();
       for (const { chapter } of this.camps)
         if (saved.includes(chapter)) this.done.add(chapter);
@@ -71,7 +72,7 @@ export class Camps {
     if (this.done.has(chapter)) this.done.delete(chapter);
     else this.done.add(chapter);
     try {
-      localStorage.setItem(key, JSON.stringify([...this.done]));
+      progressStore.setItem(key, JSON.stringify([...this.done]));
       this.error = false;
     } catch {
       this.error = true;

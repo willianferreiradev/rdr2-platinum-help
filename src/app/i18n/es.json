@@ -1,5 +1,6 @@
 {
   "app": {
+    "language": "Idioma",
     "skipToContent": "Saltar al contenido",
     "rdr2PlatinumHelpHome": "RDR2 Platinum Help · Inicio",
     "title": "RDR2 Platinum Help · Guía de platino de Red Dead Redemption 2"
@@ -29,6 +30,12 @@
     "trackTheRequirementsFor100Completion": "Comprueba qué te falta para alcanzar el 100 %.",
     "track250InDonationsToThe": "Registra tus donaciones a la caja del campamento hasta llegar a 250 $.",
     "track18QualifyingBearEncounters": "Registra 18 ataques de oso válidos."
+  },
+  "footer": {
+    "by": "Creado por",
+    "support": "Apoya la guía",
+    "tip": "Si la guía te ayudó a conseguir trofeos, puedes apoyar el proyecto con un Pix de cualquier importe.",
+    "code": "Código en GitHub"
   },
   "support": {
     "contributeToTheProject": "Contribuir al proyecto",
@@ -136,14 +143,14 @@
     "checklistCompleteConfirm100InThe": "¡Lista completa! Comprueba el 100 % en el juego."
   },
   "backup": {
-    "myProgress": "Mi progreso",
-    "savedInThisBrowserExportBefore": "Guardado en este navegador. Exporta antes de cambiar de dispositivo o borrar los datos.",
+    "myProgress": "Transferir progreso sin iniciar sesión",
+    "savedInThisBrowserExportBefore": "Sin iniciar sesión, exporta tu progreso en JSON e importa el archivo en otro navegador o dispositivo.",
     "exportJson": "Exportar JSON",
     "importJson": "Importar JSON",
     "backupFile": "Archivo de respaldo",
     "goldMedals": "medallas de oro",
     "animalChecks": "marcas de animales",
-    "keepExistingChecksAndRestoreLanguage": "¿Conservar las marcas actuales y restaurar el idioma y la vista?",
+    "keepExistingChecksAndRestoreLanguage": "¿Combinar marcas y conservar los totales mayores de donaciones y ataques de oso?",
     "merge": "Combinar",
     "cancel": "Cancelar",
     "checkTheBackupFileAndBrowser": "Revisa el archivo y el almacenamiento del navegador."
@@ -228,5 +235,28 @@
     "goalReached": "¡Objetivo alcanzado!",
     "trophyStory": "Trofeo · Historia",
     "goal": "Objetivo"
+  },
+  "online": {
+    "nav": "Trofeos",
+    "off": "Trofeos offline",
+    "on": "Trofeos online",
+    "board": "Discusión general",
+    "notice": "Vista previa local. Los temas y respuestas solo aparecen en este navegador. Evita datos personales.",
+    "boost": "Buscar grupo",
+    "all": "Todos los trofeos",
+    "platform": "Todas las plataformas",
+    "general": "General",
+    "message": "Indica horario, misión y plazas…",
+    "add": "Crear tema local",
+    "reply": "Responder",
+    "empty": "No hay temas. Crea una solicitud de grupo.",
+    "error": "No se pudo guardar en este navegador.",
+    "pending": "Solo pendientes",
+    "search": "Buscar conversaciones",
+    "answers": "Respuestas",
+    "check": "Lista",
+    "as": "Sin iniciar sesión apareces como",
+    "anon": "Anónimo",
+    "unknown": "Fecha desconocida"
   }
 }

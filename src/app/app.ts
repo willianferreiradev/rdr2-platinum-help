@@ -1,8 +1,10 @@
-import { Component, inject, ViewChild } from "@angular/core";
+import { Component, inject } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
 import { Art } from "@app/art/art";
+import { Login } from "@app/auth/login";
+import { Backup } from "@app/backup/backup";
 import { Bears } from "@app/bears/bears";
 import { Camps } from "@app/camps/camps";
 import { trackerFor } from "@app/compendium/categories";
@@ -10,19 +12,27 @@ import { Compendium } from "@app/compendium/compendium";
 import { Tracker } from "@app/compendium/tracker";
 import { Donations } from "@app/donations/donations";
 import { Home } from "@app/home/home";
+import { Pix } from "@app/home/pix";
+import { Support } from "@app/home/support";
 import { Honor } from "@app/honor/honor";
 import { Locations } from "@app/locations/locations";
 import { MissionList } from "@app/missions/mission-list";
+import { Online } from "@app/online/online";
 import { West } from "@app/west/west";
 import { BackButton } from "@componentes/back-button";
 import { recordView } from "@core/analytics";
+import { viewVersion } from "@core/progress-store";
 import { currentRoute } from "@core/routes";
-import { Language, LanguageService } from "@services/language.service";
+import { LanguageService } from "@services/language.service";
 
 @Component({
   selector: "guide-app",
   imports: [
     TranslatePipe,
+    Login,
+    Backup,
+    Support,
+    Online,
     Tracker,
     Bears,
     Donations,
@@ -33,6 +43,7 @@ import { Language, LanguageService } from "@services/language.service";
     Honor,
     BackButton,
     Home,
+    Pix,
     Compendium,
     MissionList,
   ],
@@ -40,8 +51,12 @@ import { Language, LanguageService } from "@services/language.service";
   templateUrl: "./app.html",
 })
 export class App {
+  version() {
+    return viewVersion();
+  }
+
   private readonly language = inject(LanguageService);
-  @ViewChild(Home) protected home?: Home;
+
   readonly trackerFor = trackerFor;
   page = currentRoute();
 
@@ -84,7 +99,8 @@ export class App {
     return this.language.error;
   }
 
-  changeLanguage(value: Language) {
+  changeLanguage(value: string) {
+    if (value !== "pt" && value !== "en" && value !== "es") return;
     this.language.change(value);
     requestAnimationFrame(() => this.updatePage(false));
   }

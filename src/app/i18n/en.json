@@ -1,5 +1,6 @@
 {
   "app": {
+    "language": "Language",
     "skipToContent": "Skip to content",
     "rdr2PlatinumHelpHome": "RDR2 Platinum Help · Home",
     "title": "RDR2 Platinum Help | Red Dead Redemption 2 Platinum Guide"
@@ -29,6 +30,12 @@
     "trackTheRequirementsFor100Completion": "Track the requirements for 100% completion.",
     "track250InDonationsToThe": "Track $250 in donations to the camp box.",
     "track18QualifyingBearEncounters": "Track 18 qualifying bear encounters."
+  },
+  "footer": {
+    "by": "Created by",
+    "support": "Support the guide",
+    "tip": "If the guide helped you earn trophies, you can support the project with a Pix donation of any amount.",
+    "code": "Code on GitHub"
   },
   "support": {
     "contributeToTheProject": "Contribute to the project",
@@ -136,14 +143,14 @@
     "checklistCompleteConfirm100InThe": "Checklist complete! Confirm 100% in the game."
   },
   "backup": {
-    "myProgress": "My progress",
-    "savedInThisBrowserExportBefore": "Saved in this browser. Export before switching devices or clearing browser data.",
+    "myProgress": "Transfer progress without signing in",
+    "savedInThisBrowserExportBefore": "Without signing in, export progress as JSON and import the file on another browser or device.",
     "exportJson": "Export JSON",
     "importJson": "Import JSON",
     "backupFile": "Backup file",
     "goldMedals": "gold medals",
     "animalChecks": "animal checks",
-    "keepExistingChecksAndRestoreLanguage": "Keep existing checks and restore language and view?",
+    "keepExistingChecksAndRestoreLanguage": "Merge checks and keep the higher donation and bear attack totals?",
     "merge": "Merge",
     "cancel": "Cancel",
     "checkTheBackupFileAndBrowser": "Check the backup file and browser storage."
@@ -228,5 +235,28 @@
     "goalReached": "Goal reached!",
     "trophyStory": "Trophy · Story",
     "goal": "Goal"
+  },
+  "online": {
+    "nav": "Trophies",
+    "off": "Offline trophies",
+    "on": "Online trophies",
+    "board": "General discussion",
+    "notice": "Local preview. Topics and replies stay in this browser. Avoid personal details.",
+    "boost": "Find a group",
+    "all": "All trophies",
+    "platform": "All platforms",
+    "general": "General",
+    "message": "Suggest a time, mission and group size…",
+    "add": "Create local topic",
+    "reply": "Reply",
+    "empty": "No topics here yet. Start a group request.",
+    "error": "Could not save in this browser.",
+    "pending": "Remaining only",
+    "search": "Search conversations",
+    "answers": "Replies",
+    "check": "Checklist",
+    "as": "Without signing in, you appear as",
+    "anon": "Anonymous",
+    "unknown": "Date unknown"
   }
 }

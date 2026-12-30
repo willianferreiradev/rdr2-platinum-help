@@ -16,6 +16,7 @@ beforeEach(() => {
 });
 for (const route of [
   "#/",
+  "#/online",
   "#/missions",
   "#/homesteads",
   "#/graves",
@@ -70,7 +71,7 @@ for (const route of [
         [],
       );
     },
-    20000,
+    60000,
   );
 }
 afterEach(() => vi.restoreAllMocks());

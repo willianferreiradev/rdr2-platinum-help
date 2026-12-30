@@ -1,97 +1,133 @@
-.support {
-  border-top: 1px solid var(--line);
-  margin-top: 30px;
-  padding-top: 12px;
-}
-.support summary {
+footer {
+  margin-top: 48px;
+  background: #100f0d;
+  color: #cec4b3;
   font:
-    600 17px Oswald,
-    sans-serif;
-  color: var(--gold);
-  padding: 10px 0;
+    16px/1.5 Georgia,
+    serif;
 }
-.support p,
-.support a {
-  font: 16px/1.5 Georgia;
-  margin: 6px 0;
-  color: var(--paper);
+.sunset {
+  height: clamp(108px, 11.1vw, 245px);
+  background: var(--ink);
+  svg {
+    display: block;
+  }
 }
-.support a {
-  display: inline-block;
-  border: none;
-  background: none;
-  text-decoration: underline;
-  padding: 5px 0;
+.wrap {
+  width: min(1280px, 90%);
+  margin: auto;
+  padding: 32px 0 44px;
 }
-.support button {
-  float: none;
-  margin: 8px;
+.columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.85fr 1.25fr;
+  gap: 4%;
+  align-items: start;
 }
-.support code {
-  overflow-wrap: anywhere;
-}
-.support a.coffee {
-  color: var(--gold);
+h2,
+.brand {
   font:
-    600 17px Oswald,
+    600 19px/1.35 Oswald,
     sans-serif;
-  text-decoration: none;
-  padding: 10px 0;
+  letter-spacing: 1px;
+  color: var(--gold);
+  margin: 0 0 14px;
+  text-transform: uppercase;
 }
-.pix input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  font: clamp(11px, 3vw, 16px) monospace;
-  margin: 6px 0;
-}
-.pix .coffee {
+a {
   display: block;
   width: fit-content;
-}
-.pix span {
-  color: var(--gold);
-}
-.pix {
-  display: grid;
-  grid-template-columns: 212px minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  padding: 22px;
-  margin-top: 20px;
-  background: #1c1a17;
-  border: 1px solid var(--line);
   color: var(--paper);
+  font: inherit;
+  text-decoration: none;
+  padding: 4px 0;
+  &:hover,
+  &:focus-visible {
+    color: var(--gold);
+    text-decoration: underline;
+  }
 }
-.pix h2 {
-  color: var(--gold);
+h2 a {
+  padding: 0;
+  color: inherit;
 }
-.pix h2:after {
-  content: none;
+.brand {
+  color: var(--paper);
+  font-size: 18px;
 }
-.pix img {
-  max-width: 100%;
-  height: auto;
-  image-rendering: pixelated;
+p {
+  margin: 0 0 18px;
+  a {
+    display: inline;
+    color: var(--gold);
+  }
 }
-.pix label {
+.tip {
+  border: 1px solid #73532d;
+  outline: 1px dashed #604524;
+  outline-offset: -7px;
+  background: #241b13;
+  padding: 28px;
+}
+button {
   display: block;
-  margin-top: 12px;
-}
-.pix button {
-  margin-left: 0;
-}
-@media (max-width: 760px) {
-  .pix {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 14px;
-    gap: 12px;
+  float: none;
+  margin: 0;
+  width: 100%;
+  color: var(--ink);
+  background: var(--gold);
+  font-size: 17px;
+  border: none;
+  &:hover {
+    background: var(--paper);
+    color: var(--ink);
   }
-  .pix img {
-    justify-self: center;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid #554433;
+  margin-top: 36px;
+  padding-top: 28px;
+  p {
+    max-width: 62ch;
+    margin: 0;
   }
-  .pix input {
-    font-size: clamp(10px, 2.9vw, 16px);
-    padding: 9px 4px;
+  a {
+    color: var(--gold);
+  }
+}
+@media (max-width: 1050px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .bottom {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 640px) {
+  .columns {
+    gap: 26px 14px;
+  }
+  .intro,
+  .tip {
+    grid-column: 1/-1;
+  }
+  .intro {
+    text-align: center;
+    a {
+      margin-inline: auto;
+    }
+  }
+  footer {
+    font-size: 15px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .tip {
+    padding: 22px;
   }
 }
