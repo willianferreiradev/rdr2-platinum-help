@@ -66,3 +66,50 @@ it("requires a matching card set", () => {
   t.toggle(t.entries[0].en);
   expect(t.progress).toBe(12);
 });
+it("wraps pages and restores the selected entry after leaving a record", () => {
+  const t = new Tracker();
+  t.category = trackerFor("#/compendium/horses/19")!;
+  t.route = "#/compendium/horses/19";
+  expect(t.current.en).toBe("Turkoman");
+  t.route = t.base;
+  expect(t.samples[t.index].en).toBe("Turkoman");
+  t.turn(1);
+  expect(t.page).toBe(0);
+  expect(t.samples).toHaveLength(15);
+  t.turn(-1);
+  expect(t.samples).toHaveLength(4);
+});
+
+it("keeps each fish illustration attached to its species after filtering", () => {
+  const t = new Tracker();
+  t.category = trackerFor("#/compendium/fish")!;
+  const positions = t.samples.map((row) => row.fishPosition);
+  expect(positions.every(Boolean)).toBe(true);
+  expect(new Set(positions).size).toBe(15);
+  t.query = "sockeye";
+  expect(t.visible[0].fishPosition).toBe(positions[14]);
+  expect(t.visible[1].fishPosition).toBeTruthy();
+  expect(t.entries[17].en).toBe("Legendary Bullhead Catfish");
+  expect(t.entries[16].pt).toBe("Lúcio-Negro Lendário");
+  expect(
+    t.entries.slice(15).every((row) => row.legendary && row.fishPosition),
+  ).toBe(true);
+});
+
+it.each([
+  ["gear", 69],
+  ["horses", 19],
+  ["plants", 43],
+  ["herbalist", 43],
+] as const)(
+  "maps individual artwork in %s across languages",
+  (id, expected) => {
+    const tracker = new Tracker();
+    tracker.category = trackerFor("#/compendium/" + id)!;
+    const paths = tracker.entries
+      .map((row) => tracker.iconFor(id, row))
+      .filter((path) => path.endsWith(".png"));
+    expect(new Set(paths).size).toBe(expected);
+    for (const row of tracker.entries) expect(row.es).toBeTruthy();
+  },
+);

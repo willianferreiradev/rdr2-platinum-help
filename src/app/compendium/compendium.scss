@@ -105,12 +105,12 @@ h2 {
   grid-template-columns: repeat(4, 1fr);
 }
 .entry {
-  aspect-ratio: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  color: #aaa;
+  justify-content: flex-start;
   font-size: clamp(16px, 2vw, 25px);
 }
 .entry small {
@@ -122,9 +122,6 @@ a.entry {
   color: white;
   border-bottom: 4px solid white;
   padding: 10px;
-}
-.entry .picture {
-  width: 68%;
 }
 @media (max-width: 850px) {
   .gallery {

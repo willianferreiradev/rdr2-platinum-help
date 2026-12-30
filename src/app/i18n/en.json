@@ -95,6 +95,7 @@
     "images": "Images"
   },
   "tracker": {
+    "registered": "Recorded",
     "challenges": "Challenges",
     "onlyCheckSpeciesPickedAfterStarting": "Only check species picked after starting Herbalist 9. Pick previously discovered plants again, including orchids.",
     "viewCompendiumPlants": "View compendium plants",

@@ -84,7 +84,7 @@
   } @else if (page === "#/honor") {
     <guide-honor [lang]="lang"><guide-back-button [page]="page" /></guide-honor>
   } @else if (trackerFor(page); as category) {
-    <guide-tracker [category]="category" [lang]="lang"
+    <guide-tracker [category]="category" [route]="page" [lang]="lang"
       ><guide-back-button [page]="page"
     /></guide-tracker>
   } @else if (page.startsWith("#/compendium")) {

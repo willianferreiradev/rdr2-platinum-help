@@ -95,6 +95,7 @@
     "images": "Imágenes"
   },
   "tracker": {
+    "registered": "Registrado",
     "challenges": "Desafíos",
     "onlyCheckSpeciesPickedAfterStarting": "Marca solo las especies recogidas tras activar Herbolario 9. Vuelve a recoger las que ya conocías, incluidas las orquídeas.",
     "viewCompendiumPlants": "Ver plantas del compendio",

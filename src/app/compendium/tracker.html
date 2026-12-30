@@ -1,88 +1,256 @@
-<main [attr.lang]="pt ? 'pt-BR' : lang">
-  <ng-content />
-  <small>{{
-    challenge
-      ? ("tracker.challenges" | translate)
-      : ("common.compendium" | translate)
-  }}</small>
-  <h1 tabindex="-1">{{ item[lang] }}</h1>
-  @if (isPlant) {
-    @if (challenge) {
-      <p>{{ "tracker.onlyCheckSpeciesPickedAfterStarting" | translate }}</p>
-      <a href="#/compendium/plants"
-        >{{ "tracker.viewCompendiumPlants" | translate }} ›</a
-      >
-    } @else {
-      <p>{{ "tracker.collect20DistinctSpeciesForThe" | translate }}</p>
-      <a href="#/compendium/herbalist"
-        >{{ "tracker.openHerbalist9" | translate }} ›</a
-      >
+<main
+  class="screen"
+  #screen
+  (document:keydown)="move($event, screen)"
+  [attr.lang]="pt ? 'pt-BR' : lang"
+>
+  <div class="wrap">
+    <ng-content />
+    <div class="title">
+      <h1 tabindex="-1">{{ detail ? current[lang] : item[lang] }}</h1>
+      @if (detail) {
+        <a [href]="base">‹ {{ item[lang] }}</a>
+      } @else if (pageCount > 1) {
+        <div class="pager">
+          <button
+            [attr.aria-label]="'compendium.previousPage' | translate"
+            (click)="turn(-1)"
+          >
+            ‹
+          </button>
+          <span role="status"
+            >{{ page + 1 }} {{ "compendium.of" | translate }}
+            {{ pageCount }}</span
+          >
+          <button
+            [attr.aria-label]="'compendium.nextPage' | translate"
+            (click)="turn(1)"
+          >
+            ›
+          </button>
+        </div>
+      }
+    </div>
+    @if (error || warning) {
+      <p role="alert">{{ "tracker.checkLocalStorage" | translate }}</p>
     }
-  } @else {
-    <p>
-      {{
-        (cards ? "tracker.series" : "tracker.checkYourInGameCompendiumAnd")
-          | translate
-      }}
-    </p>
-  }
-  <h2 aria-live="polite">
-    {{ count }} / {{ entries.length }} ·
-    {{
-      progress >= item.goal
-        ? ("tracker.goalMet" | translate)
-        : ("tracker.goal" | translate) + item.goal
-    }}
-  </h2>
-  <progress
-    [attr.aria-label]="item[lang]"
-    [value]="progress"
-    [max]="item.goal"
-  ></progress>
-  @if (error) {
-    <p role="alert">{{ "tracker.checkLocalStorage" | translate }}</p>
-  }
-
-  @if (unknownCount) {
-    <p>{{ unknownCount }} · {{ "tracker.legacy" | translate }}</p>
-    <button (click)="change(-1)">− 1</button>
-  }
-  <div class="filters">
-    <label
-      >{{ "tracker.find" | translate
-      }}<input
-        type="search"
-        #search
-        [value]="query"
-        (input)="query = search.value"
-    /></label>
-    <label
-      ><input
-        type="checkbox"
-        [checked]="pending"
-        (change)="pending = !pending"
-      />{{ "tracker.remaining" | translate }}</label
-    >
-  </div>
-  <article>
-    @for (row of visible; track row.en) {
-      <label class="entry"
-        ><input
-          type="checkbox"
-          [checked]="done.has(row.en)"
-          (change)="toggle(row.en)"
-        /><strong
-          >{{ row[lang] }}
-          @if (lang !== "en" && row[lang] !== row.en) {
-            <span lang="en">{{ row.en }}</span>
-          } @else if (lang === "en" && row.pt !== row.en) {
-            <span lang="pt-BR">{{ row.pt }}</span>
+    @if (current; as row) {
+      <div class="record">
+        <div>
+          @if (row.fishPosition; as position) {
+            <span
+              class="art fish"
+              [class.golden]="row.legendary"
+              [style.background-position]="position"
+              aria-hidden="true"
+            ></span>
+          } @else {
+            <img
+              class="art"
+              [class.horse]="item.id === 'horses'"
+              loading="lazy"
+              [src]="iconFor(item.id, row)"
+              alt=""
+            />
           }
-        </strong></label
-      >
-    } @empty {
-      <p role="status">{{ "tracker.empty" | translate }}</p>
+          <h2>
+            {{ row[lang] }}
+            @if (row[lang] !== row[pt ? "en" : "pt"]) {
+              <span class="secondary">{{ row[pt ? "en" : "pt"] }}</span>
+            }
+          </h2>
+        </div>
+        <div>
+          <small
+            >{{ item[lang] }} · {{ position }} / {{ entries.length }}</small
+          >
+          <p>
+            {{
+              (challenge
+                ? "tracker.onlyCheckSpeciesPickedAfterStarting"
+                : isPlant
+                  ? "tracker.collect20DistinctSpeciesForThe"
+                  : cards
+                    ? "tracker.series"
+                    : "tracker.checkYourInGameCompendiumAnd"
+              ) | translate
+            }}
+          </p>
+          <h3 aria-live="polite">
+            {{ "common.compendium" | translate }} ·
+            {{ done.has(row.en) ? 100 : 0 }}%
+          </h3>
+          <label
+            ><input
+              type="checkbox"
+              [checked]="done.has(row.en)"
+              (change)="toggle(row.en)"
+            />{{ "tracker.registered" | translate }}</label
+          >
+        </div>
+      </div>
+      <div class="foot">
+        <a
+          [href]="base + '/' + (position === 1 ? entries.length : position - 1)"
+          >‹ {{ "compendium.previous" | translate }}</a
+        ><a [href]="base + '/' + ((position % entries.length) + 1)"
+          >{{ "compendium.next" | translate }} ›</a
+        >
+      </div>
+    } @else {
+      <aside class="summary">
+        <div>
+          @if (isPlant) {
+            @if (challenge) {
+              <p>
+                {{ "tracker.onlyCheckSpeciesPickedAfterStarting" | translate }}
+              </p>
+              <a href="#/compendium/plants"
+                >{{ "tracker.viewCompendiumPlants" | translate }} ›</a
+              >
+            } @else {
+              <p>{{ "tracker.collect20DistinctSpeciesForThe" | translate }}</p>
+              <a href="#/compendium/herbalist"
+                >{{ "tracker.openHerbalist9" | translate }} ›</a
+              >
+            }
+          } @else {
+            <p>
+              {{
+                (cards
+                  ? "tracker.series"
+                  : "tracker.checkYourInGameCompendiumAnd"
+                ) | translate
+              }}
+            </p>
+          }
+        </div>
+        <div>
+          <h2 aria-live="polite">
+            {{ count }} / {{ entries.length }} ·
+            {{
+              progress >= item.goal
+                ? ("tracker.goalMet" | translate)
+                : ("tracker.goal" | translate) + item.goal
+            }}
+          </h2>
+          <progress
+            [attr.aria-label]="item[lang]"
+            [value]="progress"
+            [max]="item.goal"
+          ></progress>
+        </div>
+      </aside>
+      @if (unknownCount) {
+        <p>{{ unknownCount }} · {{ "tracker.legacy" | translate }}</p>
+        <button (click)="change(-1)">− 1</button>
+      }
+      <div class="filters">
+        <label
+          >{{ "tracker.find" | translate
+          }}<input
+            type="search"
+            #search
+            [value]="query"
+            (input)="query = search.value; resetPage()"
+        /></label>
+        <label
+          ><input
+            type="checkbox"
+            [checked]="pending"
+            (change)="pending = !pending; resetPage()"
+          />{{ "tracker.remaining" | translate }}</label
+        >
+        <button
+          class="view"
+          aria-controls="entries"
+          [attr.aria-pressed]="expanded"
+          (click)="switchView()"
+        >
+          {{
+            expanded
+              ? ("compendium.compactView" | translate)
+              : ("compendium.enhancedView" | translate)
+          }}
+        </button>
+      </div>
+      <div class="gallery" id="entries" [class.expanded]="expanded">
+        @for (row of samples; track row.en; let i = $index) {
+          <div
+            class="tile"
+            [class.active]="index === i"
+            (mouseenter)="!screen.querySelector('.tile :focus') && (index = i)"
+            (focusin)="index = i"
+          >
+            <button (click)="open(entries.indexOf(row) + 1)">
+              <span class="number">№ {{ entries.indexOf(row) + 1 }}</span>
+              @if (row.fishPosition; as position) {
+                <span
+                  class="art fish"
+                  [class.golden]="row.legendary"
+                  [style.background-position]="position"
+                  aria-hidden="true"
+                ></span>
+              } @else {
+                <img
+                  class="art"
+                  [class.horse]="item.id === 'horses'"
+                  loading="lazy"
+                  [class.legend]="row.en.startsWith('Legendary ')"
+                  [src]="iconFor(item.id, row)"
+                  alt=""
+                />
+              }
+              <span class="caption"
+                >{{ row[lang] }}
+                @if (row[lang] !== row[pt ? "en" : "pt"]) {
+                  <span>{{ row[pt ? "en" : "pt"] }}</span>
+                }
+              </span>
+              <span class="sr-only">{{ done.has(row.en) ? 100 : 0 }}%</span>
+              <span
+                class="bar"
+                [style.width.%]="done.has(row.en) ? 100 : 0"
+              ></span>
+            </button>
+            @if (expanded) {
+              <label
+                ><input
+                  type="checkbox"
+                  [attr.aria-label]="row[lang]"
+                  [checked]="done.has(row.en)"
+                  (change)="toggle(row.en)"
+                />{{ "tracker.registered" | translate }}</label
+              >
+            }
+          </div>
+        } @empty {
+          <p role="status">{{ "tracker.empty" | translate }}</p>
+        }
+      </div>
+      <div class="foot">
+        {{ total ? page * pageSize + index + 1 : 0 }}
+        {{ "compendium.of" | translate }} {{ total }}
+        <a href="#/compendium">‹ {{ "common.compendium" | translate }}</a>
+        <a href="#/west">{{ "common.bestInTheWest" | translate }} ›</a>
+      </div>
     }
-  </article>
-  <a href="#/west">{{ "common.bestInTheWest" | translate }} ›</a>
+    <small class="credit">
+      @if (item.id === "horses") {
+        <a href="https://rdr2horses.wixsite.com/horses">RDR2 Horses</a>
+      } @else if (isPlant || item.id === "gear") {
+        <a
+          href="https://github.com/femga/rdr3_discoveries/tree/master/useful_info_from_rpfs/textures/inventory_items"
+          >RDR2 · femga / rdr3_discoveries</a
+        >
+      }
+    </small>
+    @if (!isPlant && item.id !== "horses" && item.id !== "fish") {
+      <small class="credit"
+        ><a href="https://game-icons.net/">Game-icons.net</a> ·
+        <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> ·
+        Iconify</small
+      >
+    }
+  </div>
 </main>

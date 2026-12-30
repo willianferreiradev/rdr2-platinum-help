@@ -95,6 +95,7 @@
     "images": "Imagens"
   },
   "tracker": {
+    "registered": "Registrado",
     "challenges": "Desafios",
     "onlyCheckSpeciesPickedAfterStarting": "Marque só as espécies colhidas depois de ativar o Herbalista 9. Colha novamente as que já conhecia, inclusive as orquídeas.",
     "viewCompendiumPlants": "Ver plantas do compêndio",

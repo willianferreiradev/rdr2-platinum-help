@@ -6,6 +6,8 @@ export interface Entry {
   pt: string;
   es: string;
   series?: number;
+  fishPosition?: string;
+  legendary?: boolean;
 }
 function entry(en: string, pt = en, es = en): Entry {
   return { en, pt, es };
@@ -79,8 +81,8 @@ const charms = [
   entry("Shark Tooth", "Dente de tubarão", "Diente de tiburón"),
 ];
 const fish = [
-  entry("Bluegill", "Peixe-sol", "Pez sol"),
-  entry("Chain Pickerel", "Lúcio-corrente", "Lucio cadena"),
+  entry("Bluegill", "Perca-Sol de Guelras Azuis", "Pez sol"),
+  entry("Chain Pickerel", "Lúcio-Negro", "Lucio cadena"),
   entry(
     "Redfin Pickerel",
     "Lúcio de nadadeiras vermelhas",
@@ -103,6 +105,15 @@ const fish = [
   entry("Northern Pike", "Lúcio do norte", "Lucio del norte"),
   entry("Sockeye Salmon", "Salmão-vermelho", "Salmón rojo"),
 ];
+// Coordinates relative to the area left after cropping each 206 × 128 image.
+function fishPosition(i: number, legendary: boolean) {
+  const [width, height, left, top] = legendary
+    ? [1252, 657, 41, 122]
+    : [1237, 641, 28, 100];
+  const x = (left + 245 * (i % 5)) / (width - 206);
+  const y = (top + 169.5 * Math.floor(i / 5)) / (height - 128);
+  return x * 100 + "% " + y * 100 + "%";
+}
 const horses = [
   "American Paint",
   "American Standardbred",
@@ -251,10 +262,22 @@ export const catalog: Record<string, Entry[]> = {
     ),
   ],
   fish: [
-    ...fish,
-    ...fish.map((f) =>
-      entry("Legendary " + f.en, "Lendário · " + f.pt, "Legendario · " + f.es),
-    ),
+    ...fish.map((row, i) => ({ ...row, fishPosition: fishPosition(i, false) })),
+    // The legendary bullhead precedes the redfin pickerel in the game.
+    ...[
+      ...fish.slice(0, 2),
+      fish[5],
+      ...fish.slice(2, 5),
+      ...fish.slice(6),
+    ].map((f, i) => ({
+      ...entry(
+        "Legendary " + f.en,
+        f.pt + (/^(Perca|Truta)/.test(f.pt) ? " Lendária" : " Lendário"),
+        "Legendario · " + f.es,
+      ),
+      legendary: true,
+      fishPosition: fishPosition(i, true),
+    })),
   ],
   horses: horses.map((n) => entry(n)),
   gangs: [

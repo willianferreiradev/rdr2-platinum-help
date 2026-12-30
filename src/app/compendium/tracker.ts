@@ -5,18 +5,83 @@ import { TranslatePipe } from "@ngx-translate/core";
 import type { Language } from "@services/language.service";
 import { catalog } from "./catalog";
 import { trackers } from "./categories";
+import { Gallery } from "./gallery";
+import { iconFor } from "./illustrations";
 import { plants } from "./plants";
 
 @Component({
   imports: [TranslatePipe],
   selector: "guide-tracker",
   templateUrl: "./tracker.html",
-  styleUrl: "./tracker.scss",
+  styleUrls: ["./compendium.scss", "./tracker.scss"],
 })
-export class Tracker {
+export class Tracker extends Gallery {
+  readonly iconFor = iconFor;
+  readonly menu = false;
+  position = 0;
+
+  get detail() {
+    return !!this.current;
+  }
+
+  get current() {
+    return this.entries[this.position - 1];
+  }
+
+  get total() {
+    return this.detail ? this.entries.length : this.visible.length;
+  }
+
+  get samples() {
+    return this.visible.slice(
+      this.page * this.pageSize,
+      (this.page + 1) * this.pageSize,
+    );
+  }
+
+  get sampleCount() {
+    return this.samples.length;
+  }
+
+  get base() {
+    return "#/compendium/" + this.item.id;
+  }
+
+  @Input() set route(hash: string) {
+    const id = Number(hash.split("/")[3]);
+    this.position =
+      Number.isInteger(id) && id > 0 && id <= this.entries.length ? id : 0;
+    if (this.detail) {
+      const n = this.visible.indexOf(this.current);
+      if (n >= 0) {
+        this.page = Math.floor(n / this.pageSize);
+        this.index = n % this.pageSize;
+      }
+    } else this.clampPage();
+  }
+
+  open(id: number) {
+    location.hash = this.base + "/" + id;
+  }
+
+  resetPage() {
+    this.page = 0;
+    this.index = 0;
+  }
+
+  private clampPage() {
+    this.page = Math.min(
+      this.page,
+      Math.max(0, Math.ceil(this.visible.length / this.pageSize) - 1),
+    );
+    this.index = Math.min(this.index, Math.max(0, this.sampleCount - 1));
+  }
+
   @Input({ required: true }) lang!: Language;
 
   @Input({ required: true }) set category(value: (typeof trackers)[number]) {
+    this.resetPage();
+    this.position = 0;
     this.item = value;
     this.query = "";
     this.pending = false;
@@ -111,6 +176,7 @@ export class Tracker {
       if (this.unknownCount) this.unknownCount--;
     }
     this.save();
+    this.clampPage();
   }
 
   change(delta: number) {

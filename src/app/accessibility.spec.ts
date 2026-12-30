@@ -31,6 +31,7 @@ for (const route of [
   "#/compendium/gear",
   "#/compendium/cards",
   "#/compendium/fish",
+  "#/compendium/fish/16",
   "#/compendium/gangs",
   "#/compendium/horses",
   "#/compendium/weapons",

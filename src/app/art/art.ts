@@ -2,37 +2,44 @@ import { Component, Input } from "@angular/core";
 
 import { TranslatePipe } from "@ngx-translate/core";
 
+import animals from "@app/compendium/animals.json";
 import type { Language } from "@services/language.service";
 
 const key = "rdr-art-v1";
 type Step = [id: string, pt: string, en: string];
 
+function animalName(id: number): string {
+  const animal = animals.find((entry) => entry.id === id);
+  if (!animal) throw new Error(`Unknown compendium animal: ${id}`);
+  return animal.pt;
+}
+
 const hunts: Step[][] = [
   [
-    ["rabbit", "Lebre-de-cauda-preta", "Rabbit"],
+    ["rabbit", animalName(119), "Rabbit"],
     ["squirrel", "Esquilo", "Squirrel"],
   ],
   [
-    ["cardinal", "Cardeal", "Cardinal"],
+    ["cardinal", animalName(18), "Cardinal"],
     ["rat", "Rato", "Rat"],
     ["woodpecker", "Pica-pau", "Woodpecker"],
   ],
   [
-    ["chipmunk", "Esquilo-listrado", "Chipmunk"],
+    ["chipmunk", animalName(28), "Chipmunk"],
     ["oriole", "Corrupião", "Oriole"],
-    ["robin", "Tordo-americano", "Robin"],
-    ["opossum", "Gambá-da-virgínia", "Opossum"],
+    ["robin", animalName(125), "Robin"],
+    ["opossum", animalName(105), "Opossum"],
   ],
   [
-    ["songbird", "Pássaro canoro (sanhaçu)", "Songbird"],
+    ["songbird", "Ave canora", "Songbird"],
     ["sparrow", "Pardal", "Sparrow"],
     ["toad", "Sapo", "Toad"],
-    ["bullfrog", "Rã-touro", "Bullfrog"],
-    ["skunk", "Cangambá-listrado", "Skunk"],
+    ["bullfrog", animalName(17), "Bullfrog"],
+    ["skunk", animalName(131), "Skunk"],
   ],
   [
-    ["waxwing", "Tagarela-dos-cedros", "Cedar waxwing"],
-    ["bat", "Morcego", "Bat"],
+    ["waxwing", animalName(20), "Cedar waxwing"],
+    ["bat", animalName(5), "Bat"],
     ["jay", "Gaio-azul", "Blue jay"],
     ["crow", "Corvo-americano", "American crow"],
     ["beaver", "Castor", "Beaver"],

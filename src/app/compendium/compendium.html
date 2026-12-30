@@ -179,11 +179,12 @@
     } @else {
       <div class="categories">
         <a class="entry" href="#/compendium/animals"
-          ><span class="picture"></span
+          ><span class="cover" data-category="animals"></span
           >{{ "compendium.animals" | translate }} ›</a
         >
         @for (item of categories; track item.id) {
           <a class="entry" [href]="'#/compendium/' + item.id"
+            ><span class="cover" [attr.data-category]="item.id"></span
             >{{ item[lang] }} ›<small
               >{{ "common.goal" | translate }} · {{ item.goal }}</small
             ></a

@@ -17,7 +17,7 @@
     "es": "Aligátor americano"
   },
   {
-    "pt": "Jacaré-americano pequeno",
+    "pt": "Jacaré-Americano (Pequeno)",
     "en": "American Alligator (small)",
     "note": {
       "pt": "Nas águas rasas de Bayou Nwa, procure os olhos e o focinho quase imóveis acima da superfície.",
@@ -34,7 +34,7 @@
     "es": "Aligátor americano pequeño"
   },
   {
-    "pt": "Tatu-galinha",
+    "pt": "Tatuetê",
     "en": "Nine-Banded Armadillo",
     "note": {
       "pt": "Vasculhe a vegetação baixa de Cholla Springs. A carapaça distingue o tatu entre as pedras.",
@@ -68,7 +68,7 @@
     "es": "Tejón americano"
   },
   {
-    "pt": "Morcego-marrom",
+    "pt": "Morcego marrom pequeno",
     "en": "Little Brown Bat",
     "note": {
       "pt": "Na caverna de Elysian Pool, olhe para o teto e acompanhe os grupos que saem pela entrada.",
@@ -101,7 +101,7 @@
     "es": "Oso negro americano"
   },
   {
-    "pt": "Urso-pardo",
+    "pt": "Urso cinzento",
     "en": "Grizzly Bear",
     "note": {
       "pt": "Procure nas clareiras de Big Valley e use binóculos para identificar a espécie antes de se aproximar.",
@@ -168,7 +168,7 @@
     "es": "Jabalí"
   },
   {
-    "pt": "Cervo-de-cauda-branca",
+    "pt": "Cariacu",
     "en": "Whitetail Buck",
     "note": {
       "pt": "Nos Heartlands, observe os grupos à distância. A aproximação rápida costuma dispersá-los.",
@@ -185,7 +185,7 @@
     "es": "Ciervo de cola blanca"
   },
   {
-    "pt": "Corça-de-cauda-branca",
+    "pt": "Veado de cauda branca",
     "en": "Whitetail Deer",
     "note": {
       "pt": "Nos Heartlands, observe os grupos à distância. A aproximação rápida costuma dispersá-los.",
@@ -261,7 +261,7 @@
     "es": "Toro Hereford"
   },
   {
-    "pt": "Rã-touro-americana",
+    "pt": "Sapo boi americano",
     "en": "American Bullfrog",
     "note": {
       "pt": "Examine a faixa de lama junto à água em Bayou Nwa. Procure movimento entre os juncos.",
@@ -278,7 +278,7 @@
     "es": "Rana toro americana"
   },
   {
-    "pt": "Cardeal-do-norte",
+    "pt": "Cardinal-do-Norte",
     "en": "Northern Cardinal",
     "note": {
       "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
@@ -294,7 +294,7 @@
     "es": "Cardenal norteño"
   },
   {
-    "pt": "Gato-doméstico-americano",
+    "pt": "Gato Doméstico Americano",
     "en": "American Domestic Cat",
     "note": {
       "pt": "Procure perto de casas e celeiros nos povoados. Basta analisar o gato para completar a ficha.",
@@ -308,7 +308,7 @@
     "es": "Gato doméstico americano"
   },
   {
-    "pt": "Tagarela-dos-cedros",
+    "pt": "Picoteiro-Americano",
     "en": "Cedar Waxwing",
     "note": {
       "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
@@ -324,7 +324,7 @@
     "es": "Ampelis americano"
   },
   {
-    "pt": "Galinha Dominique",
+    "pt": "Galinha-Dominicana",
     "en": "Dominique Chicken",
     "note": {
       "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
@@ -338,7 +338,7 @@
     "es": "Gallina Dominique"
   },
   {
-    "pt": "Galo Dominique",
+    "pt": "Galo-Dominicano",
     "en": "Dominique Rooster",
     "note": {
       "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
@@ -352,7 +352,7 @@
     "es": "Gallo Dominique"
   },
   {
-    "pt": "Galinha Java",
+    "pt": "Java-Negra",
     "en": "Java Chicken",
     "note": {
       "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
@@ -366,7 +366,7 @@
     "es": "Gallina Java"
   },
   {
-    "pt": "Galo Java",
+    "pt": "Java-Negra Macho",
     "en": "Java Rooster",
     "note": {
       "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
@@ -380,7 +380,7 @@
     "es": "Gallo Java"
   },
   {
-    "pt": "Galinha Leghorn",
+    "pt": "Galinha-Legorne",
     "en": "Leghorn Chicken",
     "note": {
       "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
@@ -394,7 +394,7 @@
     "es": "Gallina Leghorn"
   },
   {
-    "pt": "Galo Leghorn",
+    "pt": "Galo-Legorne",
     "en": "Leghorn Rooster",
     "note": {
       "pt": "Examine os galinheiros das fazendas. Confira o nome de cada ave antes de passar à próxima.",
@@ -408,7 +408,7 @@
     "es": "Gallo Leghorn"
   },
   {
-    "pt": "Galinha-grande-das-pradarias",
+    "pt": "Tetraz-das-Pradarias",
     "en": "Greater Prairie Chicken",
     "note": {
       "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
@@ -424,7 +424,7 @@
     "es": "Gallo de las praderas"
   },
   {
-    "pt": "Esquilo-listrado-do-oeste",
+    "pt": "Tâmia-Ocidental",
     "en": "Western Chipmunk",
     "note": {
       "pt": "Em Cumberland Forest, observe o chão perto dos troncos. Movimentos rápidos entre as folhas denunciam o esquilo.",
@@ -457,7 +457,7 @@
     "es": "Cóndor de California"
   },
   {
-    "pt": "Puma",
+    "pt": "Suçuarana",
     "en": "Cougar",
     "note": {
       "pt": "Na estrada ao norte de Owanjila, vigie a mata junto ao caminho. O puma pode atacar de surpresa.",
@@ -474,7 +474,7 @@
     "es": "Puma"
   },
   {
-    "pt": "Biguá-de-crista-dupla",
+    "pt": "Cormorão-de-Orelhas",
     "en": "Double-crested Cormorant",
     "note": {
       "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
@@ -490,7 +490,7 @@
     "es": "Cormorán orejudo"
   },
   {
-    "pt": "Biguá",
+    "pt": "Cormorão-Biguá",
     "en": "Neotropic Cormorant",
     "note": {
       "pt": "Examine a superfície e as margens dos lagos. Use os binóculos antes que a ave se afaste da água.",
@@ -506,7 +506,7 @@
     "es": "Cormorán neotropical"
   },
   {
-    "pt": "Vaca Cracker da Flórida",
+    "pt": "Vaca Florida Cracker",
     "en": "Florida Cracker Cow",
     "note": {
       "pt": "Observe os currais de fazendas em New Hanover. Use os binóculos para distinguir as raças sem entrar no cercado.",
@@ -537,7 +537,7 @@
     "es": "Coyote del valle de California"
   },
   {
-    "pt": "Caranguejo-terrestre-cubano",
+    "pt": "Caranguejo-Cubano",
     "en": "Cuban Land Crab",
     "note": {
       "pt": "Explore a ilha grande a oeste de Clemens Point. Percorra a praia devagar e observe o chão.",
@@ -553,7 +553,7 @@
     "es": "Cangrejo terrestre cubano"
   },
   {
-    "pt": "Lagostim-vermelho-do-pântano",
+    "pt": "Lagostim-Vermelho",
     "en": "Red Swamp Crayfish",
     "note": {
       "pt": "Examine a faixa de lama junto à água em Bayou Nwa. Procure movimento entre os juncos.",
@@ -616,7 +616,7 @@
     "es": "Cuervo americano"
   },
   {
-    "pt": "Foxhound-americano",
+    "pt": "Foxhound Americano",
     "en": "American Fox Hound",
     "note": {
       "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
@@ -644,7 +644,7 @@
     "es": "Pastor australiano"
   },
   {
-    "pt": "Cão-de-santo-humberto",
+    "pt": "Bloodhound",
     "en": "Bloodhound",
     "note": {
       "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
@@ -658,7 +658,7 @@
     "es": "Sabueso de San Huberto"
   },
   {
-    "pt": "Coonhound azul",
+    "pt": "Bluetick Coonhound",
     "en": "Bluetick Coonhound",
     "note": {
       "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
@@ -686,7 +686,7 @@
     "es": "Border collie"
   },
   {
-    "pt": "Cão-leopardo-de-catahoula",
+    "pt": "Cão Leopardo de Catahoula",
     "en": "Catahoula Cur",
     "note": {
       "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
@@ -700,7 +700,7 @@
     "es": "Catahoula"
   },
   {
-    "pt": "Retriever da baía de Chesapeake",
+    "pt": "Chesapeake Bay Retriever",
     "en": "Chesapeake Bay Retriever",
     "note": {
       "pt": "Procure nos arredores de casas e ranchos. A ficha do cão fica completa assim que você o analisa.",
@@ -784,7 +784,7 @@
     "es": "Rufus"
   },
   {
-    "pt": "Burro-comum",
+    "pt": "Burro Comum",
     "en": "Standard Donkey",
     "note": {
       "pt": "Observe os animais de carga nas fazendas. Confira as orelhas e o porte para diferenciar burros de mulas.",
@@ -862,7 +862,7 @@
     "es": "Águila real"
   },
   {
-    "pt": "Garça-avermelhada",
+    "pt": "Garça-Vermelha",
     "en": "Reddish Egret",
     "note": {
       "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
@@ -878,7 +878,7 @@
     "es": "Garceta rojiza"
   },
   {
-    "pt": "Garça-branca-pequena-europeia",
+    "pt": "Garcinha-Branca",
     "en": "Little Egret",
     "note": {
       "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
@@ -910,7 +910,7 @@
     "es": "Garceta nívea"
   },
   {
-    "pt": "Uapiti das Montanhas Rochosas (macho)",
+    "pt": "Uapiti-das-Montanhas-Rochosas Macho",
     "en": "Rocky Mountain Bull Elk",
     "note": {
       "pt": "Nas florestas montanhosas de Ambarino, procure nas clareiras entre os pinheiros.",
@@ -927,7 +927,7 @@
     "es": "Uapití macho de las Rocosas"
   },
   {
-    "pt": "Uapiti das Montanhas Rochosas (fêmea)",
+    "pt": "Uapiti-das-Montanhas-Rochosas Fêmea",
     "en": "Rocky Mountain Cow Elk",
     "note": {
       "pt": "Nas florestas montanhosas de Ambarino, procure nas clareiras entre os pinheiros.",
@@ -1042,7 +1042,7 @@
     "es": "Ganso canadiense"
   },
   {
-    "pt": "Gavião-ferrugíneo",
+    "pt": "Gavião-Ferrugem",
     "en": "Ferruginous Hawk",
     "note": {
       "pt": "Observe os pontos altos e isolados, como rochedos e postes. Examine a silhueta antes que a ave levante voo.",
@@ -1074,7 +1074,7 @@
     "es": "Busardo de cola roja"
   },
   {
-    "pt": "Gavião-calçado",
+    "pt": "Gavião-Patudo",
     "en": "Rough-legged Hawk",
     "note": {
       "pt": "Observe os pontos altos e isolados, como rochedos e postes. Examine a silhueta antes que a ave levante voo.",
@@ -1090,7 +1090,7 @@
     "es": "Busardo calzado"
   },
   {
-    "pt": "Garça-azul-grande",
+    "pt": "Garça-Grande-Azul",
     "en": "Great Blue Heron",
     "note": {
       "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
@@ -1106,7 +1106,7 @@
     "es": "Garza azulada"
   },
   {
-    "pt": "Garça-tricolor",
+    "pt": "Garça-Grande-Tricolor",
     "en": "Tricolored Heron",
     "note": {
       "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
@@ -1156,7 +1156,7 @@
     "es": "Iguana verde"
   },
   {
-    "pt": "Cateto",
+    "pt": "Caititu",
     "en": "Collared Peccary",
     "note": {
       "pt": "Em New Austin, procure pequenos grupos entre os arbustos do deserto.",
@@ -1221,7 +1221,7 @@
     "es": "Colimbo de pico amarillo"
   },
   {
-    "pt": "Alce-do-oeste (macho)",
+    "pt": "Alce-Ocidental Macho",
     "en": "Western Bull Moose",
     "note": {
       "pt": "Observe a margem perto de Brandywine Drop de longe. O alce costuma aparecer sozinho.",
@@ -1238,7 +1238,7 @@
     "es": "Alce macho occidental"
   },
   {
-    "pt": "Alce-do-oeste (fêmea)",
+    "pt": "Alce-Ocidental Fêmea",
     "en": "Western Moose",
     "note": {
       "pt": "Observe a margem perto de Brandywine Drop de longe. O alce costuma aparecer sozinho.",
@@ -1318,7 +1318,7 @@
     "es": "Oropéndola encapuchada"
   },
   {
-    "pt": "Corujão-da-califórnia",
+    "pt": "Mocho-Orelhudo-Californiano",
     "en": "Californian Horned Owl",
     "note": {
       "pt": "Ao anoitecer, examine galhos altos e postes. A silhueta das orelhas ajuda a identificar a coruja.",
@@ -1334,7 +1334,7 @@
     "es": "Búho cornudo de California"
   },
   {
-    "pt": "Corujão-do-litoral",
+    "pt": "Mocho-Orelhudo-Costeiro",
     "en": "Coastal Horned Owl",
     "note": {
       "pt": "Ao anoitecer, examine galhos altos e postes. A silhueta das orelhas ajuda a identificar a coruja.",
@@ -1350,7 +1350,7 @@
     "es": "Búho cornudo costero"
   },
   {
-    "pt": "Corujão-americano",
+    "pt": "Corujão-Orelhudo",
     "en": "Great Horned Owl",
     "note": {
       "pt": "Ao anoitecer, examine galhos altos e postes. A silhueta das orelhas ajuda a identificar a coruja.",
@@ -1460,7 +1460,7 @@
     "es": "Guacamayo azul y amarillo"
   },
   {
-    "pt": "Arara-verde-grande",
+    "pt": "Arara-Militar-Grande",
     "en": "Great Green Macaw",
     "note": {
       "pt": "Em Guarma, observe as árvores junto ao rio e à cachoeira. A cor das penas ajuda a distinguir as araras.",
@@ -1524,7 +1524,7 @@
     "es": "Pelícano pardo"
   },
   {
-    "pt": "Faisão-de-coleira",
+    "pt": "Faisão-Comum",
     "en": "Ring-necked Pheasant",
     "note": {
       "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
@@ -1540,7 +1540,7 @@
     "es": "Faisán de collar"
   },
   {
-    "pt": "Faisão-chinês-de-coleira",
+    "pt": "Faisão-Chinês",
     "en": "Chinese Ring-necked Pheasant",
     "note": {
       "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
@@ -1570,7 +1570,7 @@
     "es": "Cerdo Berkshire"
   },
   {
-    "pt": "Porco Big China",
+    "pt": "Grande Porco da China",
     "en": "Big China Pig",
     "note": {
       "pt": "Procure nos chiqueiros perto de Flatneck Station. Confira a raça com os binóculos.",
@@ -1598,7 +1598,7 @@
     "es": "Cerdo moteado inglés"
   },
   {
-    "pt": "Pomba-de-cauda-barrada",
+    "pt": "Pomba-de-Coleira-Branca",
     "en": "Band-tailed Pigeon",
     "note": {
       "pt": "Examine os arredores de Riggs Station, principalmente os pontos de pouso sobre as construções.",
@@ -1614,7 +1614,7 @@
     "es": "Paloma de cola rayada"
   },
   {
-    "pt": "Pombo-doméstico",
+    "pt": "Pombo-das-Rochas",
     "en": "Rock Pigeon",
     "note": {
       "pt": "Examine os arredores de Riggs Station, principalmente os pontos de pouso sobre as construções.",
@@ -1630,7 +1630,7 @@
     "es": "Paloma bravía"
   },
   {
-    "pt": "Gambá-da-virgínia",
+    "pt": "Gambá-Saruê-da-Virgínia",
     "en": "Virginia Opossum",
     "note": {
       "pt": "À noite, procure perto de Ringneck Creek. O gambá pode se fingir de morto ao se sentir ameaçado.",
@@ -1647,7 +1647,7 @@
     "es": "Zarigüeya de Virginia"
   },
   {
-    "pt": "Antilocapra-americana (macho)",
+    "pt": "Antilocapra-Americana Macho",
     "en": "American Pronghorn Buck",
     "note": {
       "pt": "Procure manadas velozes nos campos abertos dos Heartlands.",
@@ -1664,7 +1664,7 @@
     "es": "Berrendo americano macho"
   },
   {
-    "pt": "Antilocapra-americana (fêmea)",
+    "pt": "Antilocapra-Americana Fêmea",
     "en": "American Pronghorn Doe",
     "note": {
       "pt": "Procure manadas velozes nos campos abertos dos Heartlands.",
@@ -1681,7 +1681,7 @@
     "es": "Berrendo americano hembra"
   },
   {
-    "pt": "Antilocapra-de-sonora (macho)",
+    "pt": "Antilocapra-de-Sonora Macho",
     "en": "Sonoran Pronghorn Buck",
     "note": {
       "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
@@ -1698,7 +1698,7 @@
     "es": "Berrendo de Sonora macho"
   },
   {
-    "pt": "Antilocapra-de-sonora (fêmea)",
+    "pt": "Antilocapra-de-Sonora Fêmea",
     "en": "Sonoran Pronghorn Doe",
     "note": {
       "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
@@ -1715,7 +1715,7 @@
     "es": "Berrendo de Sonora hembra"
   },
   {
-    "pt": "Antilocapra-da-baixa-califórnia (macho)",
+    "pt": "Antilocapra-da-Baja-Califórnia Macho",
     "en": "Baja California Pronghorn Buck",
     "note": {
       "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
@@ -1732,7 +1732,7 @@
     "es": "Berrendo de Baja California macho"
   },
   {
-    "pt": "Antilocapra-da-baixa-califórnia (fêmea)",
+    "pt": "Antilocapra-da-Baja-Califórnia Fêmea",
     "en": "Baja California Pronghorn Doe",
     "note": {
       "pt": "Examine as planícies de New Austin à distância para identificar a variante antes de assustar a manada.",
@@ -1765,7 +1765,7 @@
     "es": "Codorniz de California"
   },
   {
-    "pt": "Carneiro-selvagem da Sierra Nevada",
+    "pt": "Carneiro-Selvagem-da-Serra",
     "en": "Sierra Nevada Bighorn Ram",
     "note": {
       "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
@@ -1782,7 +1782,7 @@
     "es": "Carnero cimarrón de Sierra Nevada"
   },
   {
-    "pt": "Ovelha-selvagem da Sierra Nevada",
+    "pt": "Ovelha-Selvagem-da-Serra",
     "en": "Sierra Nevada Bighorn Sheep",
     "note": {
       "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
@@ -1799,7 +1799,7 @@
     "es": "Oveja cimarrona de Sierra Nevada"
   },
   {
-    "pt": "Carneiro-selvagem do deserto",
+    "pt": "Carneiro-Selvagem-do-Deserto",
     "en": "Desert Bighorn Ram",
     "note": {
       "pt": "Observe as colinas áridas de New Austin. Procure ovelhas e carneiros entre as rochas.",
@@ -1816,7 +1816,7 @@
     "es": "Carnero cimarrón del desierto"
   },
   {
-    "pt": "Ovelha-selvagem do deserto",
+    "pt": "Ovelha-Selvagem-do-Deserto",
     "en": "Desert Bighorn Sheep",
     "note": {
       "pt": "Observe as colinas áridas de New Austin. Procure ovelhas e carneiros entre as rochas.",
@@ -1833,7 +1833,7 @@
     "es": "Oveja cimarrona del desierto"
   },
   {
-    "pt": "Carneiro-selvagem das Montanhas Rochosas",
+    "pt": "Carneiro-Selvagem-da-Montanha",
     "en": "Rocky Mountain Bighorn Ram",
     "note": {
       "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
@@ -1850,7 +1850,7 @@
     "es": "Carnero cimarrón de las Rocosas"
   },
   {
-    "pt": "Ovelha-selvagem das Montanhas Rochosas",
+    "pt": "Ovelha-Selvagem-da-Montanha",
     "en": "Rocky Mountain Bighorn Sheep",
     "note": {
       "pt": "Examine as encostas rochosas das montanhas. Procure grupos nos patamares acima da trilha.",
@@ -1867,10 +1867,10 @@
     "es": "Oveja cimarrona de las Rocosas"
   },
   {
-    "pt": "Lebre-de-cauda-preta",
+    "pt": "Coelho-de-Cauda-Negra",
     "en": "Black-tailed Jackrabbit",
     "note": {
-      "pt": "Nas estradas dos Heartlands, observe a relva baixa nas laterais. A lebre costuma disparar ao se assustar.",
+      "pt": "Nas estradas dos Heartlands, observe a relva baixa nas laterais. O coelho costuma disparar ao se assustar.",
       "en": "Watch the short grass along Heartlands roads. Hares sprint away when startled.",
       "es": "Observa la hierba baja junto a los caminos de Heartlands. Las liebres huyen en cuanto se asustan."
     },
@@ -1884,7 +1884,7 @@
     "es": "Liebre de cola negra"
   },
   {
-    "pt": "Guaxinim-norte-americano",
+    "pt": "Guaxinim-Americano",
     "en": "North American Raccoon",
     "note": {
       "pt": "Procure à noite na vegetação perto de Ringneck Creek. Avance devagar para observar o animal.",
@@ -1918,7 +1918,7 @@
     "es": "Rata negra"
   },
   {
-    "pt": "Ratazana",
+    "pt": "Rato-Castanho",
     "en": "Brown Rat",
     "note": {
       "pt": "Examine os becos e as docas de Saint Denis. Observe os cantos escuros junto às paredes.",
@@ -1935,7 +1935,7 @@
     "es": "Rata parda"
   },
   {
-    "pt": "Corvo-do-oeste",
+    "pt": "Gralha-Comum",
     "en": "Western Raven",
     "note": {
       "pt": "Observe as carcaças em campo aberto. Espere a ave pousar para analisá-la com mais facilidade.",
@@ -1951,7 +1951,7 @@
     "es": "Cuervo occidental"
   },
   {
-    "pt": "Atobá-de-pés-vermelhos",
+    "pt": "Atobá-de-Patas-Vermelhas",
     "en": "Red-footed Booby",
     "note": {
       "pt": "Em Guarma, acompanhe o curso do rio e procure a ave em voo acima da água.",
@@ -1967,7 +1967,7 @@
     "es": "Piquero de patas rojas"
   },
   {
-    "pt": "Tordo-americano",
+    "pt": "Tordo-Norte-Americano",
     "en": "American Robin",
     "note": {
       "pt": "Em Roanoke Ridge, procure aves pequenas pousadas junto às árvores e às margens dos rios.",
@@ -1983,7 +1983,7 @@
     "es": "Petirrojo americano"
   },
   {
-    "pt": "Colhereiro-rosado",
+    "pt": "Colhereiro-Americano",
     "en": "Roseate Spoonbill",
     "note": {
       "pt": "Procure nas águas rasas de Bluewater Marsh. Observe as pernas e a plumagem para distinguir as aves.",
@@ -2031,7 +2031,7 @@
     "es": "Gaviota reidora americana"
   },
   {
-    "pt": "Gaivota-de-bico-anelado",
+    "pt": "Gaivota-de-Delaware",
     "en": "Ring-billed Gull",
     "note": {
       "pt": "Percorra a costa e examine os cais de Saint Denis. Procure aves descansando perto da água.",
@@ -2047,7 +2047,7 @@
     "es": "Gaviota de pico anillado"
   },
   {
-    "pt": "Ovelha-merina",
+    "pt": "Ovelha Merino",
     "en": "Merino Sheep",
     "note": {
       "pt": "Procure nos currais de Emerald Ranch. Analise a ovelha de fora do cercado.",
@@ -2061,7 +2061,7 @@
     "es": "Oveja merina"
   },
   {
-    "pt": "Cangambá-listrado",
+    "pt": "Gambá-Listrado",
     "en": "Striped Skunk",
     "note": {
       "pt": "Procure à noite na vegetação perto de Ringneck Creek. Avance devagar para observar o animal.",
@@ -2112,7 +2112,7 @@
     "es": "Boa arcoíris"
   },
   {
-    "pt": "Jiboia Sunglow",
+    "pt": "Jiboia-Solar",
     "en": "Sunglow Boa Snake",
     "note": {
       "pt": "Em Guarma, examine o solo na vegetação abaixo do acampamento. Mantenha distância para analisar a cobra.",
@@ -2146,7 +2146,7 @@
     "es": "Serpiente de cascabel de diamante"
   },
   {
-    "pt": "Jararaca-lança",
+    "pt": "Cobra Fer-de-Lance",
     "en": "Fer-de-Lance Snake",
     "note": {
       "pt": "Em Guarma, examine o solo na vegetação abaixo do acampamento. Mantenha distância para analisar a cobra.",
@@ -2163,7 +2163,7 @@
     "es": "Serpiente terciopelo"
   },
   {
-    "pt": "Cascavel-de-cauda-preta",
+    "pt": "Cascavel-de-Cauda-Negra",
     "en": "Black-tailed Rattlesnake",
     "note": {
       "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
@@ -2180,7 +2180,7 @@
     "es": "Serpiente de cascabel de cola negra"
   },
   {
-    "pt": "Cascavel-da-madeira",
+    "pt": "Cascavel-dos-Bosques",
     "en": "Timber Rattlesnake",
     "note": {
       "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
@@ -2197,7 +2197,7 @@
     "es": "Serpiente de cascabel del bosque"
   },
   {
-    "pt": "Cabeça-de-cobre-do-norte",
+    "pt": "Serpente-Mocassim-Cabeça-de-Cobre do Norte",
     "en": "Northern Copperhead Snake",
     "note": {
       "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
@@ -2214,7 +2214,7 @@
     "es": "Cabeza de cobre del norte"
   },
   {
-    "pt": "Cabeça-de-cobre-do-sul",
+    "pt": "Serpente-Mocassim-Cabeça-de-Cobre do Sul",
     "en": "Southern Copperhead Snake",
     "note": {
       "pt": "Observe o chão junto às trilhas. Ao ouvir um aviso ou notar o cavalo inquieto, pare e examine a vegetação.",
@@ -2231,7 +2231,7 @@
     "es": "Cabeza de cobre del sur"
   },
   {
-    "pt": "Cobra-d’água das planícies centrais",
+    "pt": "Cobra-D'Água-Midland",
     "en": "Midland Water Snake",
     "note": {
       "pt": "Siga as margens de rios e lagos. Procure o movimento sinuoso da cobra na superfície.",
@@ -2248,7 +2248,7 @@
     "es": "Culebra de agua central"
   },
   {
-    "pt": "Boca-de-algodão",
+    "pt": "Mocassim-Aquática",
     "en": "Cottonmouth Snake",
     "note": {
       "pt": "Siga as margens de rios e lagos. Procure o movimento sinuoso da cobra na superfície.",
@@ -2265,7 +2265,7 @@
     "es": "Serpiente boca de algodón"
   },
   {
-    "pt": "Cobra-d’água-do-norte",
+    "pt": "Cobra-D'Água-do-Norte",
     "en": "Northern Water Snake",
     "note": {
       "pt": "Siga as margens de rios e lagos. Procure o movimento sinuoso da cobra na superfície.",
@@ -2282,7 +2282,7 @@
     "es": "Culebra de agua del norte"
   },
   {
-    "pt": "Sanhaçu-escarlate",
+    "pt": "Ave-Canora-Escarlate",
     "en": "Scarlet Tanager Songbird",
     "note": {
       "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
@@ -2298,7 +2298,7 @@
     "es": "Tángara escarlata"
   },
   {
-    "pt": "Sanhaçu-do-oeste",
+    "pt": "Ave-Canora-Ocidental",
     "en": "Western Tanager Songbird",
     "note": {
       "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
@@ -2330,7 +2330,7 @@
     "es": "Gorrión molinero"
   },
   {
-    "pt": "Pardal-arborícola-americano",
+    "pt": "Pardal-Americano",
     "en": "American Tree Sparrow",
     "note": {
       "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
@@ -2346,7 +2346,7 @@
     "es": "Gorrión arbóreo americano"
   },
   {
-    "pt": "Pardal-de-coroa-dourada",
+    "pt": "Pardal-Coroa-Dourada",
     "en": "Golden Crowned Sparrow",
     "note": {
       "pt": "Nos Heartlands, examine cercas e galhos baixos com binóculos. É mais fácil analisar a ave pousada.",
@@ -2379,7 +2379,7 @@
     "es": "Ardilla roja americana"
   },
   {
-    "pt": "Esquilo-cinzento-do-oeste",
+    "pt": "Esquilo-Cinzento-Ocidental",
     "en": "Western Gray Squirrel",
     "note": {
       "pt": "Em Cumberland Forest, observe o chão perto dos troncos. Movimentos rápidos entre as folhas denunciam o esquilo.",
@@ -2396,7 +2396,7 @@
     "es": "Ardilla gris occidental"
   },
   {
-    "pt": "Esquilo-preto",
+    "pt": "Esquilo-Negro",
     "en": "Black Squirrel",
     "note": {
       "pt": "Em Cumberland Forest, observe o chão perto dos troncos. Movimentos rápidos entre as folhas denunciam o esquilo.",
@@ -2413,7 +2413,7 @@
     "es": "Ardilla negra"
   },
   {
-    "pt": "Sapo-do-oeste",
+    "pt": "Sapo-Ocidental",
     "en": "Western Toad",
     "note": {
       "pt": "Examine a faixa de lama junto à água em Bayou Nwa. Procure movimento entre os juncos.",
@@ -2447,7 +2447,7 @@
     "es": "Sapo del desierto de Sonora"
   },
   {
-    "pt": "Peru-selvagem-do-leste",
+    "pt": "Peru-Selvagem-Oriental",
     "en": "Eastern Wild Turkey",
     "note": {
       "pt": "Caminhe devagar pelos campos de New Hanover. A ave pode levantar voo de repente ao perceber sua presença.",
@@ -2479,7 +2479,7 @@
     "es": "Pavo salvaje de Río Grande"
   },
   {
-    "pt": "Tartaruga-aligátor",
+    "pt": "Tartaruga-Mordedora",
     "en": "Alligator Snapping Turtle",
     "note": {
       "pt": "Nas margens pantanosas de Lemoyne, procure o casco junto à lama e aos juncos.",
@@ -2496,7 +2496,7 @@
     "es": "Tortuga caimán"
   },
   {
-    "pt": "Urubu-de-cabeça-vermelha-do-leste",
+    "pt": "Abutre-Careca-Oriental",
     "en": "Eastern Turkey Vulture",
     "note": {
       "pt": "Observe as carcaças em campo aberto. Espere a ave pousar para analisá-la com mais facilidade.",
@@ -2512,7 +2512,7 @@
     "es": "Buitre de cabeza roja oriental"
   },
   {
-    "pt": "Urubu-de-cabeça-vermelha-do-oeste",
+    "pt": "Abutre-Careca-Ocidental",
     "en": "Western Turkey Vulture",
     "note": {
       "pt": "Observe as carcaças em campo aberto. Espere a ave pousar para analisá-la com mais facilidade.",
@@ -2545,7 +2545,7 @@
     "es": "Lobo gris"
   },
   {
-    "pt": "Lobo-da-floresta",
+    "pt": "Lobo-Ocidental",
     "en": "Timber Wolf",
     "note": {
       "pt": "Nas matas do norte, escute os uivos e observe a alcateia à distância antes de se aproximar.",
@@ -2578,7 +2578,7 @@
     "es": "Pájaro carpintero de vientre rojo"
   },
   {
-    "pt": "Pica-pau-de-crista-vermelha",
+    "pt": "Pica-Pau-Norte-Americano",
     "en": "Pileated Woodpecker",
     "note": {
       "pt": "Em Roanoke Ridge, procure aves pequenas pousadas junto às árvores e às margens dos rios.",
@@ -2594,7 +2594,7 @@
     "es": "Pájaro carpintero crestado"
   },
   {
-    "pt": "Jacaré lendário",
+    "pt": "Jacaré Gigante Lendário",
     "en": "Legendary Bull Gator",
     "note": {
       "pt": "Área de busca — Bayou Nwa, perto de Lakay. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
@@ -2610,7 +2610,7 @@
     "es": "Aligátor gigante legendario"
   },
   {
-    "pt": "Urso Bharati lendário",
+    "pt": "Urso-Cinzento Lendário Bharati",
     "en": "Legendary Bharati Grizzly Bear",
     "note": {
       "pt": "Área de busca — ao norte de O’Creagh’s Run. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
@@ -2658,7 +2658,7 @@
     "es": "Bisonte blanco legendario"
   },
   {
-    "pt": "Bisão Tatanka lendário",
+    "pt": "Bisão Lendário Tatanka",
     "en": "Legendary Tatanka Bison",
     "note": {
       "pt": "Área de busca — Hennigan’s Stead, ao sul de Stillwater Creek. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
@@ -2706,7 +2706,7 @@
     "es": "Ciervo legendario"
   },
   {
-    "pt": "Puma lendário",
+    "pt": "Suçuarana Lendária",
     "en": "Legendary Cougar",
     "note": {
       "pt": "Área de busca — Gaptooth Ridge, a oeste de Tumbleweed. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
@@ -2738,7 +2738,7 @@
     "es": "Coyote legendario"
   },
   {
-    "pt": "Raposa lendário",
+    "pt": "Raposa Lendária",
     "en": "Legendary Fox",
     "note": {
       "pt": "Área de busca — Mattock Pond, ao norte de Rhodes. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
@@ -2786,7 +2786,7 @@
     "es": "Alce legendario"
   },
   {
-    "pt": "Pantera Giaguaro lendário",
+    "pt": "Pantera Lendária Giaguaro",
     "en": "Legendary Giaguaro Panther",
     "note": {
       "pt": "Área de busca — Old Harry Fen, após concluir o desafio Mestre Caçador 9. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",
@@ -2802,7 +2802,7 @@
     "es": "Pantera Giaguaro legendaria"
   },
   {
-    "pt": "Antílope lendário",
+    "pt": "Antilocapra Lendária",
     "en": "Legendary Pronghorn",
     "note": {
       "pt": "Área de busca — Rio Del Lobo Rock. Use a Visão de Águia para localizar a primeira pista e siga o rastro.",

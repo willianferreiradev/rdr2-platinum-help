@@ -22,7 +22,7 @@
       "name": "locations",
       "installMode": "lazy",
       "resources": {
-        "files": ["/locations/**"]
+        "files": ["/locations/**", "/compendium/**"]
       }
     }
   ]

@@ -194,7 +194,7 @@ li::first-letter {
     font-size: 21px;
   }
 }
-guide-compendium .tile .caption {
+:is(guide-compendium, guide-tracker) .tile .caption {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -207,7 +207,7 @@ guide-compendium .tile .caption {
   text-transform: uppercase;
   color: var(--paper);
 }
-guide-compendium .caption span {
+:is(guide-compendium, guide-tracker) .caption span {
   margin-top: 4px;
   font: italic 14px/1.2 Georgia;
   text-transform: none;
@@ -327,4 +327,31 @@ select {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+// Photo rectangles in the original 1401 × 848 compendium screenshot.
+guide-compendium .cover {
+  width: 100%;
+  aspect-ratio: 298 / 168;
+  margin-bottom: 10px;
+  background: url("./app/compendium/covers.png") no-repeat;
+  background-size: calc(1401 / 298 * 100%) auto;
+  @each $id, $x,
+    $y
+      in (
+        animals 26 24,
+        gear 376 24,
+        fish 726 24,
+        gangs 1076 24,
+        plants 26 450,
+        horses 376 450,
+        weapons 726 450,
+        cards 1076 450
+      )
+  {
+    &[data-category="#{$id}"] {
+      background-position: calc($x / (1401 - 298) * 100%)
+        calc($y / (848 - 168) * 100%);
+    }
+  }
 }
